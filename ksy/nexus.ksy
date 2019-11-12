@@ -15,7 +15,6 @@ doc: |
   :field identification_number: ax25_frame.payload.info.identification_number
   :field packet_number: ax25_frame.payload.info.packet_number
   :field identification_number: ax25_frame.payload.info.applink_number
-  :field image: ax25_frame.payload.info.content.raw
   :field satellite_time: ax25_frame.payload.info.content.hk.satellite_time
   :field switch_information_mask: ax25_frame.payload.info.content.hk.switch_information_mask
   :field fmr_reset: ax25_frame.payload.info.content.hk.fmr_reset
@@ -64,6 +63,80 @@ doc: |
   :field qpsk_switch_position: ax25_frame.payload.info.content.hk.qpsk_switch_position
   :field fsk_switch_position: ax25_frame.payload.info.content.hk.fsk_switch_position
   :field tpr_switch_position: ax25_frame.payload.info.content.hk.tpr_switch_position
+  :field satellite_time: ax25_frame.payload.info.content.fi.satellite_time
+  :field field_intensity_data: ax25_frame.payload.info.content.fi.field_intensity_data
+  :field sector_number: ax25_frame.payload.info.content.rom_sector_status.sector_number
+  :field shooting_time: ax25_frame.payload.info.content.rom_sector_status.shooting_time
+  :field image_format: ax25_frame.payload.info.content.rom_sector_status.image_format
+  :field continuous_shooting_num: ax25_frame.payload.info.content.rom_sector_status.continuous_shooting_num
+  :field data_size: ax25_frame.payload.info.content.rom_sector_status.data_size
+  :field storage_start_address: ax25_frame.payload.info.content.rom_sector_status.storage_start_address
+  :field rom_number: ax25_frame.payload.info.content.rom_status.storage_start_address
+  :field sector_info_mask: ax25_frame.payload.info.content.rom_status.sector_info_mask
+  :field sector_0_data_presence: ax25_frame.payload.info.content.rom_status.sector_0_data_presence
+  :field sector_1_data_presence: ax25_frame.payload.info.content.rom_status.sector_1_data_presence
+  :field sector_2_data_presence: ax25_frame.payload.info.content.rom_status.sector_2_data_presence
+  :field sector_3_data_presence: ax25_frame.payload.info.content.rom_status.sector_3_data_presence
+  :field sector_4_data_presence: ax25_frame.payload.info.content.rom_status.sector_4_data_presence
+  :field sector_5_data_presence: ax25_frame.payload.info.content.rom_status.sector_5_data_presence
+  :field sector_6_data_presence: ax25_frame.payload.info.content.rom_status.sector_6_data_presence
+  :field sector_7_data_presence: ax25_frame.payload.info.content.rom_status.sector_7_data_presence
+  :field sector_8_data_presence: ax25_frame.payload.info.content.rom_status.sector_8_data_presence
+  :field sector_9_data_presence: ax25_frame.payload.info.content.rom_status.sector_9_data_presence
+  :field sector_10_data_presence: ax25_frame.payload.info.content.rom_status.sector_10_data_presence
+  :field sector_11_data_presence: ax25_frame.payload.info.content.rom_status.sector_11_data_presence
+  :field sector_12_data_presence: ax25_frame.payload.info.content.rom_status.sector_12_data_presence
+  :field sector_13_data_presence: ax25_frame.payload.info.content.rom_status.sector_13_data_presence
+  :field sector_14_data_presence: ax25_frame.payload.info.content.rom_status.sector_14_data_presence
+  :field sector_15_data_presence: ax25_frame.payload.info.content.rom_status.sector_15_data_presence
+  :field sector_16_data_presence: ax25_frame.payload.info.content.rom_status.sector_16_data_presence
+  :field sector_17_data_presence: ax25_frame.payload.info.content.rom_status.sector_17_data_presence
+  :field sector_18_data_presence: ax25_frame.payload.info.content.rom_status.sector_18_data_presence
+  :field sector_19_data_presence: ax25_frame.payload.info.content.rom_status.sector_19_data_presence
+  :field sector_20_data_presence: ax25_frame.payload.info.content.rom_status.sector_20_data_presence
+  :field sector_21_data_presence: ax25_frame.payload.info.content.rom_status.sector_21_data_presence
+  :field sector_22_data_presence: ax25_frame.payload.info.content.rom_status.sector_22_data_presence
+  :field sector_23_data_presence: ax25_frame.payload.info.content.rom_status.sector_23_data_presence
+  :field sector_24_data_presence: ax25_frame.payload.info.content.rom_status.sector_24_data_presence
+  :field sector_25_data_presence: ax25_frame.payload.info.content.rom_status.sector_25_data_presence
+  :field sector_26_data_presence: ax25_frame.payload.info.content.rom_status.sector_26_data_presence
+  :field sector_27_data_presence: ax25_frame.payload.info.content.rom_status.sector_27_data_presence
+  :field sector_28_data_presence: ax25_frame.payload.info.content.rom_status.sector_28_data_presence
+  :field sector_29_data_presence: ax25_frame.payload.info.content.rom_status.sector_29_data_presence
+  :field sector_30_data_presence: ax25_frame.payload.info.content.rom_status.sector_30_data_presence
+  :field sector_31_data_presence: ax25_frame.payload.info.content.rom_status.sector_31_data_presence
+  :field sector_32_data_presence: ax25_frame.payload.info.content.rom_status.sector_32_data_presence
+  :field sector_33_data_presence: ax25_frame.payload.info.content.rom_status.sector_33_data_presence
+  :field sector_34_data_presence: ax25_frame.payload.info.content.rom_status.sector_34_data_presence
+  :field sector_35_data_presence: ax25_frame.payload.info.content.rom_status.sector_35_data_presence
+  :field sector_36_data_presence: ax25_frame.payload.info.content.rom_status.sector_36_data_presence
+  :field sector_37_data_presence: ax25_frame.payload.info.content.rom_status.sector_37_data_presence
+  :field sector_38_data_presence: ax25_frame.payload.info.content.rom_status.sector_38_data_presence
+  :field sector_39_data_presence: ax25_frame.payload.info.content.rom_status.sector_39_data_presence
+  :field sector_40_data_presence: ax25_frame.payload.info.content.rom_status.sector_40_data_presence
+  :field sector_41_data_presence: ax25_frame.payload.info.content.rom_status.sector_41_data_presence
+  :field sector_42_data_presence: ax25_frame.payload.info.content.rom_status.sector_42_data_presence
+  :field sector_43_data_presence: ax25_frame.payload.info.content.rom_status.sector_43_data_presence
+  :field sector_44_data_presence: ax25_frame.payload.info.content.rom_status.sector_44_data_presence
+  :field sector_45_data_presence: ax25_frame.payload.info.content.rom_status.sector_45_data_presence
+  :field sector_46_data_presence: ax25_frame.payload.info.content.rom_status.sector_46_data_presence
+  :field sector_47_data_presence: ax25_frame.payload.info.content.rom_status.sector_47_data_presence
+  :field sector_48_data_presence: ax25_frame.payload.info.content.rom_status.sector_48_data_presence
+  :field sector_49_data_presence: ax25_frame.payload.info.content.rom_status.sector_49_data_presence
+  :field sector_50_data_presence: ax25_frame.payload.info.content.rom_status.sector_50_data_presence
+  :field sector_51_data_presence: ax25_frame.payload.info.content.rom_status.sector_51_data_presence
+  :field sector_52_data_presence: ax25_frame.payload.info.content.rom_status.sector_52_data_presence
+  :field sector_53_data_presence: ax25_frame.payload.info.content.rom_status.sector_53_data_presence
+  :field sector_54_data_presence: ax25_frame.payload.info.content.rom_status.sector_54_data_presence
+  :field sector_55_data_presence: ax25_frame.payload.info.content.rom_status.sector_55_data_presence
+  :field sector_56_data_presence: ax25_frame.payload.info.content.rom_status.sector_56_data_presence
+  :field sector_57_data_presence: ax25_frame.payload.info.content.rom_status.sector_57_data_presence
+  :field sector_58_data_presence: ax25_frame.payload.info.content.rom_status.sector_58_data_presence
+  :field sector_59_data_presence: ax25_frame.payload.info.content.rom_status.sector_59_data_presence
+  :field sector_60_data_presence: ax25_frame.payload.info.content.rom_status.sector_60_data_presence
+  :field sector_61_data_presence: ax25_frame.payload.info.content.rom_status.sector_61_data_presence
+  :field sector_62_data_presence: ax25_frame.payload.info.content.rom_status.sector_62_data_presence
+  :field sector_63_data_presence: ax25_frame.payload.info.content.rom_status.sector_63_data_presence
 
 seq:
   - id: ax25_frame
