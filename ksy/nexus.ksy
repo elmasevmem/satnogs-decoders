@@ -221,15 +221,8 @@ types:
         type:
           switch-on: '_parent.ax25_header.src_callsign_raw.callsign_ror.callsign'
           cases:
-            '"JS1YAV"': nexus_frame
-            _: ax25_info_data
+            '"JS1YAV"': ax25_info_data
   ax25_info_data:
-    seq:
-      - id: raw_data
-        type: str
-        encoding: utf-8
-        size-eos: true
-  nexus_frame:
     seq:
       - id: identification_number
         type: u1
@@ -376,15 +369,16 @@ types:
         if: nexusframelength > 14
         repeat: expr
         repeat-expr: repeatedsegment / 15
-        # 14 = size (bytes) of a payload in packet type 1
-        # 15 = size (bytes) of a payload in packet type 2-8
+        doc: |
+          14 = size (bytes) of a payload in packet type 1
+          15 = size (bytes) of a payload in packet type 2-8
     instances:
       nexusframelength:
         value: '_io.size - 16'
-        # 16 = AX.25 header size in bytes
+        doc: '16 = AX.25 header size in bytes'
       repeatedsegment:
         value: 'nexusframelength - 5'
-        # 5 = NEXUS header size in bytes
+        doc: '5 = NEXUS header size in bytes'
   rom_sector_status:
     seq:
       - id: sector_number
