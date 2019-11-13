@@ -353,6 +353,15 @@ types:
     seq:
       - id: hk
         type: hk
+        repeat: expr
+        repeat-expr: repeatedsegment / 78
+    instances:
+      nexusframelength:
+        value: '_io.size - 16'
+        doc: '16 = AX.25 header size in bytes'
+      repeatedsegment:
+        value: 'nexusframelength - 5'
+        doc: '5 = NEXUS header size in bytes'
   fi:
     seq:
       - id: satellite_time
