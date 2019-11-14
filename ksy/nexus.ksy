@@ -153,11 +153,6 @@ types:
           cases:
             0x03: ui_frame
             0x13: ui_frame
-            0x00: i_frame
-            0x02: i_frame
-            0x10: i_frame
-            0x12: i_frame
-            # 0x11: s_frame
   ax25_header:
     seq:
       - id: dest_callsign_raw
@@ -206,13 +201,6 @@ types:
     instances:
       ssid:
         value: (ssid_mask & 0x0f) >> 1
-  i_frame:
-    seq:
-      - id: pid
-        type: u1
-      - id: ax25_info
-        type: ax25_info_data
-        size-eos: true
   ui_frame:
     seq:
       - id: pid
@@ -221,8 +209,8 @@ types:
         type:
           switch-on: '_parent.ax25_header.src_callsign_raw.callsign_ror.callsign'
           cases:
-            '"JS1YAV"': ax25_info_data
-  ax25_info_data:
+            '"JS1YAV"': nexus_frame
+  nexus_frame:
     seq:
       - id: identification_number
         type: u1
