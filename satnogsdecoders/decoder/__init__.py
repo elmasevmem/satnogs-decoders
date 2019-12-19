@@ -24,6 +24,7 @@ from .elfin import Elfin
 from .entrysat import Entrysat
 from .equisat import Equisat
 from .eshail2 import Eshail2
+from .floripasat1 import Floripasat1
 from .fox import Fox
 from .irazu import Irazu
 from .irvine import Irvine
@@ -40,7 +41,6 @@ from .skcube import Skcube
 from .strand import Strand
 from .us6 import Us6
 from .uwe4 import Uwe4
-from .floripasat1 import Floripasat1
 
 __all__ = [
     'Aausat4',
@@ -61,6 +61,7 @@ __all__ = [
     'Entrysat',
     'Eshail2',
     'Equisat',
+    'Floripasat1',
     'Fox',
     'Irazu',
     'Irvine',
@@ -77,7 +78,6 @@ __all__ = [
     'Strand',
     'Us6',
     'Uwe4',
-    'Floripasat1',
 ]
 
 FIELD_REGEX = re.compile(
