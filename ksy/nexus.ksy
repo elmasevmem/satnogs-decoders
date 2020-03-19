@@ -562,7 +562,7 @@ types:
         type: rom_sector_status
         if: nexusframelength > 14
         repeat: expr
-        repeat-expr: repeatedsegment / 15
+        repeat-expr: 'repeatedsegment / 15'
         doc: |
           14 = size (bytes) of a payload in packet type 1
           15 = size (bytes) of a payload in packet type 2-8
