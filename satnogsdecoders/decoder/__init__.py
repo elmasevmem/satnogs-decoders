@@ -11,6 +11,7 @@ from .acrux1 import Acrux1
 from .alsat1n import Alsat1n
 from .armadillo import Armadillo
 from .ascii85test import Ascii85test
+from .asuphoenix import Asuphoenix
 from .ax25frames import Ax25frames
 from .ax25monitor import Ax25monitor
 from .bisonsat import Bisonsat
@@ -20,6 +21,7 @@ from .chomptt import Chomptt
 from .csim import Csim
 from .cubebel1 import Cubebel1
 from .cubesatsim import Cubesatsim
+from .duchifat3 import Duchifat3
 from .elfin import Elfin
 from .entrysat import Entrysat
 from .equisat import Equisat
@@ -31,9 +33,11 @@ from .lightsail2 import Lightsail2
 from .minxss import Minxss
 from .mxl import Mxl
 from .mysat import Mysat
-from .nexus import Nexus
+from .opssat1 import Opssat1
 from .origamisat1 import Origamisat1
+from .painani import Painani
 from .pwsat2 import Pwsat2
+from .qarman import Qarman
 from .qbee import Qbee
 from .siriussat import Siriussat
 from .skcube import Skcube
@@ -47,6 +51,7 @@ __all__ = [
     'Alsat1n',
     'Armadillo',
     'Ascii85test',
+    'Asuphoenix',
     'Ax25frames',
     'Ax25monitor',
     'Bisonsat',
@@ -56,6 +61,7 @@ __all__ = [
     'Cubebel1',
     'Cubesatsim',
     'Csim',
+    'Duchifat3',
     'Elfin',
     'Entrysat',
     'Eshail2',
@@ -68,8 +74,11 @@ __all__ = [
     'Mxl',
     'Mysat',
     'Nexus',
+    'Opssat1',
     'Origamisat1',
+    'Painani',
     'Pwsat2',
+    'Qarman',
     'Qbee',
     'Siriussat',
     'Skcube',
