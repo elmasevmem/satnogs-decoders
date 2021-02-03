@@ -42,6 +42,7 @@ from .minxss import Minxss
 from .mitee1 import Mitee1
 from .mxl import Mxl
 from .mysat import Mysat
+from .netsat import Netsat
 from .neutron1 import Neutron1
 from .opssat1 import Opssat1
 from .origamisat1 import Origamisat1
@@ -98,6 +99,7 @@ __all__ = [
     'Mitee1',
     'Mxl',
     'Mysat',
+    'Netsat',
     'Neutron1',
     'Opssat1',
     'Origamisat1',
