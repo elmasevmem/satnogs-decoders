@@ -24,6 +24,7 @@ from .chomptt import Chomptt
 from .csim import Csim
 from .cubebel1 import Cubebel1
 from .cubesatsim import Cubesatsim
+from .delfin3xt import Delfin3xt
 from .duchifat3 import Duchifat3
 from .elfin import Elfin
 from .entrysat import Entrysat
@@ -76,6 +77,7 @@ __all__ = [
     'Cubebel1',
     'Cubesatsim',
     'Csim',
+    'Delfin3xt',
     'Duchifat3',
     'Elfin',
     'Entrysat',
