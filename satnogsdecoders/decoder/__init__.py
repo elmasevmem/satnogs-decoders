@@ -34,6 +34,7 @@ from .fox import Fox
 from .irazu import Irazu
 from .irvine import Irvine
 from .iss import Iss
+from .ksu import Ksu
 from .lightsail2 import Lightsail2
 from .meznsat import Meznsat
 from .minxss import Minxss
@@ -87,6 +88,7 @@ __all__ = [
     'Irazu',
     'Irvine',
     'Iss',
+    'Ksu',
     'Lightsail2',
     'Meznsat',
     'Minxss',
