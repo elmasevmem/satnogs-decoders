@@ -335,7 +335,7 @@ types:
       - id: op_counter
         type: u2
       - id: msp430_temp
-        type: u2
+        type: s2
       - id: timecount1
         type: u1
       - id: timecount2
@@ -372,8 +372,6 @@ types:
       - id: ps_temp
         type: u2
         doc: "Power splitter temperature"
-      - id: padding
-        size: 1
   cdh_datetime:
     doc: 'Current date and time (0000-01-01 00:00:00 = mission start)'
     seq:
@@ -426,6 +424,8 @@ types:
         type: u1
       - id: ttc_queue_7
         type: u1
+      - id: padding
+        size: 1
   adcs_imu:
     seq:
       - id: gyro_x
