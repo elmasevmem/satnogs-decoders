@@ -52,6 +52,7 @@ from .qarman import Qarman
 from .qbee import Qbee
 from .qubik import Qubik
 from .quetzal1 import Quetzal1
+from .salsat import Salsat
 from .siriussat import Siriussat
 from .skcube import Skcube
 from .spoc import Spoc
@@ -107,6 +108,7 @@ __all__ = [
     'Qbee',
     'Qubik',
     'Quetzal1',
+    'Salsat',
     'Siriussat',
     'Skcube',
     'Spoc',
