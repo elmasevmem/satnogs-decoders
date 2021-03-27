@@ -15,7 +15,6 @@ doc: |
   :field repeater_rpt_instance_rpt_ssid_raw_ssid: ax25_frame.ax25_header.repeater.rpt_instance.rpt_ssid_raw.ssid
   :field ctl: ax25_frame.ax25_header.ctl
   :field pid: ax25_frame.payload.pid
-  :field packet_type: ax25_frame.payload.ax25_info.packet_type
   :field pkt_type: ax25_frame.payload.ax25_info.body.pkt_type
   :field uptime_total: ax25_frame.payload.ax25_info.body.uptime_total
   :field uptime_since_last: ax25_frame.payload.ax25_info.body.uptime_since_last
@@ -46,12 +45,50 @@ doc: |
   :field rs485_transmitted: ax25_frame.payload.ax25_info.body.rs485_transmitted
   :field csp_mcu_received: ax25_frame.payload.ax25_info.body.csp_mcu_received
   :field csp_mcu_transmitted: ax25_frame.payload.ax25_info.body.csp_mcu_transmitted
-  :field string: ax25_frame.payload.ax25_info.body.string
-
+  :field obc_timestamp: ax25_frame.payload.ax25_info.body.bytes.obc_timestamp
+  :field obc_temp: ax25_frame.payload.ax25_info.body.bytes.obc_temp
+  :field obc_tmp112_xp: ax25_frame.payload.ax25_info.body.bytes.obc_tmp112_xp
+  :field obc_tmp112_yp: ax25_frame.payload.ax25_info.body.bytes.obc_tmp112_yp
+  :field obc_tmp112_xn: ax25_frame.payload.ax25_info.body.bytes.obc_tmp112_xn
+  :field obc_tmp112_yn: ax25_frame.payload.ax25_info.body.bytes.obc_tmp112_yn
+  :field obc_tmp112_zp: ax25_frame.payload.ax25_info.body.bytes.obc_tmp112_zp
+  :field obc_mag_mmc_x: ax25_frame.payload.ax25_info.body.bytes.obc_mag_mmc_x
+  :field obc_mag_mmc_y: ax25_frame.payload.ax25_info.body.bytes.obc_mag_mmc_y
+  :field obc_mag_mmc_z: ax25_frame.payload.ax25_info.body.bytes.obc_mag_mmc_z
+  :field obc_mag_mpu_x: ax25_frame.payload.ax25_info.body.bytes.obc_mag_mpu_x
+  :field obc_mag_mpu_y: ax25_frame.payload.ax25_info.body.bytes.obc_mag_mpu_y
+  :field obc_mag_mpu_z: ax25_frame.payload.ax25_info.body.bytes.obc_mag_mpu_z
+  :field obc_mpu_temp: ax25_frame.payload.ax25_info.body.bytes.obc_mpu_temp
+  :field obc_gyr_mpu_x: ax25_frame.payload.ax25_info.body.bytes.obc_gyr_mpu_x
+  :field obc_gyr_mpu_y: ax25_frame.payload.ax25_info.body.bytes.obc_gyr_mpu_y
+  :field obc_gyr_mpu_z: ax25_frame.payload.ax25_info.body.bytes.obc_gyr_mpu_z
+  :field obc_acc_mpu_x: ax25_frame.payload.ax25_info.body.bytes.obc_acc_mpu_x
+  :field obc_acc_mpu_y: ax25_frame.payload.ax25_info.body.bytes.obc_acc_mpu_y
+  :field obc_acc_mpu_z: ax25_frame.payload.ax25_info.body.bytes.obc_acc_mpu_z
+  :field obc_uptime_rst: ax25_frame.payload.ax25_info.body.bytes.obc_uptime_rst
+  :field obc_uptime_total: ax25_frame.payload.ax25_info.body.bytes.obc_uptime_total
+  :field obc_rst_cnt: ax25_frame.payload.ax25_info.body.bytes.obc_rst_cnt
+  :field obc_packet_rec_cnt: ax25_frame.payload.ax25_info.body.bytes.obc_packet_rec_cnt
+  :field obc_suns_temp_yn: ax25_frame.payload.ax25_info.body.bytes.obc_suns_temp_yn
+  :field obc_suns_temp_yp: ax25_frame.payload.ax25_info.body.bytes.obc_suns_temp_yp
+  :field obc_suns_temp_xp: ax25_frame.payload.ax25_info.body.bytes.obc_suns_temp_xp
+  :field obc_suns_temp_xn: ax25_frame.payload.ax25_info.body.bytes.obc_suns_temp_xn
+  :field obc_suns_temp_zn: ax25_frame.payload.ax25_info.body.bytes.obc_suns_temp_zn
+  :field obc_suns_irad_yn: ax25_frame.payload.ax25_info.body.bytes.obc_suns_irad_yn
+  :field obc_suns_irad_yp: ax25_frame.payload.ax25_info.body.bytes.obc_suns_irad_yp
+  :field obc_suns_irad_xp: ax25_frame.payload.ax25_info.body.bytes.obc_suns_irad_xp
+  :field obc_suns_irad_xn: ax25_frame.payload.ax25_info.body.bytes.obc_suns_irad_xn
+  :field obc_suns_irad_zn: ax25_frame.payload.ax25_info.body.bytes.obc_suns_irad_zn
+  :field gps_rst_cnt: ax25_frame.payload.ax25_info.body.bytes.gps_rst_cnt
+  :field gps_fix_quality: ax25_frame.payload.ax25_info.body.bytes.gps_fix_quality
+  :field gps_tracked: ax25_frame.payload.ax25_info.body.bytes.gps_tracked
+  :field gps_temp: ax25_frame.payload.ax25_info.body.bytes.gps_temp
+  :field obc_free_mem: ax25_frame.payload.ax25_info.body.bytes.obc_free_mem
+  :field obc_crc: ax25_frame.payload.ax25_info.body.bytes.obc_crc
 seq:
   - id: ax25_frame
     type: ax25_frame
-    doc-ref: 'https://www.tapr.org/pub_ax25.html'
+    doc-ref: "https://www.tapr.org/pub_ax25.html"
 
 types:
   ax25_frame:
@@ -82,7 +119,7 @@ types:
       - id: repeater
         type: repeater
         if: (src_ssid_raw.ssid_mask & 0x01) == 0
-        doc: 'Repeater flag is set!'
+        doc: "Repeater flag is set!"
       - id: ctl
         type: u1
 
@@ -92,7 +129,7 @@ types:
         type: repeaters
         repeat: until
         repeat-until: ((_.rpt_ssid_raw.ssid_mask & 0x1) == 0x1)
-        doc: 'Repeat until no repeater flag is set!'
+        doc: "Repeat until no repeater flag is set!"
   repeaters:
     seq:
       - id: rpt_callsign_raw
@@ -134,18 +171,112 @@ types:
         size-eos: true
   tlm:
     seq:
-      - id: packet_type
-        type: u1
       - id: body
         type:
-          switch-on: packet_type
+          switch-on: packet_type_q
           cases:
-            44: comd
+            0x2c: comd
             _: obc
+    instances:
+      packet_type_q:
+        type: u1
+        pos: 0
+
+  obc:
+    seq:
+      - id: bytes
+        process: satnogsdecoders.process.b64decode
+        type: obc_bytes
+        size: 124
+
+  obc_bytes:
+    seq:
+      - id: obc_timestamp
+        type: u4
+      - id: obc_temp
+        type: s2
+      - id: obc_tmp112_xp
+        type: s2
+      - id: obc_tmp112_yp
+        type: s2
+      - id: obc_tmp112_xn
+        type: s2
+      - id: obc_tmp112_yn
+        type: s2
+      - id: obc_tmp112_zp
+        type: s2
+      - id: obc_mag_mmc_x
+        type: s2
+      - id: obc_mag_mmc_y
+        type: s2
+      - id: obc_mag_mmc_z
+        type: s2
+      - id: obc_mag_mpu_x
+        type: s2
+      - id: obc_mag_mpu_y
+        type: s2
+      - id: obc_mag_mpu_z
+        type: s2
+      - id: obc_mpu_temp
+        type: f4
+      - id: obc_gyr_mpu_x
+        type: s2
+      - id: obc_gyr_mpu_y
+        type: s2
+      - id: obc_gyr_mpu_z
+        type: s2
+      - id: obc_acc_mpu_x
+        type: s2
+      - id: obc_acc_mpu_y
+        type: s2
+      - id: obc_acc_mpu_z
+        type: s2
+      - id: obc_uptime_rst
+        type: u4
+      - id: obc_uptime_total
+        type: u4
+      - id: obc_rst_cnt
+        type: u4
+      - id: obc_packet_rec_cnt
+        type: u4
+      - id: obc_suns_temp_yn
+        type: u2
+      - id: obc_suns_temp_yp
+        type: u2
+      - id: obc_suns_temp_xp
+        type: u2
+      - id: obc_suns_temp_xn
+        type: u2
+      - id: obc_suns_temp_zn
+        type: u2
+      - id: obc_suns_irad_yn
+        type: u2
+      - id: obc_suns_irad_yp
+        type: u2
+      - id: obc_suns_irad_xp
+        type: u2
+      - id: obc_suns_irad_xn
+        type: u2
+      - id: obc_suns_irad_zn
+        type: u2
+      - id: gps_rst_cnt
+        type: u4
+      - id: gps_fix_quality
+        type: u1
+      - id: gps_tracked
+        type: u1
+      - id: gps_temp
+        type: s2
+      - id: obc_free_mem
+        type: u2
+      - id: obc_crc
+        type: u2
 
   comd:
-    doc-ref: 'https://needronix.eu/products/cormorant/hamradio-user-guide/'
+    doc-ref: "https://needronix.eu/products/cormorant/hamradio-user-guide/"
     seq:
+      - id: skip_first_comma
+        type: u1
       - id: pkt_type
         type: str
         terminator: 0x2c
@@ -154,23 +285,22 @@ types:
         type: str
         terminator: 0x2C
         encoding: utf8
-
       - id: uptime_total_raw
         type: str
         terminator: 0x2C
         encoding: utf8
-        doc: 'uptime_total'
+        doc: "uptime_total"
       - id: uptime_since_last_raw
         type: str
         terminator: 0x2C
         encoding: utf8
-        doc: 'uptime_since_last'
+        doc: "uptime_since_last"
       - id: pass_resets
         type: str
         terminator: 0x2C
         encoding: utf8
       - id: reset_count_raw
-        doc: 'reset_count'
+        doc: "reset_count"
         type: str
         terminator: 0x2C
         encoding: utf8
@@ -179,7 +309,7 @@ types:
         terminator: 0x2C
         encoding: utf8
       - id: mcu_10mv_raw
-        doc: 'mcu_10mv'
+        doc: "mcu_10mv"
         type: str
         terminator: 0x2C
         encoding: utf8
@@ -188,7 +318,7 @@ types:
         terminator: 0x2C
         encoding: utf8
       - id: batt_raw
-        doc: 'batt'
+        doc: "batt"
         type: str
         terminator: 0x2C
         encoding: utf8
@@ -197,12 +327,12 @@ types:
         terminator: 0x2C
         encoding: utf8
       - id: temp_cpu_raw
-        doc: 'temp_cpu'
+        doc: "temp_cpu"
         type: str
         terminator: 0x2C
         encoding: utf8
       - id: temp_pa_ntc_raw
-        doc: 'temp_pa_ntc'
+        doc: "temp_pa_ntc"
         type: str
         terminator: 0x2C
         encoding: utf8
@@ -211,32 +341,32 @@ types:
         terminator: 0x2C
         encoding: utf8
       - id: sig_rx_immediate_raw
-        doc: 'sig_rx_immediate'
+        doc: "sig_rx_immediate"
         type: str
         terminator: 0x2C
         encoding: utf8
       - id: sig_rx_avg_raw
-        doc: 'sig_rx_avg'
+        doc: "sig_rx_avg"
         type: str
         terminator: 0x2C
         encoding: utf8
       - id: sig_rx_max_raw
-        doc: 'sig_rx_max'
+        doc: "sig_rx_max"
         type: str
         terminator: 0x2C
         encoding: utf8
       - id: sig_background_immediate_raw
-        doc: 'sig_background_immediate'
+        doc: "sig_background_immediate"
         type: str
         terminator: 0x2C
         encoding: utf8
       - id: sig_background_avg_raw
-        doc: 'sig_background_avg'
+        doc: "sig_background_avg"
         type: str
         terminator: 0x2C
         encoding: utf8
       - id: sig_background_max_raw
-        doc: 'sig_background_max'
+        doc: "sig_background_max"
         type: str
         terminator: 0x2C
         encoding: utf8
@@ -245,12 +375,12 @@ types:
         terminator: 0x2C
         encoding: utf8
       - id: rf_packets_received_raw
-        doc: 'rf_packets_received'
+        doc: "rf_packets_received"
         type: str
         terminator: 0x2C
         encoding: utf8
       - id: rf_packets_transmitted_raw
-        doc: 'rf_packets_transmitted'
+        doc: "rf_packets_transmitted"
         type: str
         terminator: 0x2C
         encoding: utf8
@@ -259,12 +389,12 @@ types:
         terminator: 0x2C
         encoding: utf8
       - id: ax25_packets_received_raw
-        doc: 'ax25_packets_received'
+        doc: "ax25_packets_received"
         type: str
         terminator: 0x2C
         encoding: utf8
       - id: ax25_packets_transmitted_raw
-        doc: 'ax25_packets_transmitted'
+        doc: "ax25_packets_transmitted"
         type: str
         terminator: 0x2C
         encoding: utf8
@@ -273,12 +403,12 @@ types:
         terminator: 0x2C
         encoding: utf8
       - id: digipeater_rx_count_raw
-        doc: 'digipeater_rx_count'
+        doc: "digipeater_rx_count"
         type: str
         terminator: 0x2C
         encoding: utf8
       - id: digipeater_tx_count_raw
-        doc: 'digipeater_tx_count'
+        doc: "digipeater_tx_count"
         type: str
         terminator: 0x2C
         encoding: utf8
@@ -287,12 +417,12 @@ types:
         terminator: 0x2C
         encoding: utf8
       - id: csp_received_raw
-        doc: 'csp_received'
+        doc: "csp_received"
         type: str
         terminator: 0x2C
         encoding: utf8
       - id: csp_transmitted_raw
-        doc: 'csp_transmitted'
+        doc: "csp_transmitted"
         type: str
         terminator: 0x2C
         encoding: utf8
@@ -301,12 +431,12 @@ types:
         terminator: 0x2C
         encoding: utf8
       - id: i2c1_received_raw
-        doc: 'i2c1_received'
+        doc: "i2c1_received"
         type: str
         terminator: 0x2C
         encoding: utf8
       - id: i2c1_transmitted_raw
-        doc: 'i2c1_transmitted'
+        doc: "i2c1_transmitted"
         type: str
         terminator: 0x2C
         encoding: utf8
@@ -315,12 +445,12 @@ types:
         terminator: 0x2C
         encoding: utf8
       - id: i2c2_received_raw
-        doc: 'i2c2_received'
+        doc: "i2c2_received"
         type: str
         terminator: 0x2C
         encoding: utf8
       - id: i2c2_transmitted_raw
-        doc: 'i2c2_transmitted'
+        doc: "i2c2_transmitted"
         type: str
         terminator: 0x2C
         encoding: utf8
@@ -329,12 +459,12 @@ types:
         terminator: 0x2C
         encoding: utf8
       - id: rs485_received_raw
-        doc: 'rs485_received'
+        doc: "rs485_received"
         type: str
         terminator: 0x2C
         encoding: utf8
       - id: rs485_transmitted_raw
-        doc: 'rs485_transmitted'
+        doc: "rs485_transmitted"
         type: str
         terminator: 0x2C
         encoding: utf8
@@ -343,12 +473,12 @@ types:
         terminator: 0x2C
         encoding: utf8
       - id: csp_mcu_received_raw
-        doc: 'csp_mcu_received'
+        doc: "csp_mcu_received"
         type: str
         terminator: 0x2C
         encoding: utf8
       - id: csp_mcu_transmitted_raw
-        doc: 'csp_mcu_transmitted'
+        doc: "csp_mcu_transmitted"
         type: str
         size-eos: true
         encoding: utf8
@@ -412,10 +542,3 @@ types:
         value: csp_mcu_received_raw.to_i
       csp_mcu_transmitted:
         value: csp_mcu_transmitted_raw.to_i
-
-  obc:
-    seq:
-      - id: string
-        type: str
-        size-eos: true
-        encoding: utf8
