@@ -4,8 +4,8 @@ meta:
   endian: be
 doc: |
   :field data: frame.cspheader.data
-  :field callsign: frame.data.callsign
-  :field bobcat1: frame.data.bobcat1
+  :field callsign: frame.data.callsigns.callsign
+  :field bobcat1: frame.data.callsigns.bobcat1
   :field bat_v: frame.data.bat_v
   :field bat_i_out: frame.data.bat_i_out
   :field bat_i_in: frame.data.bat_i_in
@@ -33,8 +33,8 @@ doc: |
   :field checksum: frame.hk_frame.a3200_hktable0.checksum
   :field a3200_hktable0_timestamp: frame.hk_frame.a3200_hktable0.timestamp
   :field source: frame.hk_frame.a3200_hktable0.source
-  :field callsign: frame.hk_frame.callsign
-  :field bobcat1: frame.hk_frame.bobcat1
+  :field callsign: frame.hk_frame.callsigns.callsign
+  :field bobcat1: frame.hk_frame.callsigns.bobcat1
   :field bat_v: frame.hk_frame.bat_v
   :field bat_i_in: frame.hk_frame.bat_i_in
   :field bat_i_out: frame.hk_frame.bat_i_out
@@ -88,8 +88,8 @@ doc: |
   :field a3200_hktable_17_1_checksum: frame.extra_frame.a3200_hktable_17_1.checksum
   :field a3200_hktable_17_1_timestamp: frame.extra_frame.a3200_hktable_17_1.timestamp
   :field a3200_hktable_17_1_source: frame.extra_frame.a3200_hktable_17_1.source
-  :field callsign: frame.extra_frame.callsign
-  :field bobcat1: frame.extra_frame.bobcat1
+  :field callsign: frame.extra_frame.callsigns.callsign
+  :field bobcat1: frame.extra_frame.callsigns.bobcat1
   :field coll_running: frame.extra_frame.coll_running
   :field lat: frame.extra_frame.lat
   :field long: frame.extra_frame.long
@@ -150,12 +150,21 @@ types:
       - id: data
         type: u4
 
-  basic:
+  callsigns:
     seq:
       - id: callsign
-        contents: ["W8PZS", 0]
+        type: strz
+        encoding: ASCII
+        valid: '"W8PZS"'
       - id: bobcat1
-        contents: ["BOBCAT-1", 0]
+        type: strz
+        encoding: ASCII
+        valid: '"BOBCAT-1"'
+
+  basic:
+    seq:
+      - id: callsigns
+        type: callsigns
       - id: bat_v
         type: u2
       - id: bat_i_out
@@ -221,10 +230,8 @@ types:
     seq:
       - id: a3200_hktable0
         type: beacon_element_header
-      - id: callsign
-        contents: ["W8PZS", 0]
-      - id: bobcat1
-        contents: ["BOBCAT-1", 0]
+      - id: callsigns
+        type: callsigns
       - id: bat_v
         type: u2
       - id: bat_i_in
@@ -326,10 +333,8 @@ types:
     seq:
       - id: a3200_hktable_17_1
         type: beacon_element_header
-      - id: callsign
-        contents: ["W8PZS", 0]
-      - id: bobcat1
-        contents: ["BOBCAT-1", 0]
+      - id: callsigns
+        type: callsigns
       - id: coll_running
         type: u1
       - id: lat
