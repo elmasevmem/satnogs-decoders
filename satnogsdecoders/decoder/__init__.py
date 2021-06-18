@@ -40,6 +40,7 @@ from .ksu import Ksu
 from .lightsail2 import Lightsail2
 from .meznsat import Meznsat
 from .minxss import Minxss
+from .mirsat1 import Mirsat1
 from .mitee1 import Mitee1
 from .mxl import Mxl
 from .mysat import Mysat
@@ -99,6 +100,7 @@ __all__ = [
     'Meznsat',
     'Minxss',
     'Mitee1',
+    'Mirsat1',
     'Mxl',
     'Mysat',
     'Netsat',
