@@ -127,11 +127,6 @@ secret_detection:
   needs:
     - job: compile
       artifacts: true
-secret_detection_default_branch:
-  stage: security
-  needs:
-    - job: compile
-      artifacts: true
 license_scanning:
   stage: security
   needs:
