@@ -200,6 +200,9 @@ seq:
 instances:
   framelength:
     value: _io.size
+  frametype:
+    pos: 0x1d
+    type: u2
 types:
   ax25_frame:
     seq:
@@ -269,10 +272,10 @@ types:
         size: 6
       - id: beacon
         type:
-          switch-on: _root.framelength
+          switch-on: _root.frametype
           cases:
-            256: beacon_a_t
-            259: beacon_b_t
+            0x0319: beacon_a_t
+            _: beacon_b_t
   beacon_header_t:
     seq:
       - id: packet_type
@@ -593,69 +596,69 @@ types:
       - id: eps_bus_current_3
         type: b10
       - id: adcs_raw_gyro_rate_0
-        type: s2
+        type: b16
       - id: adcs_raw_gyro_rate_1
-        type: s2
+        type: b16
       - id: adcs_raw_gyro_rate_2
-        type: s2
+        type: b16
       - id: adcs_mtq_direction_duty_0
-        type: u1
+        type: b8
       - id: adcs_mtq_direction_duty_1
-        type: u1
+        type: b8
       - id: adcs_mtq_direction_duty_2
-        type: u1
+        type: b8
       - id: adcs_mtq_direction_duty_3
-        type: u1
+        type: b8
       - id: adcs_mtq_direction_duty_4
-        type: u1
+        type: b8
       - id: adcs_mtq_direction_duty_5
-        type: u1
+        type: b8
       - id: adcs_status
-        type: u2
+        type: b16
       - id: adcs_bus_voltage_0
-        type: u2
+        type: b16
       - id: adcs_bus_voltage_1
-        type: u2
+        type: b16
       - id: adcs_bus_voltage_2
-        type: u2
+        type: b16
       - id: adcs_bus_current_0
-        type: u2
+        type: b16
       - id: adcs_bus_current_1
-        type: u2
+        type: b16
       - id: adcs_bus_current_2
-        type: u2
+        type: b16
       - id: adcs_board_temperature
-        type: u2
+        type: b16
       - id: adcs_adc_reference
-        type: u2
+        type: b16
       - id: adcs_sensor_current
-        type: u2
+        type: b16
       - id: adcs_mtq_current
-        type: u2
+        type: b16
       - id: adcs_array_temperature_0
-        type: u2
+        type: b16
       - id: adcs_array_temperature_1
-        type: u2
+        type: b16
       - id: adcs_array_temperature_2
-        type: u2
+        type: b16
       - id: adcs_array_temperature_3
-        type: u2
+        type: b16
       - id: adcs_array_temperature_4
-        type: u2
+        type: b16
       - id: adcs_array_temperature_5
-        type: u2
+        type: b16
       - id: adcs_css_raw_0
-        type: u2
+        type: b16
       - id: adcs_css_raw_1
-        type: u2
+        type: b16
       - id: adcs_css_raw_2
-        type: u2
+        type: b16
       - id: adcs_css_raw_3
-        type: u2
+        type: b16
       - id: adcs_css_raw_4
-        type: u2
+        type: b16
       - id: adcs_css_raw_5
-        type: u2
+        type: b16
       - id: fss_active_0
         type: b2
       - id: fss_active_1
@@ -681,25 +684,25 @@ types:
       - id: css_active_selected_5
         type: b2
       - id: adcs_sun_processed_0
-        type: u2
+        type: b16
       - id: adcs_sun_processed_1
-        type: u2
+        type: b16
       - id: adcs_sun_processed_2
-        type: u2
+        type: b16
       - id: reserved_0
-        type: u2
+        type: b16
       - id: reserved_1
-        type: u2
+        type: b16
       - id: reserved_2
-        type: u2
+        type: b16
       - id: reserved_3
-        type: u2
+        type: b16
       - id: adcs_detumble_counter
-        type: u2
+        type: b16
       - id: adcs_mode
-        type: u2
+        type: b16
       - id: adcs_state
-        type: u2
+        type: b16
       - id: reserved_4
         type: b10
       - id: reserved_5
@@ -713,21 +716,21 @@ types:
       - id: cmc_rx_lock
         type: b1
       - id: cmc_rx_frame_count
-        type: u2
+        type: b16
       - id: cmc_rx_packet_count
-        type: u2
+        type: b16
       - id: cmc_rx_dropped_error_count
-        type: u2
+        type: b16
       - id: cmc_rx_crc_error_count
-        type: u2
+        type: b16
       - id: cmc_rx_overrun_error_count
-        type: u1
+        type: b8
       - id: cmc_rx_protocol_error_count
-        type: u2
+        type: b16
       - id: cmc_smps_temperature
-        type: s1
+        type: b8
       - id: cmc_pa_temperature
-        type: s1
+        type: b8
       - id: ax25_mux_channel_enabled_0
         type: b1
       - id: ax25_mux_channel_enabled_1
@@ -822,11 +825,7 @@ types:
         type: b1
       - id: padding
         type: b5
-      - id: offset
-        type: b8
       - id: checksumbytes
-        type: u2
+        type: b16
       - id: tail
         size: 97
-      - id: unparsed
-        size-eos: true
