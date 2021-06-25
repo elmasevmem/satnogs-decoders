@@ -25,6 +25,7 @@ from .csim import Csim
 from .cubebel1 import Cubebel1
 from .cubesatsim import Cubesatsim
 from .delfin3xt import Delfin3xt
+from .dhabisat import Dhabisat
 from .diy1 import Diy1
 from .duchifat3 import Duchifat3
 from .elfin import Elfin
@@ -84,6 +85,7 @@ __all__ = [
     'Cubesatsim',
     'Csim',
     'Delfin3xt',
+    'Dhabisat',
     'Diy1',
     'Duchifat3',
     'Elfin',
