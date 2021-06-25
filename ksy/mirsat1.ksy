@@ -595,11 +595,11 @@ types:
         type: b10
       - id: eps_bus_current_3
         type: b10
-      - id: adcs_raw_gyro_rate_0
+      - id: adcs_raw_gyro_rate_0_bits
         type: b16
-      - id: adcs_raw_gyro_rate_1
+      - id: adcs_raw_gyro_rate_1_bits
         type: b16
-      - id: adcs_raw_gyro_rate_2
+      - id: adcs_raw_gyro_rate_2_bits
         type: b16
       - id: adcs_mtq_direction_duty_0
         type: b8
@@ -727,9 +727,9 @@ types:
         type: b8
       - id: cmc_rx_protocol_error_count
         type: b16
-      - id: cmc_smps_temperature
+      - id: cmc_smps_temperature_bits
         type: b8
-      - id: cmc_pa_temperature
+      - id: cmc_pa_temperature_bits
         type: b8
       - id: ax25_mux_channel_enabled_0
         type: b1
@@ -829,3 +829,29 @@ types:
         type: b16
       - id: tail
         size: 97
+    instances:
+      adcs_raw_gyro_rate_0:
+        value: >-
+          (adcs_raw_gyro_rate_0_bits & 0x8000) == 1 ?
+          (-1 * (adcs_raw_gyro_rate_0_bits & 0x7fff)) :
+          (adcs_raw_gyro_rate_0_bits & 0x7fff)
+      adcs_raw_gyro_rate_1:
+        value: >-
+          (adcs_raw_gyro_rate_1_bits & 0x8000) == 1 ?
+          (-1 * (adcs_raw_gyro_rate_1_bits & 0x7fff)) :
+          (adcs_raw_gyro_rate_1_bits & 0x7fff)
+      adcs_raw_gyro_rate_2:
+        value: >-
+          (adcs_raw_gyro_rate_1_bits & 0x8000) == 1 ?
+          (-1 * (adcs_raw_gyro_rate_1_bits & 0x7fff)) :
+          (adcs_raw_gyro_rate_1_bits & 0x7fff)
+      cmc_smps_temperature:
+        value: >-
+          (cmc_smps_temperature_bits & 0x80) == 1 ?
+          (-1 * (cmc_smps_temperature_bits & 0x7f)) :
+          (cmc_smps_temperature_bits & 0x7f)
+      cmc_pa_temperature:
+        value: >-
+          (cmc_pa_temperature_bits & 0x80) == 1 ?
+          (-1 * (cmc_pa_temperature_bits & 0x7f)) :
+          (cmc_pa_temperature_bits & 0x7f)
