@@ -13,13 +13,13 @@ doc: |
   :field rpt_callsign: ax25_frame.ax25_header.repeater.rpt_instance[0].rpt_callsign_raw.callsign_ror.callsign
   :field ctl: ax25_frame.ax25_header.ctl
   :field pid: ax25_frame.payload.pid
-  :field data_type: ax25_frame.payload.ax25_info.beacon_type.data_type
-  :field time_stamp: ax25_frame.payload.ax25_info.beacon_type.time_stamp
-  :field file_index: ax25_frame.payload.ax25_info.beacon_type.file_index
-  :field interval: ax25_frame.payload.ax25_info.beacon_type.interval
-  :field total_packets: ax25_frame.payload.ax25_info.beacon_type.total_packets
-  :field current_packet: ax25_frame.payload.ax25_info.beacon_type.current_packet
-  :field callsign: ax25_frame.payload.ax25_info.beacon_type.callsign
+  :field data_type: ax25_frame.payload.ax25_info.dhabisat_header.data_type
+  :field time_stamp: ax25_frame.payload.ax25_info.dhabisat_header.time_stamp
+  :field file_index: ax25_frame.payload.ax25_info.dhabisat_header.file_index
+  :field interval: ax25_frame.payload.ax25_info.dhabisat_header.interval
+  :field total_packets: ax25_frame.payload.ax25_info.dhabisat_header.total_packets
+  :field current_packet: ax25_frame.payload.ax25_info.dhabisat_header.current_packet
+  :field payload_ax25_info_beacon_type_callsign: ax25_frame.payload.ax25_info.beacon_type.callsign
   :field obc_mode: ax25_frame.payload.ax25_info.beacon_type.obc_mode
   :field obc_reset_count: ax25_frame.payload.ax25_info.beacon_type.obc_reset_count
   :field obc_timestamp: ax25_frame.payload.ax25_info.beacon_type.obc_timestamp
@@ -65,6 +65,8 @@ doc: |
   :field cubewheel2_enabled: ax25_frame.payload.ax25_info.beacon_type.cubewheel2_enabled
   :field cubewheel3_enabled: ax25_frame.payload.ax25_info.beacon_type.cubewheel3_enabled
   :field cubestar_enabled: ax25_frame.payload.ax25_info.beacon_type.cubestar_enabled
+  :field gps_receiver_enabled: ax25_frame.payload.ax25_info.beacon_type.gps_receiver_enabled
+  :field gps_lna_power_enabled: ax25_frame.payload.ax25_info.beacon_type.gps_lna_power_enabled
   :field motor_driver_enabled: ax25_frame.payload.ax25_info.beacon_type.motor_driver_enabled
   :field sun_is_above_local_horizon: ax25_frame.payload.ax25_info.beacon_type.sun_is_above_local_horizon
   :field cubesense1_communications_error: ax25_frame.payload.ax25_info.beacon_type.cubesense1_communications_error
@@ -108,6 +110,9 @@ doc: |
   :field cubestar_runtime_error: ax25_frame.payload.ax25_info.beacon_type.cubestar_runtime_error
   :field magnetometer_error: ax25_frame.payload.ax25_info.beacon_type.magnetometer_error
   :field rate_sensor_failure: ax25_frame.payload.ax25_info.beacon_type.rate_sensor_failure
+  :field padding_1: ax25_frame.payload.ax25_info.beacon_type.padding_1
+  :field padding_2: ax25_frame.payload.ax25_info.beacon_type.padding_2
+  :field padding_3: ax25_frame.payload.ax25_info.beacon_type.padding_3
   :field estimated_roll_angle: ax25_frame.payload.ax25_info.beacon_type.estimated_roll_angle
   :field estimated_pitch_angle: ax25_frame.payload.ax25_info.beacon_type.estimated_pitch_angle
   :field estimated_yaw_angle: ax25_frame.payload.ax25_info.beacon_type.estimated_yaw_angle
@@ -249,13 +254,15 @@ types:
         size-eos: true
   dhabisat_payload:
     seq:
+      - id: dhabisat_header
+        type: dhabisat_header_t
       - id: beacon_type
         type:
           switch-on: _io.size
           cases:
             187: dhabisat_beacon
             _: dhabisat_generic_packet
-  dhabisat_beacon:
+  dhabisat_header_t:
     seq:
       - id: data_type
         -orig-id: data_type
@@ -281,6 +288,8 @@ types:
         -orig-id: current_packet
         type: u2
         doc: 'value = current_packet'
+  dhabisat_beacon:
+    seq:
       - id: callsign
         -orig-id: Callsign
         type: str
