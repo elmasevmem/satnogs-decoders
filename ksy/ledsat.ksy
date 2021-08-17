@@ -61,6 +61,8 @@ doc: |
   :field nx_sun_sensor_coarse: csp_data.payload.nx_sun_sensor_coarse
   :field ny_sun_sensor_coarse: csp_data.payload.ny_sun_sensor_coarse
   :field nz_sun_sensor_coarse: csp_data.payload.nz_sun_sensor_coarse
+  :field eps_outputs_status: csp_data.payload.eps_outputs_status
+  :field obc_boot_counter: csp_data.payload.obc_boot_counter
   :field leds_status: csp_data.payload.leds_status
   :field gps_status: csp_data.payload.gps_status
   :field gps_fix_time: csp_data.payload.gps_fix_time
@@ -121,6 +123,11 @@ types:
     seq:
       - id: telemetry_identifier
         type: u2
+        valid:
+          any-of:
+            - 0x1628  # current telemetry
+            - 0x1629  # stored telemetry
+            - 0x162a  # beacon
         doc: 'Telemetry Identifier, probably usabel to determine packet type'
       - id: unix_ts_ms
         type: u2
@@ -184,13 +191,15 @@ types:
         doc: 'Battery voltage, [mV]'
       - id: gps_current
         type: u1
-        doc: 'GPS current (x0.15), gps_current * 0.15 [mV]'
+        doc: 'GPS current (x0.15), val = gps_current / 0.15 [mV]'
+      - id: pad_0
+        type: u1
       - id: eps_boot_count
         type: u2
         doc: 'EPS boot count, [#]'
       - id: trx_pa_temp
-        type: u2
-        doc: 'Temperature of transceiver PA, transceiver_pa_temp * 10 [degC]'
+        type: s2
+        doc: 'Temperature of transceiver PA, val = transceiver_pa_temp / 10 [degC]'
       - id: trx_total_tx_cnt
         type: u4
         doc: 'Transceiver total TX count, [#]'
@@ -205,46 +214,46 @@ types:
         doc: 'Radio bootcounter, [#]'
       - id: obc_temp_1
         type: s2
-        doc: 'OBC temperature #1, obc_temp_1 * 10 [degC]'
+        doc: 'OBC temperature #1, val = obc_temp_1 / 10 [degC]'
       - id: obc_temp_2
         type: s2
-        doc: 'OBC temperature #1, obc_temp_2 * 10 [degC]'
+        doc: 'OBC temperature #1, val = obc_temp_2 / 10 [degC]'
       - id: gyro_x
         type: s2
-        doc: 'Gyroscope X, gyro_x * 100 [deg/s]'
+        doc: 'Gyroscope X, val = gyro_x / 100 [deg/s]'
       - id: gyro_y
         type: s2
-        doc: 'Gyroscope Y, gyro_y * 100 [deg/s]'
+        doc: 'Gyroscope Y, val = gyro_y / 100 [deg/s]'
       - id: gyro_z
         type: s2
-        doc: 'Gyroscope Z, gyro_z * 100 [deg/s]'
+        doc: 'Gyroscope Z, val = gyro_z / 100 [deg/s]'
       - id: mag_x
-        type: u2
-        doc: 'Magnetometer X, [mG]'
+        type: s2
+        doc: 'Magnetometer X, val = mag_x / 10 [mG]'
       - id: mag_y
-        type: u2
-        doc: 'Magnetometer Y, [mG]'
+        type: s2
+        doc: 'Magnetometer Y, val = mag_y / 10 [mG]'
       - id: mag_z
-        type: u2
-        doc: 'Magnetometer Z, [mG]'
+        type: s2
+        doc: 'Magnetometer Z, val = mag_z / 10 [mG]'
       - id: px_solar_panel_temp
         type: s2
-        doc: 'Temperature of +X solar panel, px_solar_panel_temp * 100 [degC]'
+        doc: 'Temperature of +X solar panel, val = px_solar_panel_temp / 100 [degC]'
       - id: py_solar_panel_temp
         type: s2
-        doc: 'Temperature of +Y solar panel, py_solar_panel_temp * 100 [degC]'
+        doc: 'Temperature of +Y solar panel, val = py_solar_panel_temp / 100 [degC]'
       - id: nx_solar_panel_temp
         type: s2
-        doc: 'Temperature of -X solar panel, nx_solar_panel_temp * 100 [degC]'
+        doc: 'Temperature of -X solar panel, val = nx_solar_panel_temp / 100 [degC]'
       - id: ny_solar_panel_temp
         type: s2
-        doc: 'Temperature of -Y solar panel, ny_solar_panel_temp * 100 [degC]'
+        doc: 'Temperature of -Y solar panel, val = ny_solar_panel_temp / 100 [degC]'
       - id: pz_solar_panel_temp
         type: s2
-        doc: 'Temperature of +Z solar panel, pz_solar_panel_temp * 100 [degC]'
+        doc: 'Temperature of +Z solar panel, val = pz_solar_panel_temp / 100 [degC]'
       - id: nz_solar_panel_temp
         type: s2
-        doc: 'Temperature of -Z solar panel, nz_solar_panel_temp * 100 [degC]'
+        doc: 'Temperature of -Z solar panel, val = nz_solar_panel_temp / 100 [degC]'
       - id: px_sun_sensor_coarse
         type: u2
         doc: 'Coarse Sun sensor +X, [mV]'
@@ -263,42 +272,58 @@ types:
       - id: nz_sun_sensor_coarse
         type: u2
         doc: 'Coarse Sun sensor -Z, [mV]'
+      - id: eps_outputs_status
+        type: u1
+        doc: 'EPS outputs status'
+      - id: pad_1
+        type: u1
+      - id: obc_boot_counter
+        type: s2
+        doc: 'OBC boot sounter'
       - id: leds_status
         type: u1
         doc: 'Status of the LEDs'
+      - id: pad_2
+        type: u1
       - id: gps_status
         type: u1
         doc: 'GPS status flag'
+      - id: pad_3
+        type: u1
       - id: gps_fix_time
         type: u4
         doc: 'GPS fix time'
       - id: gps_lat
-        type: u4
-        doc: 'GPS Latidude, gps_lat * 10E-6 [deg]'
+        type: s4
+        doc: 'GPS Latidude, val = gps_lat / 10E6 [deg]'
       - id: gps_lon
-        type: u4
-        doc: 'GPS Longitude, gps_lon * 10E-6 [deg]'
+        type: s4
+        doc: 'GPS Longitude, val = gps_lon / 10E6 [deg]'
       - id: gps_alt
-        type: u4
-        doc: 'GPS Altitude'
+        type: s4
+        doc: 'GPS Altitude, [m]'
       - id: software_status
         type: u1
         doc: 'Software status flag'
+      - id: pad_4
+        type: u1
       - id: ext_gyro_x
         type: s2
-        doc: 'External Gyroscope X, ext_gyro_x * 100 [deg/s]'
+        doc: 'External Gyroscope X, val = ext_gyro_x / -100 [deg/s]'
       - id: ext_gyro_y
         type: s2
-        doc: 'External Gyroscope Y, ext_gyro_y * 100 [deg/s]'
+        doc: 'External Gyroscope Y, val = ext_gyro_y / -100 [deg/s]'
       - id: ext_gyro_z
         type: s2
-        doc: 'External Gyroscope X, ext_gyro_z * 100 [deg/s]'
+        doc: 'External Gyroscope X, val = ext_gyro_z / 100 [deg/s]'
       - id: ext_mag_x
-        type: u2
-        doc: 'External Magnetometer X, [mG]'
+        type: s2
+        doc: 'External Magnetometer X, val = ext_mag_x / -10 [mG]'
       - id: ext_mag_y
-        type: u2
-        doc: 'External Magnetometer Y, [mG]'
+        type: s2
+        doc: 'External Magnetometer Y, val = ext_mag_y / -10 [mG]'
       - id: ext_mag_z
+        type: s2
+        doc: 'External Magnetometer Z, val = ext_mag_z / 10 [mG]'
+      - id: pad_5
         type: u2
-        doc: 'External Magnetometer Z, [mG]'
