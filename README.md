@@ -82,12 +82,9 @@ SATNOGS_DB_API_TOKEN=1234567890asdfghjkl
 
 ```
 $ ./contrib/manage/fetch_telemetry.py --help
-usage: fetch_telemetry.py [-h] [--source SOURCE] [--base_dir BASE_DIR]
-                          [--max MAX]
-                          norad_id
+usage: fetch_telemetry.py [-h] [--source SOURCE] [--base_dir BASE_DIR] [--max MAX] norad_id
 
-Fetch and store all telemetry data from a satnogs-db instance for a given
-satellite.
+Fetch and store all telemetry data from a satnogs-db instance for a given satellite.
 
 positional arguments:
   norad_id             NORAD ID of the satellite
@@ -96,7 +93,7 @@ optional arguments:
   -h, --help           show this help message and exit
   --source SOURCE      satnogs-db Instance: satnogs, satnogs-dev or sputnix
   --base_dir BASE_DIR  Base directory of the telemetry storage
-  --max MAX            Maximum number of fetched frames.
+  --max MAX            Maximum number of fetched frames. Default: 25
 ```
 
 
@@ -104,11 +101,9 @@ optional arguments:
 
 ```
 $ ./contrib/manage/push_telemetry.py --help
-usage: push_telemetry.py [-h] [--target TARGET] [--max MAX]
-                         telemetry_filename norad_id_import norad_id_export
+usage: push_telemetry.py [-h] [--target TARGET] [--max MAX] telemetry_filename norad_id_import norad_id_export
 
-Push all telemetry data to the target db instance from a local json dump file
-for a given satellite.
+Push all telemetry data to the target db instance from a local json dump file for a given satellite.
 
 positional arguments:
   telemetry_filename  Filname of the telemetry data json dump
@@ -117,9 +112,8 @@ positional arguments:
 
 optional arguments:
   -h, --help          show this help message and exit
-  --target TARGET     target satnogs-db Instance: satnogs, satnogs-dev or
-                      sputnix
-  --max MAX           Maximum number of fetched frames.
+  --target TARGET     target satnogs-db Instance: satnogs, satnogs-dev or sputnix
+  --max MAX           Maximum number of frames to be submitted.
 ```
 
 
