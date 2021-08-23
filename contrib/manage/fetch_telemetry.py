@@ -74,8 +74,8 @@ if __name__ == "__main__":
                         help='Base directory of the telemetry storage')
     parser.add_argument('--max',
                         type=int,
-                        default=None,
-                        help='Maximum number of fetched frames.')
+                        default=25,
+                        help='Maximum number of fetched frames. Default: 25')
     args = parser.parse_args()
 
     fetch_and_store_telemetry(args.norad_id, args.max, args.source, args.base_dir)

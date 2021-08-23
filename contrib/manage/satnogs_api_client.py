@@ -1,11 +1,24 @@
 import requests
 import re
+import sys
 
 
 NETWORK_DEV_BASE_URL = 'https://network-dev.satnogs.org'
 NETWORK_BASE_URL = 'https://network.satnogs.org'
 DB_BASE_URL = 'https://db.satnogs.org'
 DB_DEV_BASE_URL = 'https://db-dev.satnogs.org'
+
+
+def satnogs_api_get(url, api_token):
+    try:
+        r = requests.get(url=url, headers={'Authorization': 'Token ' + api_token})
+        r.raise_for_status()
+    except requests.exceptions.RequestException as e:
+        print("ERROR:")
+        print("Response: {}".format(r.text))
+        sys.exit(-1)
+
+    return r
 
 
 def fetch_observation_data_from_id(norad_id, start, end, prod=True):
@@ -113,46 +126,46 @@ def fetch_tle_of_observation(observation_id, prod=True):
     return [obs_tle_2, obs_tle_3]
 
 
-def fetch_telemetry(norad_id, max_frames, url, api_key):
+def fetch_telemetry(norad_id, max_frames, url, api_token):
     # http://db-dev.satnogs.org/api/telemetry/?satellite=43595
 
     query_str = '{}/api/telemetry/?satellite={}'
 
     url = query_str.format(url, norad_id)
 
-    print(url)
-    r = requests.get(url=url, headers={'Authorization': 'Token ' + api_key})
+    response = satnogs_api_get(url, api_token)
+    frames = response.json()
 
-    if r.status_code != requests.codes.ok:
+    if len(frames) == 0:
         print("No telemetry found for {}.".format(norad_id))
+        sys.exit(0)
 
-    telemetry = r.json()
+    next_page_available = ('Link' in response.headers.keys())
 
-    next_page_available = ('Link' in r.headers.keys())
-
-    if next_page_available and (not max_frames or len(telemetry) < max_frames):
-        parts = r.headers['Link'].split(',')
+    if next_page_available and len(frames) < max_frames:
+        parts = response.headers['Link'].split(',')
         for part in parts:
             if part[-5:-1] == 'next':
                 next_page_url = part[1:-13]
 
-    while next_page_available and (not max_frames or len(telemetry) < max_frames):
-        print(next_page_url)
-        r = requests.get(url=next_page_url)
-
-        telemetry.extend(r.json())
+    while next_page_available and (not max_frames or len(frames) < max_frames):
+        response = satnogs_api_get(url, api_token)
+        frames.extend(response.json())
 
         next_page_available = False
 
-        if 'Link' in r.headers.keys():
-            parts = r.headers['Link'].split(',')
+        if 'Link' in response.headers.keys():
+            parts = response.headers['Link'].split(',')
             for part in parts:
                 if part[-5:-1] == 'next':
                     next_page_url = part[1:-13]
                     next_page_available = True
 
+    # We might have fetched more then the required number of frames.
+    # Discard the surplus
+    frames = frames[:max_frames]
 
-    return telemetry
+    return frames
 
 
 def post_telemetry(norad_id,
