@@ -67,7 +67,7 @@ if __name__ == "__main__":
     parser.add_argument('--max',
                         type=int,
                         default=None,
-                        help='Maximum number of fetched frames.')
+                        help='Maximum number of frames to be submitted.')
     args = parser.parse_args()
 
     _push_telemetry(args.telemetry_filename,
