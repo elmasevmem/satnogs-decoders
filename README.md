@@ -62,14 +62,21 @@ pip install -e .
 
 Some helper commands will only be available after installing the package.
 
+### Installation
+
+The helper scripts need a few additional dependencies which can be installed via pip:
+```
+pip install -r contrib/manage/requirements.txt
+```
+
 ### Fetch telemetry
 
-To fetch telemetry you will need an API key. you will have to register yourself on [https://db.satnogs.org](https://db.satnogs.org) in order to get it.
+To fetch telemetry you will need an API Token. You will have to register yourself on [https://db.satnogs.org](https://db.satnogs.org) in order to get it.
 
-Once you have your key, you have to setup the `DB_API_KEY` variable in the `fetch_telemetry.py` file :
+Once you have your token create a new file `.env` in the current directory based on "./contrib/manage/env-dist" and add your token:
 
 ```
-DB_API_KEY = '1234567890asdfghjkl'
+SATNOGS_DB_API_TOKEN=1234567890asdfghjkl
 ```
 
 
