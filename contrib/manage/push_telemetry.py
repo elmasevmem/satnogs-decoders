@@ -12,20 +12,7 @@ from qth_locator import square_to_location, location_to_square
 from db_helpers import gridsquare
 
 
-norad_id_siriussat1 = 43595
-norad_id_siriussat2 = 43596
-norad_id_siriussat1_old = 99970
-norad_id_siriussat2_old = 99971
-norad_id_siriussat3_old = 99972
-norad_id_skcube = 42789
 DB_SPUTNIX_BASE_URL = 'http://db.satnogs.sputnix.ru'
-
-
-# filename = './telemetry/sputnix/20180826192616_telemetry_99970.json'
-telemetry_filename = './telemetry/sputnix/20180826192634_telemetry_99971.json'
-norad_id_import = norad_id_siriussat2_old
-norad_id_export = norad_id_siriussat2
-
 db_base_urls = {'satnogs': DB_BASE_URL,
                 'satnogs-dev': DB_DEV_BASE_URL,
                 'sputnix': DB_SPUTNIX_BASE_URL}
