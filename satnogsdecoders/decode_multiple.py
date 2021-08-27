@@ -12,6 +12,8 @@ import re
 import sys
 from datetime import datetime
 
+from kaitaistruct import KaitaiStructError
+
 import satnogsdecoders.decode_frame as decode_frame
 from satnogsdecoders import __version__ as decoders_version
 
@@ -117,7 +119,8 @@ def parse_csv_file(dname, params, json_obj, verbose):
                 json_obj.append(
                     create_point(decode_frame.decode_frame(dname, bindata),
                                  timestamp, dname, decoders_version))
-            except Exception as error:  # pylint: disable=broad-except
+            # pylint: disable=broad-except
+            except (Exception, KaitaiStructError) as error:
                 if verbose is True:
                     print('^~~~ Invalid frame!', file=sys.stderr)
                     print(error, file=sys.stderr)
