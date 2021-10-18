@@ -194,6 +194,73 @@ doc: |
   :field soh_tracker_ctrl_aid_status_bit10: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.soh_tracker_ctrl.aid_status_bit10
   :field soh_tracker_ctrl_aid_status_bit9: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.soh_tracker_ctrl.aid_status_bit9
   :field soh_tracker_ctrl_star_id_status: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.soh_tracker_ctrl.star_id_status
+  :field pld_pkt_ccsds_version: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.ccsds_version
+  :field pld_pkt_packet_type: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.packet_type
+  :field pld_pkt_secondary_header_flag: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.secondary_header_flag
+  :field pld_pkt_application_process_id: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.application_process_id
+  :field pld_pkt_sequence_flags: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.sequence_flags
+  :field pld_pkt_sequence_count: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.sequence_count
+  :field pld_pkt_packet_length: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.packet_length
+  :field pld_sw_stat_sh_coarse: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.sh_coarse
+  :field pld_sw_stat_sh_fine: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.sh_fine
+  :field pld_sw_stat_pld_sw_ver_maj: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.pld_sw_ver_maj
+  :field pld_sw_stat_pld_sw_ver_min: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.pld_sw_ver_min
+  :field pld_sw_stat_pld_sw_ver_patch: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.pld_sw_ver_patch
+  :field pld_sw_stat_spare: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.spare
+  :field pld_sw_stat_sd_state_card1: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.sd_state_card1
+  :field pld_sw_stat_sd_state_card0: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.sd_state_card0
+  :field pld_sw_stat_zynq_temp: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.zynq_temp
+  :field pld_sw_stat_zynq_vcc_int: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.zynq_vcc_int
+  :field pld_sw_stat_zynq_vcc_aux: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.zynq_vcc_aux
+  :field pld_sw_stat_zynq_vcc_bram: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.zynq_vcc_bram
+  :field pld_sw_stat_zynq_vcc_pint: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.zynq_vcc_pint
+  :field pld_sw_stat_zynq_vcc_paux: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.zynq_vcc_paux
+  :field pld_sw_stat_zynq_vcc_pdr0: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.zynq_vcc_pdr0
+  :field pld_sw_stat_zynq_status: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.zynq_status
+  :field pld_sw_stat_spare8: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.spare8
+  :field pld_sw_stat_roc_temp: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.roc_temp
+  :field pld_sw_stat_ccd_p5: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.ccd_p5
+  :field pld_sw_stat_ccd_p15: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.ccd_p15
+  :field pld_sw_stat_ccd_p32: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.ccd_p32
+  :field pld_sw_stat_ccd_n5: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.ccd_n5
+  :field pld_sw_stat_spare16: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.spare16
+  :field pld_sw_stat_cmd_recv_count: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.cmd_recv_count
+  :field pld_sw_stat_cmd_rjct_count: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.cmd_rjct_count
+  :field pld_sw_stat_cmd_succ_count: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.cmd_succ_count
+  :field pld_sw_stat_cmd_succ_op: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.cmd_succ_op
+  :field pld_sw_stat_cmd_rjct_op: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.cmd_rjct_op
+  :field pld_sw_stat_cmd_fail_code: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.cmd_fail_code
+  :field pld_sw_stat_spare6: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.spare6
+  :field pld_sw_stat_arm_state_sc: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.arm_state_sc
+  :field pld_sw_stat_arm_state_dbg: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.arm_state_dbg
+  :field pld_sw_stat_log_write_count: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.log_write_count
+  :field pld_sw_stat_log_drop_count: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.log_drop_count
+  :field pld_sw_stat_ccd_ena_state: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.ccd_ena_state
+  :field pld_sw_stat_ccd_ctrl_state: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.ccd_ctrl_state
+  :field pld_sw_stat_ccd_shutter: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.ccd_shutter
+  :field pld_sw_stat_shutter_override: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.shutter_override
+  :field pld_sw_stat_frame_id: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.frame_id
+  :field pld_sw_stat_os_cpu_usage: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.os_cpu_usage
+  :field pld_sw_stat_os_cpu_max: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.os_cpu_max
+  :field pld_sw_stat_time_pps_count: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.time_pps_count
+  :field pld_sw_stat_time_recv_count: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.time_recv_count
+  :field pld_sw_stat_time_miss_count: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.time_miss_count
+  :field pld_sw_stat_fsw_mode: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.fsw_mode
+  :field pld_sw_stat_tec_state: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.tec_state
+  :field pld_sw_stat_tec_slew_rate: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.tec_slew_rate
+  :field pld_sw_stat_tec_setpoint: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.tec_setpoint
+  :field pld_sw_stat_tec_ccd_rtd: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.tec_ccd_rtd
+  :field pld_sw_stat_tec_sc_rtd5: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.tec_sc_rtd5
+  :field pld_sw_stat_tec_sc_rtd4: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.tec_sc_rtd4
+  :field pld_sw_stat_tec_sc_rtd3: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.tec_sc_rtd3
+  :field pld_sw_stat_tec_sc_rtd2: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.tec_sc_rtd2
+  :field pld_sw_stat_tec_sc_rtd1: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.tec_sc_rtd1
+  :field pld_sw_stat_tec_shutter: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.tec_shutter
+  :field pld_sw_stat_tec_volt: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.tec_volt
+  :field pld_sw_stat_tec_avg_curr: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.tec_avg_curr
+  :field pld_sw_stat_tec_curr: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.tec_curr
+  :field pld_sw_stat_img_state: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.img_state
+  :field pld_sw_stat_img_curr_proc_type: ax25_frame.payload.ax25_info.ccsds_space_packet.data_section.user_data_field.user_data_field.img_curr_proc_type
 
 seq:
   - id: ax25_frame
@@ -304,6 +371,7 @@ types:
           switch-on: _parent.packet_primary_header.application_process_id
           cases:
             0x56: cute_bct_soh_t
+            0x1FF: pld_packet_primary_header_t
   secondary_header_t:
     doc: |
       The Secondary Header is a feature of the Space Packet which allows
@@ -991,3 +1059,257 @@ types:
         type: soh_radio_t
       - id: soh_tracker_ctrl
         type: soh_tracker_ctrl_t
+  pld_packet_primary_header_t:
+    seq:
+      - id: ccsds_version
+        type: b3
+      - id: packet_type
+        type: b1
+      - id: secondary_header_flag
+        type: b1
+      - id: application_process_id
+        type: b11
+      - id: sequence_flags
+        type: b2
+      - id: sequence_count
+        type: b14
+      - id: packet_length
+        type: u2
+      - id: user_data_field
+        type:
+          switch-on: application_process_id
+          cases:
+            1: cute_pld_sw_stat_t
+  cute_pld_sw_stat_t:
+    seq:
+      - id: sh_coarse
+        type: u4
+      - id: sh_fine
+        type: u2
+      - id: pld_sw_ver_maj
+        type: u1
+      - id: pld_sw_ver_min
+        type: u1
+      - id: pld_sw_ver_patch
+        type: u1
+      - id: spare
+        type: b6
+      - id: sd_state_card1
+        type: b1
+        doc: |
+          DEAD=0, ALIVE=1
+      - id: sd_state_card0
+        type: b1
+        doc: |
+          DEAD=0, ALIVE=1
+      - id: zynq_temp
+        type: u2
+        doc: |
+          Conversion: temperature = 0.007690*zynq_temp-273.150000
+      - id: zynq_vcc_int
+        type: u2
+        doc: |
+          Conversion: VCC(INT) = 0.000046 * zynq_vcc_int
+      - id: zynq_vcc_aux
+        type: u2
+        doc: |
+          Conversion: VCC(AUX) = 0.000046 * zynq_vcc_aux
+      - id: zynq_vcc_bram
+        type: u2
+        doc: |
+          Conversion: VCC(BRAM) = 0.000046 * zynq_vcc_bram
+      - id: zynq_vcc_pint
+        type: u2
+        doc: |
+          Conversion: VCC(PINT) = 0.000046 * zynq_vcc_pint
+      - id: zynq_vcc_paux
+        type: u2
+        doc: |
+          Conversion: VCC(PAUX) = 0.000046 * zynq_vcc_paux
+      - id: zynq_vcc_pdr0
+        type: u2
+        doc: |
+          Conversion: VCC(PDR0) = 0.000046 * zynq_vcc_pdr0
+      - id: zynq_status
+        type: u1
+      - id: spare8
+        type: u1
+      - id: proc_temp
+        type: s2
+        doc: |
+          Conversion: Temperature = 0.00390625*proc_temp
+      - id: ccd_p5
+        type: u2
+        doc: |
+          Conversion: CCD PCB +5.5V rail voltage = 0.00161172*ccd_p5
+      - id: ccd_p15
+        type: u2
+        doc: |
+          Conversion: CCD PCB +15V rail voltage = 0.00447253*ccd_p15
+      - id: ccd_p32
+        type: u2
+        doc: |
+          Conversion: CCD PCB +32V rail voltage = 0.00886447*ccd_p32
+      - id: ccd_n5
+        type: u2
+        doc: |
+          Conversion: CCD PCB -5V rail voltage = 0.00313565*ccd_n5-7.229570
+      - id: spare16
+        type: u2
+      - id: cmd_recv_count
+        type: u2
+      - id: cmd_rjct_count
+        type: u2
+      - id: cmd_succ_count
+        type: u2
+      - id: cmd_succ_op
+        type: u2
+        doc: |
+          0/NOOP 1/ARM 2/CMD_RST_STATS 3/CMD_XSUM 4/CMD_ECHO_STATE
+          48/LOG_ROUTE 49/LOG_STATE 50/LOG_RST_STATS 52/LOG_RESET_READ
+          53/LOG_ISSUE 54/LOG_DUMP_INFO 55/LOG_SET_PUBLISH 80/MEM_DUMP
+          81/MEM_LOAD 82/MEM_ERASE 83/MEM_XSUM 84/MEM_ABORT 85/MEM_RESET
+          86/MEM_LOAD_DWORD 87/MEM_LOAD_WORD 88/MEM_LOAD_BYTE 96/PKT_ISSUE
+          97/PKT_SET_RATE 98/PKT_SET_STREAM 99/PKT_SET_PRIORITY
+          100/PKT_QUERY_APID 101/PKT_SET_DELAY 112/TIME_RESET 128/TBL_DUMP
+          129/TBL_LOAD 130/TBL_LOAD_START 131/TBL_COMMIT 132/TBL_ABORT
+          133/TBL_VERIFY 144/OS_RESET 145/OS_SEND_HK 160/FS_MKDIR 161/FS_RMDIR
+          162/FS_RENAME 163/FS_DIRLIST 164/FS_RM 165/FS_DUMP 166/FS_DEV_STAT
+          167/FS_LOAD 168/FS_COMMIT 169/FS_FORMAT 170/FS_COPY 171/FS_SD_STATE
+          176/TEC_ENA 177/TEC_DIS 178/TEC_SET_SLEW_RATE 179/TEC_SET_TEMP
+          180/TEC_READ_REG 181/TEC_WRITE_REG 182/TEC_WRITE_DAC
+          184/TEC_SELECT_RTC 192/CCD_EXPOSE 193/CCD_ABORT 194/CCD_SHUTTER_OVER
+          195/CCD_SHUTTER_OPEN 196/CCD_SHUTTER_CLOSE 197/CCD_SET_ID
+          198/CCD_COPY_IMG_SLOT 199/CCD_COPY_REF_SLOT 200/CCD_ADD_REF
+          201/CCD_MULT_REF 202/CCD_LOAD_REF 203/CCD_REPLAY 204/CCD_DUMP
+          205/CCD_ENA 206/CCD_DIS 207/CCD_SET_DAC 208/IMAGE_PROCESS
+          209/IMAGE_ABORT 224/MODE_STANDBY 225/MODE_SCIENCE 240/CCD_STORE_REF
+      - id: cmd_rjct_op
+        type: u2
+        doc: |
+          0/NOOP 1/ARM 2/CMD_RST_STATS 3/CMD_XSUM 4/CMD_ECHO_STATE
+          48/LOG_ROUTE 49/LOG_STATE 50/LOG_RST_STATS 52/LOG_RESET_READ
+          53/LOG_ISSUE 54/LOG_DUMP_INFO 55/LOG_SET_PUBLISH 80/MEM_DUMP
+          81/MEM_LOAD 82/MEM_ERASE 83/MEM_XSUM 84/MEM_ABORT 85/MEM_RESET
+          86/MEM_LOAD_DWORD 87/MEM_LOAD_WORD 88/MEM_LOAD_BYTE 96/PKT_ISSUE
+          97/PKT_SET_RATE 98/PKT_SET_STREAM 99/PKT_SET_PRIORITY
+          100/PKT_QUERY_APID 101/PKT_SET_DELAY 112/TIME_RESET 128/TBL_DUMP
+          129/TBL_LOAD 130/TBL_LOAD_START 131/TBL_COMMIT 132/TBL_ABORT
+          133/TBL_VERIFY 144/OS_RESET 145/OS_SEND_HK 160/FS_MKDIR 161/FS_RMDIR
+          162/FS_RENAME 163/FS_DIRLIST 164/FS_RM 165/FS_DUMP 166/FS_DEV_STAT
+          167/FS_LOAD 168/FS_COMMIT 169/FS_FORMAT 170/FS_COPY 171/FS_SD_STATE
+          176/TEC_ENA 177/TEC_DIS 178/TEC_SET_SLEW_RATE 179/TEC_SET_TEMP
+          180/TEC_READ_REG 181/TEC_WRITE_REG 182/TEC_WRITE_DAC
+          184/TEC_SELECT_RTC 192/CCD_EXPOSE 193/CCD_ABORT 194/CCD_SHUTTER_OVER
+          195/CCD_SHUTTER_OPEN 196/CCD_SHUTTER_CLOSE 197/CCD_SET_ID
+          198/CCD_COPY_IMG_SLOT 199/CCD_COPY_REF_SLOT 200/CCD_ADD_REF
+          201/CCD_MULT_REF 202/CCD_LOAD_REF 203/CCD_REPLAY 204/CCD_DUMP
+          205/CCD_ENA 206/CCD_DIS 207/CCD_SET_DAC 208/IMAGE_PROCESS
+          209/IMAGE_ABORT 224/MODE_STANDBY 225/MODE_SCIENCE 240/CCD_STORE_REF
+      - id: cmd_fail_code
+        type: u1
+        doc: |
+          0/SUCCESS 1/MODE 2/ARM 3/SOURCE 4/OPCODE 5/METHOD 6/LENGTH 7/RANGE
+          8/CHECKSUM 9/PKT_TYPE
+      - id: spare6
+        type: b6
+      - id: arm_state_sc
+        doc: |
+          0/OFF 1/ARMED
+        type: b1
+      - id: arm_state_dbg
+        type: b1
+        doc: |
+          0/OFF 1/ARMED
+      - id: log_write_count
+        type: u2
+      - id: log_drop_count
+        type: u2
+      - id: ccd_ena_state
+        type: u1
+        doc: |
+          0/OFF 1/ARMED
+      - id: ccd_ctrl_state
+        type: u1
+        doc: |
+          0/IDLE 1/ERASE 2/OPEN 3/EXPOSE 4/READOUT 5/REPLAY 6/PROCESS 7/ENA 8/DIS
+      - id: ccd_shutter
+        type: u1
+        doc: |
+          0/CLOSED 1/OPEN
+      - id: shutter_override
+        type: u1
+        doc: |
+          0/DIS 1/ENA
+      - id: frame_id
+        type: u4
+      - id: os_cpu_usage
+        type: u2
+      - id: os_cpu_max
+        type: u2
+      - id: time_pps_count
+        type: u2
+      - id: time_recv_count
+        type: u2
+      - id: time_miss_count
+        type: u2
+      - id: fsw_mode
+        type: u1
+        doc: |
+          0/STANDBY 1/SCIENCE
+      - id: tec_state
+        type: u1
+        doc: |
+          Indicates if the TEC is enabled or not.
+          0/DIS 1/ENA
+      - id: tec_slew_rate
+        type: f4
+      - id: tec_setpoint
+        type: f4
+      - id: tec_ccd_rtd
+        type: u2
+        doc: |
+          Temperature at back of CCD ceramic package
+          Conversion: temperature = 0.07926885578181089*tec_ccd_rtd - 259.7402597402597
+      - id: tec_sc_rtd5
+        type: u2
+        doc: |
+          Temperature at top of spectograph housing
+          Conversion: temperature = 0.07926885578181089*tec_sc_rtd5 - 259.7402597402597
+      - id: tec_sc_rtd4
+        type: u2
+        doc: |
+          Temperature at rear of primary mirror
+          Conversion: temperature = 0.07926885578181089*tec_sc_rtd4 - 259.7402597402597
+      - id: tec_sc_rtd3
+        type: u2
+        doc: |
+          Temperature at heatsink on rear of CCD TEC
+          Conversion: temperature = 0.07926885578181089*tec_sc_rtd3 - 259.7402597402597
+      - id: tec_sc_rtd2
+        type: u2
+        doc: |
+          Temperature at radiator panel panel near to heat strap
+          Conversion: temperature = 0.07926885578181089*tec_sc_rtd2 - 259.7402597402597
+      - id: tec_sc_rtd1
+        type: u2
+        doc: |
+          Temperature at the radiator panel far from heat strap
+          Conversion: temperature = 0.07926885578181089*tec_sc_rtd1 - 259.7402597402597
+      - id: tec_shutter
+        doc: |
+          Voltage output of the G-MRCO-003 magnetoresistive bridge sensor for shutter position sensing
+          Conversion: sensor voltage = 1.910352233280647e-4*tec_shutter
+        type: u2
+      - id: tec_volt
+        type: u2
+      - id: tec_avg_curr
+        type: u2
+      - id: tec_curr
+        type: u2
+      - id: img_state
+        type: u1
+      - id: img_curr_proc_type
+        type: u1
+        doc: |
+          0/SKIP 1/RAW 2/BIN2D 3/BIAS 4/DARK 5/OUTSPEC 6/SPEC1D 7/TRIM2D 8/XDISP
