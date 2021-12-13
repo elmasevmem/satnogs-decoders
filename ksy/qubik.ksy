@@ -142,6 +142,7 @@ doc: |
   :field datarate_tracking: osdlp_tm_frame.tm_tf_data_field.payload.datarate_tracking
   :field phase_tracking: osdlp_tm_frame.tm_tf_data_field.payload.phase_tracking
   :field rf_freq_tracking: osdlp_tm_frame.tm_tf_data_field.payload.rf_freq_tracking
+  :field trx_delay_ms: osdlp_tm_frame.tm_tf_data_field.payload.trx_delay_ms
 
 seq:
   - id: osdlp_tm_frame
@@ -346,6 +347,8 @@ types:
         type: s2
       - id: rf_freq_tracking
         type: s4
+      - id: trx_delay_ms
+        type: u2
   vcid_ext_tm_t:
     seq:
       - id: unparsed
