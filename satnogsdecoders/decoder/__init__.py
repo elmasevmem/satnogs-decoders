@@ -20,6 +20,7 @@ from .bobcat1 import Bobcat1
 from .bugsat1 import Bugsat1
 from .cape1 import Cape1
 from .cas4 import Cas4
+from .cas9 import Cas9
 from .chomptt import Chomptt
 from .csim import Csim
 from .cubebel1 import Cubebel1
@@ -83,6 +84,7 @@ __all__ = [
     'Bugsat1',
     'Cape1',
     'Cas4',
+    'Cas9',
     'Chomptt',
     'Cubebel1',
     'Cubesatsim',
