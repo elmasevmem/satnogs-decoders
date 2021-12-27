@@ -4,12 +4,10 @@ meta:
   title: XW-3 (CAS-9) telemetry decoder struct
   endian: be
 doc: |
-  :field callsign: ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign
-  :field ssid_mask: ax25_frame.ax25_header.dest_ssid_raw.ssid_mask
-  :field ssid: ax25_frame.ax25_header.dest_ssid_raw.ssid
-  :field src_callsign_raw_callsign: ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign
-  :field src_ssid_raw_ssid_mask: ax25_frame.ax25_header.src_ssid_raw.ssid_mask
-  :field src_ssid_raw_ssid: ax25_frame.ax25_header.src_ssid_raw.ssid
+  :field dest_callsign: ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign
+  :field src_callsign: ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign
+  :field src_ssid: ax25_frame.ax25_header.src_ssid_raw.ssid
+  :field dest_ssid: ax25_frame.ax25_header.dest_ssid_raw.ssid
   :field ctl: ax25_frame.ax25_header.ctl
   :field pid: ax25_frame.payload.pid
   :field packet_identifier: ax25_frame.payload.ax25_info.packet_identifier
@@ -262,15 +260,14 @@ types:
     seq:
       - id: packet_identifier
         type: u1
-        enum: function_codes
       - id: cas9_payload
         size-eos: true
         type:
           switch-on: packet_identifier
           cases:
-            'function_codes::telemetry': cas9_telemetry_t
-            'function_codes::photo_storage_info': photo_storage_info_t
-            'function_codes::photo_data': photo_data_t
+            0x01: cas9_telemetry_t
+            0x02: photo_storage_info_t
+            0x03: photo_data_t
     instances:
       payload_size:
         value: _io.size
@@ -842,8 +839,3 @@ types:
         type: u1
       - id: photo_data
         size-eos: true
-enums:
-  function_codes:
-    0x01: telemetry
-    0x02: photo_storage_info
-    0x03: photo_data
