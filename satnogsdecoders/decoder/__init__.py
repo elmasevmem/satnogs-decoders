@@ -27,6 +27,7 @@ from .cubebel1 import Cubebel1
 from .cubesatsim import Cubesatsim
 from .cute import Cute
 from .delfin3xt import Delfin3xt
+from .delfipq import Delfipq
 from .dhabisat import Dhabisat
 from .diy1 import Diy1
 from .duchifat3 import Duchifat3
@@ -91,6 +92,7 @@ __all__ = [
     'Cute',
     'Csim',
     'Delfin3xt',
+    'Delfipq',
     'Dhabisat',
     'Diy1',
     'Duchifat3',
