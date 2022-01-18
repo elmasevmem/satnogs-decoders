@@ -205,6 +205,10 @@ types:
         type: str
         encoding: ASCII
         size: 6
+        valid:
+          any-of:
+            - '"GROUND"'
+            - '"DLFIPQ"'
   ssid_mask:
     seq:
       - id: ssid_mask
