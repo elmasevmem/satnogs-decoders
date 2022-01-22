@@ -37,6 +37,7 @@ from .equisat import Equisat
 from .eshail2 import Eshail2
 from .fox import Fox
 from .grbalpha import Grbalpha
+from .grizu263a import Grizu263a
 from .irazu import Irazu
 from .irvine import Irvine
 from .iss import Iss
@@ -102,6 +103,7 @@ __all__ = [
     'Equisat',
     'Fox',
     'Grbalpha',
+    'Grizu263a',
     'Irazu',
     'Irvine',
     'Iss',
