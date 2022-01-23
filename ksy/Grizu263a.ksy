@@ -48,6 +48,9 @@ types:
         type: str
         size: 6
         encoding: ASCII
+        valid:
+          any-of:
+            - '"YM2VRZ"'
       - id: year
         type: u1
       - id: month
