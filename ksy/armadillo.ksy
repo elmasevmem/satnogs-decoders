@@ -9,7 +9,7 @@ doc: |
   :field dest_ssid: ax25_frame.ax25_header.dest_ssid_raw.ssid
   :field ctl: ax25_frame.ax25_header.ctl
   :field pid: ax25_frame.payload.pid
-  :field time: ax25_frame.payload.data_payload.time
+  :field time_since_epoch: ax25_frame.payload.data_payload.time_since_epoch
   :field uptime: ax25_frame.payload.data_payload.uptime
   :field avail_nvmem: ax25_frame.payload.data_payload.avail_nvmem
   :field pos_x: ax25_frame.payload.data_payload.pos_x
@@ -139,7 +139,7 @@ types:
     seq:
       - id: pb_magic
         size: 5
-      - id: time
+      - id: time_since_epoch
         type: u4
         doc: 'Spacecraft time of day'
       - id: uptime
