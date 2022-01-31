@@ -39,6 +39,7 @@ from .fox import Fox
 from .gaspacs import Gaspacs
 from .grbalpha import Grbalpha
 from .grizu263a import Grizu263a
+from .gt1 import Gt1
 from .irazu import Irazu
 from .irvine import Irvine
 from .iss import Iss
@@ -106,6 +107,7 @@ __all__ = [
     'Gaspacs',
     'Grbalpha',
     'Grizu263a',
+    'Gt1',
     'Irazu',
     'Irvine',
     'Iss',

@@ -221,6 +221,7 @@ Fetched 45 frames.
 - Delfi N3xt by pierros
 - Elfin-A & -B by DL4PD
 - Entrysat by DL4PD
+- GT-1 by dillan1
 - Lightsail-2 by DL4PD
 - Ops-sat by deckbsd
 - Painani by DL4PD
