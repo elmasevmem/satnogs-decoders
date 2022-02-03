@@ -153,6 +153,7 @@ types:
           any-of:
             - '"KK4UVG"'
             - '"KN4ZNS"'
+            - '"W4AQL "'
 
   ssid_mask:
     seq:
