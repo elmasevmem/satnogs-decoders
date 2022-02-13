@@ -106,6 +106,10 @@ doc: |
   :field a3200_hktable_17_2_timestamp: frame.extra_frame.a3200_hktable_17_2.timestamp
   :field a3200_hktable_17_2_source: frame.extra_frame.a3200_hktable_17_2.source
   :field custom_message: frame.extra_frame.custom_message
+  :field rev: frame.fwdebug_frame.rev
+  :field swload_cnt1: frame.fwdebug_frame.swload_cnt1
+  :field swload_cnt2: frame.fwdebug_frame.swload_cnt2
+  :field ram_image: frame.fwdebug_frame.ram_image
   :field framelength: framelength
 
 instances:
@@ -120,6 +124,7 @@ seq:
         69: bc1_basic_frame
         156: bc1_hk_frame
         150: bc1_extra_frame
+        70: bc1_fwdebug_frame
 
 types:
   bc1_basic_frame:
@@ -144,6 +149,14 @@ types:
         type: hk_header
       - id: extra_frame
         type: extra_data
+  bc1_fwdebug_frame:
+    seq:
+      - id: cspheader
+        type: cspheader
+      - id: hk_header
+        type: hk_header
+      - id: fwdebug_frame
+        type: fwdebug_frame
 
   cspheader:
     seq:
@@ -363,3 +376,24 @@ types:
         type: strz
         encoding: ascii
         size: 20
+
+  fwdebug_frame:
+    seq:
+      - id: a3200_hktable17
+        type: beacon_element_header
+      - id: callsigns
+        type: callsigns
+      - id: a3200_hktable0
+        type: beacon_element_header
+      - id: rev
+        type: u1
+      - id: a3200_hktable1
+        type: beacon_element_header
+      - id: swload_cnt1
+        type: u2
+      - id: swload_cnt2
+        type: u2
+      - id: a3200_hktable4
+        type: beacon_element_header
+      - id: ram_image
+        type: u1
