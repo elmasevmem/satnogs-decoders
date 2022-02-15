@@ -40,6 +40,7 @@ from .gaspacs import Gaspacs
 from .grbalpha import Grbalpha
 from .grizu263a import Grizu263a
 from .gt1 import Gt1
+from .inspiresat1 import Inspiresat1
 from .irazu import Irazu
 from .irvine import Irvine
 from .iss import Iss
@@ -109,6 +110,7 @@ __all__ = [
     'Grbalpha',
     'Grizu263a',
     'Gt1',
+    'Inspiresat1',
     'Irazu',
     'Irvine',
     'Iss',
