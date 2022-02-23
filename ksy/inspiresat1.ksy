@@ -714,14 +714,17 @@ types:
         type: s4
         doc: |
           ADCS Body Frame Rate 1
+          Conversion coefficients: C0=0, C1=5e-9
       - id: adcs_body_rt2
         type: s4
         doc: |
           ADCS Body Frame Rate 2
+          Conversion coefficients: C0=0, C1=5e-9
       - id: adcs_body_rt3
         type: s4
         doc: |
           ADCS Body Frame Rate 3
+          Conversion coefficients: C0=0, C1=5e-9
       - id: pad1
         type: u4
       - id: pad2
@@ -772,7 +775,7 @@ types:
       - id: bat_fg1
         type: u2
         doc: |
-          Battery Voltage
+          Battery Gauge
           Conversion coefficients: C0=0.0, C1=0.003906
       - id: daxss_curr
         type: u2
@@ -848,12 +851,12 @@ types:
         type: u2
         doc: |
           SP0 Current
-          Conversion coefficients: C0=0.0, C1=0.0005
+          Conversion coefficients: C0=0.0, C1=0.00125
       - id: sp0_volt
         type: u2
         doc: |
           SP0 Voltage
-          Conversion coefficients: C0=0.0, C1=0.001
+          Conversion coefficients: C0=0.0, C1=0.00125
       - id: bat_vcell
         type: u2
         doc: |
@@ -922,42 +925,42 @@ types:
         type: u2
         doc: |
           OBC Temperature 1
-          Conversion coefficients: C0=91.394, C1=-0.089493, C2=3.6e-05
+          Conversion coefficients: C0=91.394, C1=-0.089493, C2=3.55e-05, -6.26e-9, 1.89e-13
       - id: eps_temp
         type: u2
         doc: |
           EPS Temperature
-          Conversion coefficients: C0=91.394, C1=-0.089493, C2=3.6e-05
+          Conversion coefficients: C0=91.394, C1=-0.089493, C2=3.55e-05, -6.26e-9, 1.89e-13
       - id: int_temp
         type: u2
         doc: |
           Interface Temperature
-          Conversion coefficients: C0=91.394, C1=-0.089493, C2=3.6e-05
+          Conversion coefficients: C0=91.394, C1=-0.089493, C2=3.55e-05, -6.26e-9, 1.89e-13
       - id: sp0_temp
         type: u2
         doc: |
           SP0 Temperature
-          Conversion coefficients: C0=91.394, C1=-0.089493, C2=3.6e-05
+          Conversion coefficients: C0=91.394, C1=-0.089493, C2=3.55e-05, -6.26e-9, 1.89e-13
       - id: bat0_temp
         type: u2
         doc: |
           Battery 0 Temperature
-          Conversion coefficients: C0=91.394, C1=-0.089493, C2=3.6e-05
+          Conversion coefficients: C0=-259.74, C1=1.471182747, C2=3.59e-4, C3=8.77e-8, C4=2.14e-11
       - id: sp1_temp
         type: u2
         doc: |
           SP1 Temperature
-          Conversion coefficients: C0=91.394, C1=-0.089493, C2=3.6e-05
+          Conversion coefficients: C0=91.394, C1=-0.089493, C2=3.55e-05, -6.26e-9, 1.89e-13
       - id: bat1_temp
         type: u2
         doc: |
           Battery 1 Temperature
-          Conversion coefficients: C0=91.394, C1=-0.089493, C2=3.6e-05
+          Conversion coefficients: C0=-259.74, C1=1.471182747, C2=3.59e-4, C3=8.77e-8, C4=2.14e-11
       - id: sp2_temp
         type: u2
         doc: |
           SP2 Temperature
-          Conversion coefficients: C0=91.394, C1=-0.089493, C2=3.6e-05
+          Conversion coefficients: C0=91.394, C1=-0.089493, C2=3.55e-05, -6.26e-9, 1.89e-13
       - id: bat_fg3
         type: u2
         doc: |
