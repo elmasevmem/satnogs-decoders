@@ -56,6 +56,7 @@ from .mysat import Mysat
 from .netsat import Netsat
 from .neutron1 import Neutron1
 from .opssat1 import Opssat1
+from .oresat0 import Oresat0
 from .origamisat1 import Origamisat1
 from .painani import Painani
 from .polyitan1 import Polyitan1
@@ -126,6 +127,7 @@ __all__ = [
     'Netsat',
     'Neutron1',
     'Opssat1',
+    'Oresat0',
     'Origamisat1',
     'Painani',
     'Polyitan1',
