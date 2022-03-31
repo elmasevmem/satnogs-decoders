@@ -230,6 +230,7 @@ Fetched 45 frames.
 - Siriussat-1 & -2 by kerel
 - skCUBE by borispilka & kerel
 - Strand-1 by kerel
+- TARGIT by dillan1
 - TBEX-A/-B by DL4PD
 - Unisat-6 by cshields
 

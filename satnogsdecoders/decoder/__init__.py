@@ -73,6 +73,7 @@ from .siriussat import Siriussat
 from .skcube import Skcube
 from .spoc import Spoc
 from .strand import Strand
+from .targit import Targit
 from .us6 import Us6
 from .uwe4 import Uwe4
 from .vzlusat2 import Vzlusat2
@@ -145,6 +146,7 @@ __all__ = [
     'Skcube',
     'Spoc',
     'Strand',
+    'Targit',
     'Us6',
     'Uwe4',
     'Vzlusat2',
