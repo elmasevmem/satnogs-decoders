@@ -111,6 +111,19 @@ doc: |
   :field swload_cnt2: frame.fwdebug_frame.swload_cnt2
   :field ram_image: frame.fwdebug_frame.ram_image
   :field framelength: framelength
+  :field pos_sol_status: frame.xyz.pos_sol_status
+  :field gps_week: frame.xyz.gps_week
+  :field gps_ms: frame.xyz.gps_ms
+  :field pos_x: frame.xyz.pos_x
+  :field pos_y: frame.xyz.pos_y
+  :field pos_z: frame.xyz.pos_z
+  :field vel_x: frame.xyz.vel_x
+  :field vel_y: frame.xyz.vel_y
+  :field vel_z: frame.xyz.vel_z
+  :field vel_latency: frame.xyz.vel_latency
+  :field diff_age: frame.xyz.diff_age
+  :field sol_age: frame.xyz.sol_age
+  :field num_soln_svs: frame.xyz.num_soln_svs
 
 instances:
   framelength:
@@ -125,6 +138,7 @@ seq:
         156: bc1_hk_frame
         150: bc1_extra_frame
         70: bc1_fwdebug_frame
+        94: bc1_xyz_frame
 
 types:
   bc1_basic_frame:
@@ -157,6 +171,12 @@ types:
         type: hk_header
       - id: fwdebug_frame
         type: fwdebug_frame
+  bc1_xyz_frame:
+    seq:
+      - id: cspheader
+        type: cspheader
+      - id: xyz_frame
+        type: xyz_frame
 
   cspheader:
     seq:
@@ -396,4 +416,35 @@ types:
       - id: a3200_hktable4
         type: beacon_element_header
       - id: ram_image
+        type: u1
+
+  xyz_frame:
+    seq:
+      - id: callsigns
+        type: callsigns
+      - id: pos_sol_status
+        type: u4
+      - id: gps_week
+        type: u2
+      - id: gps_ms
+        type: u4
+      - id: pos_x
+        type: f8
+      - id: pos_y
+        type: f8
+      - id: pos_z
+        type: f8
+      - id: vel_x
+        type: f8
+      - id: vel_y
+        type: f8
+      - id: vel_z
+        type: f8
+      - id: vel_latency
+        type: f4
+      - id: diff_age
+        type: f4
+      - id: sol_age
+        type: f4
+      - id: num_soln_svs
         type: u1
