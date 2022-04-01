@@ -15,6 +15,7 @@ from .ascii85test import Ascii85test
 from .asuphoenix import Asuphoenix
 from .ax25frames import Ax25frames
 from .ax25monitor import Ax25monitor
+from .bdsat import Bdsat
 from .bisonsat import Bisonsat
 from .bobcat1 import Bobcat1
 from .bugsat1 import Bugsat1
@@ -86,6 +87,7 @@ __all__ = [
     'Asuphoenix',
     'Ax25frames',
     'Ax25monitor',
+    'Bdsat',
     'Bisonsat',
     'Bobcat1',
     'Bugsat1',
