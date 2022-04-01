@@ -233,13 +233,16 @@ types:
         size: 3
         encoding: ASCII
         doc: '"{{z" User-Defined APRS packet format'
+      - id: aprs_packet_satellite_id
+        type: u1
       - id: aprs_packet_revision
         type: u1
         doc: CURRENT = 0
-      - id: aprs_packet_satellite_id
-        type: u1
       - id: c3_m4_oresat0_state
-        type: b3
+        type: str
+        size: 1
+        encoding: ASCII
+        doc: 'Character representing C3 critical state. B=predploy, C=Deploy, D=standby, E=beacon, F=EDL'
       - id: c3_m4_uptime
         type: u4
       - id: c3_rtc_time
