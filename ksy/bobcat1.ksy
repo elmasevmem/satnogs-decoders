@@ -111,19 +111,19 @@ doc: |
   :field swload_cnt2: frame.fwdebug_frame.swload_cnt2
   :field ram_image: frame.fwdebug_frame.ram_image
   :field framelength: framelength
-  :field pos_sol_status: frame.xyz.pos_sol_status
-  :field gps_week: frame.xyz.gps_week
-  :field gps_ms: frame.xyz.gps_ms
-  :field pos_x: frame.xyz.pos_x
-  :field pos_y: frame.xyz.pos_y
-  :field pos_z: frame.xyz.pos_z
-  :field vel_x: frame.xyz.vel_x
-  :field vel_y: frame.xyz.vel_y
-  :field vel_z: frame.xyz.vel_z
-  :field vel_latency: frame.xyz.vel_latency
-  :field diff_age: frame.xyz.diff_age
-  :field sol_age: frame.xyz.sol_age
-  :field num_soln_svs: frame.xyz.num_soln_svs
+  :field pos_sol_status: frame.xyz_frame.pos_sol_status
+  :field gps_week: frame.xyz_frame.gps_week
+  :field gps_ms: frame.xyz_frame.gps_ms
+  :field pos_x: frame.xyz_frame.pos_x
+  :field pos_y: frame.xyz_frame.pos_y
+  :field pos_z: frame.xyz_frame.pos_z
+  :field vel_x: frame.xyz_frame.vel_x
+  :field vel_y: frame.xyz_frame.vel_y
+  :field vel_z: frame.xyz_frame.vel_z
+  :field vel_latency: frame.xyz_frame.vel_latency
+  :field diff_age: frame.xyz_frame.diff_age
+  :field sol_age: frame.xyz_frame.sol_age
+  :field num_soln_svs: frame.xyz_frame.num_soln_svs
 
 instances:
   framelength:
