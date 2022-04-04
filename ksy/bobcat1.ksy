@@ -138,7 +138,7 @@ seq:
         156: bc1_hk_frame
         150: bc1_extra_frame
         70: bc1_fwdebug_frame
-        94: bc1_xyz_frame
+        98: bc1_xyz_frame
 
 types:
   bc1_basic_frame:
