@@ -36,6 +36,7 @@ from .elfin import Elfin
 from .entrysat import Entrysat
 from .equisat import Equisat
 from .eshail2 import Eshail2
+from .floripasat1 import Floripasat1
 from .fox import Fox
 from .gaspacs import Gaspacs
 from .grbalpha import Grbalpha
@@ -109,6 +110,7 @@ __all__ = [
     'Entrysat',
     'Eshail2',
     'Equisat',
+    'Floripasat1',
     'Fox',
     'Gaspacs',
     'Grbalpha',
