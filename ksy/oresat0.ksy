@@ -256,13 +256,13 @@ types:
       - id: c3_l_rx_valid_packets
         type: u4
       - id: c3_l_rx_rssi
-        type: u1
+        type: s1
       - id: c3_uhf_rx_bytes_received
         type: u4
       - id: c3_uhf_rx_valid_packets
         type: u4
       - id: c3_uhf_rx_rssi
-        type: u1
+        type: s1
       - id: c3_fw_bank_current_and_next_bank
         type: u1
       - id: c3_l_rx_sequence_number
