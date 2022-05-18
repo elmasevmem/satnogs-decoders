@@ -24,6 +24,7 @@ from .cas4 import Cas4
 from .cas9 import Cas9
 from .chomptt import Chomptt
 from .csim import Csim
+from .ctim import Ctim
 from .cubebel1 import Cubebel1
 from .cubesatsim import Cubesatsim
 from .cute import Cute
@@ -102,6 +103,7 @@ __all__ = [
     'Cubesatsim',
     'Cute',
     'Csim',
+    'Ctim',
     'Delfin3xt',
     'Delfipq',
     'Dhabisat',
