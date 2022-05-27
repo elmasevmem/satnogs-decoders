@@ -60,6 +60,7 @@ from .opssat1 import Opssat1
 from .oresat0 import Oresat0
 from .origamisat1 import Origamisat1
 from .painani import Painani
+from .planetum1 import Planetum1
 from .polyitan1 import Polyitan1
 from .pwsat2 import Pwsat2
 from .qarman import Qarman
@@ -133,6 +134,7 @@ __all__ = [
     'Oresat0',
     'Origamisat1',
     'Painani',
+    'Planetum1',
     'Polyitan1',
     'Pwsat2',
     'Qarman',
