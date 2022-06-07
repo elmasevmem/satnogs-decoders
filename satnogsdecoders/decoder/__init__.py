@@ -23,6 +23,7 @@ from .cape1 import Cape1
 from .cas4 import Cas4
 from .cas9 import Cas9
 from .chomptt import Chomptt
+from .connectat11 import Connectat11
 from .csim import Csim
 from .ctim import Ctim
 from .cubebel1 import Cubebel1
@@ -99,6 +100,7 @@ __all__ = [
     'Cas4',
     'Cas9',
     'Chomptt',
+    'Connectat11',
     'Cubebel1',
     'Cubesatsim',
     'Cute',
