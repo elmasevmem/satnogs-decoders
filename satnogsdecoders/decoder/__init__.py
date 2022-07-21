@@ -5,6 +5,7 @@ from __future__ import absolute_import, division, print_function
 
 import functools
 import re
+
 from .astrobios import astrobios
 from .stecco import stecco
 from .aausat4 import Aausat4
@@ -86,7 +87,7 @@ from .vzlusat2 import Vzlusat2
 
 __all__ = [
     'Aausat4',
-    'astrobios',
+    'Astrobios',
     'Acrux1',
     'Alsat1n',
     'Amicalsat',
