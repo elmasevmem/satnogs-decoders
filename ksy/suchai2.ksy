@@ -38,6 +38,7 @@ doc: |
   :field dat_drp_mach_state: sch.status.dat_drp_mach_state
   :field dat_drp_mach_payloads: sch.status.dat_drp_mach_payloads
   :field dat_drp_mach_step: sch.status.dat_drp_mach_step
+  :field sat_id: sch.sat_id
 
 seq:
   - id: sch
@@ -60,6 +61,10 @@ types:
         type: u4
       - id: status
         type: status
+    instances:
+      sat_id:
+        value: csp_h.dest_port
+        enum: sat_name
 
   csp_header:
     seq:
@@ -128,3 +133,9 @@ types:
         type: u4
       - id: dat_drp_mach_step
         type: u4
+
+enums:
+  sat_name:
+    16: suchai2
+    17: suchai3
+    18: plantsat
