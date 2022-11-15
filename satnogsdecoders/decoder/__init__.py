@@ -41,6 +41,7 @@ from .eshail2 import Eshail2
 from .foresail1 import Foresail1
 from .fox import Fox
 from .gaspacs import Gaspacs
+from .geoscanedelveis import Geoscanedelveis
 from .grbalpha import Grbalpha
 from .greencube import Greencube
 from .grizu263a import Grizu263a
@@ -122,6 +123,7 @@ __all__ = [
     'Foresail1',
     'Fox',
     'Gaspacs',
+    'Geoscanedelveis',
     'Grbalpha',
     'Greencube',
     'Grizu263a',
