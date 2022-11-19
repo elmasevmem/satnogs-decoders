@@ -21,7 +21,7 @@ doc: |
   :field adc_temperature_pos_y: ax25_frame.payload.adc_temperature_pos_y
   :field adc_temperature_neg_y: ax25_frame.payload.adc_temperature_neg_y
   :field adc_temperature_pos_z: ax25_frame.payload.adc_temperature_pos_z
-  :field adc_temperature_pos_z: ax25_frame.payload.adc_temperature_pos_z
+  :field adc_temperature_neg_z: ax25_frame.payload.adc_temperature_neg_z
   :field adc_temperature_cell1: ax25_frame.payload.adc_temperature_cell1
   :field adc_temperature_cell2: ax25_frame.payload.adc_temperature_cell2
   :field obc_cpu_load: ax25_frame.payload.obc_cpu_load
