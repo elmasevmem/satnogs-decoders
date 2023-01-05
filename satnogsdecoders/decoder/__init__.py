@@ -16,6 +16,7 @@ from .asuphoenix import Asuphoenix
 from .ax25frames import Ax25frames
 from .ax25monitor import Ax25monitor
 from .bdsat import Bdsat
+from .bdsat2 import Bdsat2
 from .bisonsat import Bisonsat
 from .bobcat1 import Bobcat1
 from .bugsat1 import Bugsat1
@@ -98,6 +99,7 @@ __all__ = [
     'Ax25frames',
     'Ax25monitor',
     'Bdsat',
+    'Bdsat2',
     'Bisonsat',
     'Bobcat1',
     'Bugsat1',
