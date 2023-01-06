@@ -19,17 +19,14 @@ doc: |
   :field obc_uptime: ax25_frame.payload.ax25_info.body.obc_uptime
   :field obc_uptime_tot: ax25_frame.payload.ax25_info.body.obc_uptime_tot
   :field obc_bat: ax25_frame.payload.ax25_info.body.obc_bat
-  :field obc_temp_obc: ax25_frame.payload.ax25_info.body.obc_temp_obc
+  :field obc_temp_mcu: ax25_frame.payload.ax25_info.body.obc_temp_mcu
+  :field obc_temp_brd: ax25_frame.payload.ax25_info.body.obc_temp_brd
   :field obc_temp_zn: ax25_frame.payload.ax25_info.body.obc_temp_zn
   :field obc_temp_xp: ax25_frame.payload.ax25_info.body.obc_temp_xp
   :field obc_temp_yp: ax25_frame.payload.ax25_info.body.obc_temp_yp
   :field obc_temp_yn: ax25_frame.payload.ax25_info.body.obc_temp_yn
   :field obc_temp_xn: ax25_frame.payload.ax25_info.body.obc_temp_xn
   :field obc_freemem: ax25_frame.payload.ax25_info.body.obc_freemem
-  :field obc_pld_state: ax25_frame.payload.ax25_info.body.obc_pld_state
-  :field obc_pld_prog: ax25_frame.payload.ax25_info.body.obc_pld_prog
-  :field obc_pld_hw_state: ax25_frame.payload.ax25_info.body.obc_pld_hw_state
-  :field obc_psu_uptime: ax25_frame.payload.ax25_info.body.obc_psu_uptime
 
   :field psu_reset_cnt: ax25_frame.payload.ax25_info.body.psu_reset_cnt
   :field psu_uptime: ax25_frame.payload.ax25_info.body.psu_uptime
@@ -79,7 +76,7 @@ doc: |
 
   :field bds_state: ax25_frame.payload.ax25_info.body.bds_state
   :field bds_prog_id: ax25_frame.payload.ax25_info.body.bds_prog_id
-  :field bds_state: ax25_frame.payload.ax25_info.body.bds_hwstate
+  :field bds_hwstate_int: ax25_frame.payload.ax25_info.body.bds_hwstate
   :field bds_cron: ax25_frame.payload.ax25_info.body.bds_cron
   :field bds_tmp_c0: ax25_frame.payload.ax25_info.body.bds_tmp_c0
   :field bds_tmp_c1: ax25_frame.payload.ax25_info.body.bds_tmp_c1
@@ -91,9 +88,10 @@ doc: |
   :field bds_tmp_e2_1: ax25_frame.payload.ax25_info.body.bds_tmp_e2_1
   :field bds_tmp_e2_2: ax25_frame.payload.ax25_info.body.bds_tmp_e2_2
   :field bds_tmp_e2_3: ax25_frame.payload.ax25_info.body.bds_tmp_e2_3
-  :field bds_tmp_ei_0: ax25_frame.payload.ax25_info.body.bds_tmp_ei_0
-  :field bds_tmp_ei_1: ax25_frame.payload.ax25_info.body.bds_tmp_ei_1
-  :field bds_pres_ei_0: ax25_frame.payload.ax25_info.body.bds_pres_ei_0
+  :field bds_tmp_ei_0: ax25_frame.payload.ax25_info.body.bds_tmp_ei_0_float
+  :field bds_tmp_ei_1: ax25_frame.payload.ax25_info.body.bds_tmp_ei_1_float
+  :field bds_pres_ei_0: ax25_frame.payload.ax25_info.body.bds_pres_ei_0_float
+  :field bds_pres_ei_1: ax25_frame.payload.ax25_info.body.bds_pres_ei_1_float
 seq:
   - id: ax25_frame
     type: ax25_frame
@@ -726,6 +724,8 @@ types:
         doc: "bds_pres_ei_1"
 
     instances:
+      bds_hwstate_int:
+        value: bds_hwstate.to_i
       bds_tmp_c0:
         value: bds_tmp_c0_str.to_i
       bds_tmp_c1:
