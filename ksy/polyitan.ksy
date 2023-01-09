@@ -150,7 +150,7 @@ types:
     seq:
       - id: body
         type: str
-        terminator: 0x00
+        size-eos: true
         encoding: ASCII
 
   beacon1:
