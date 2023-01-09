@@ -155,10 +155,6 @@ types:
         type: str
         encoding: ASCII
         size: 6
-        valid:
-          any-of:
-            - '"OK0BDT"'
-            - '"CQ    "'
   ssid_mask:
     seq:
       - id: ssid_mask
