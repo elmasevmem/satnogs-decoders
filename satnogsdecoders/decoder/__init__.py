@@ -24,6 +24,7 @@ from .cape1 import Cape1
 from .cas4 import Cas4
 from .cas9 import Cas9
 from .chomptt import Chomptt
+from .cirbe import Cirbe
 from .connectat11 import Connectat11
 from .csim import Csim
 from .ctim import Ctim
@@ -113,6 +114,7 @@ __all__ = [
     'Cute',
     'Csim',
     'Ctim',
+    'Cirbe',
     'Delfin3xt',
     'Delfipq',
     'Dhabisat',
