@@ -79,6 +79,7 @@ from .ramsat import Ramsat
 from .salsat import Salsat
 from .sanosat1 import Sanosat1
 from .selfiesat import Selfiesat
+from .sharjahsat1 import Sharjahsat1
 from .siriussat import Siriussat
 from .skcube import Skcube
 from .spoc import Spoc
@@ -163,6 +164,7 @@ __all__ = [
     'Salsat',
     'Sanosat1',
     'Selfiesat',
+    'Sharjahsat1',
     'Siriussat',
     'Skcube',
     'Spoc',
