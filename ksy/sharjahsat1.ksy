@@ -32,7 +32,13 @@ doc: |
   :field tlm_3v3_periph_i: ax25_frame.payload.ax25_info.data.obc.tlm_3v3_periph_i
   :field tlm_vbat_periph_v: ax25_frame.payload.ax25_info.data.obc.tlm_vbat_periph_v
   :field tlm_3v3_periph_v: ax25_frame.payload.ax25_info.data.obc.tlm_3v3_periph_v
-  :field timestamp: ax25_frame.payload.ax25_info.data.interfacebrd_rtc.timestamp
+  :field timestamp_hh: ax25_frame.payload.ax25_info.data.interfacebrd_rtc.timestamp_hh
+  :field timestamp_mm: ax25_frame.payload.ax25_info.data.interfacebrd_rtc.timestamp_mm
+  :field timestamp_ss: ax25_frame.payload.ax25_info.data.interfacebrd_rtc.timestamp_ss
+  :field timestamp_dd: ax25_frame.payload.ax25_info.data.interfacebrd_rtc.timestamp_dd
+  :field timestamp_mo: ax25_frame.payload.ax25_info.data.interfacebrd_rtc.timestamp_mo
+  :field timestamp_yy: ax25_frame.payload.ax25_info.data.interfacebrd_rtc.timestamp_yy
+  :field timestamp_dow: ax25_frame.payload.ax25_info.data.interfacebrd_rtc.timestamp_dow
   :field temperature: ax25_frame.payload.ax25_info.data.interfacebrd_rtc.temperature
   :field antenna_status: ax25_frame.payload.ax25_info.data.interfacebrd_rtc.antenna_status
   :field vbat: ax25_frame.payload.ax25_info.data.battery.vbat
