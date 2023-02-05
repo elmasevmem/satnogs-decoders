@@ -63,6 +63,7 @@ from .mxl import Mxl
 from .mysat import Mysat
 from .netsat import Netsat
 from .neutron1 import Neutron1
+from .nutsat1 import Nutsat1
 from .opssat1 import Opssat1
 from .oresat0 import Oresat0
 from .origamisat1 import Origamisat1
@@ -148,6 +149,7 @@ __all__ = [
     'Mysat',
     'Netsat',
     'Neutron1',
+    'Nutsat1',
     'Opssat1',
     'Oresat0',
     'Origamisat1',
