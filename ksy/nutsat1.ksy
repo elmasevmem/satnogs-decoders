@@ -157,7 +157,7 @@ types:
       - id: obc_str
         process: satnogsdecoders.process.unhexl
         type: obc_t
-        size-eos: true
+        size: 52
         doc: '>OBC:FED6FE1AFFEB020800B8FE48F93AF966025DED500066FCBC0092\r\n'
   obc_t:
     seq:
@@ -205,7 +205,7 @@ types:
       - id: eps_str
         process: satnogsdecoders.process.unhexl
         type: eps_t
-        size-eos: true
+        size: 68
         doc: '>EPS:003B0063000000670296014F02030042319CFF660C80000201FD0201FF9001F403E8\r\n'
   eps_t:
     seq:
