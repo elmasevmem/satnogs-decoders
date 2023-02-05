@@ -11,38 +11,43 @@ doc: |
   :field rpt_callsign: ax25_frame.ax25_header.repeater.rpt_instance[0].rpt_callsign_raw.callsign_ror.callsign
   :field ctl: ax25_frame.ax25_header.ctl
   :field pid: ax25_frame.payload.pid
-  :field identifier: ax25_frame.payload.ax25_info.identifier
-  :field eps_pv1: ax25_frame.payload.ax25_info.data.eps_str.eps_pv1
-  :field eps_pv2: ax25_frame.payload.ax25_info.data.eps_str.eps_pv2
-  :field eps_pv3: ax25_frame.payload.ax25_info.data.eps_str.eps_pv3
-  :field eps_pv4: ax25_frame.payload.ax25_info.data.eps_str.eps_pv4
-  :field eps_battery: ax25_frame.payload.ax25_info.data.eps_str.eps_battery
-  :field eps_power33: ax25_frame.payload.ax25_info.data.eps_str.eps_power33
-  :field eps_power5: ax25_frame.payload.ax25_info.data.eps_str.eps_power5
-  :field eps_vgps: ax25_frame.payload.ax25_info.data.eps_str.eps_vgps
-  :field eps_sw: ax25_frame.payload.ax25_info.data.eps_str.eps_sw
-  :field eps_t_bat: ax25_frame.payload.ax25_info.data.eps_str.eps_t_bat
-  :field eps_day: ax25_frame.payload.ax25_info.data.eps_str.eps_day
-  :field eps_vmtq: ax25_frame.payload.ax25_info.data.eps_str.eps_vmtq
-  :field eps_vadsb: ax25_frame.payload.ax25_info.data.eps_str.eps_vadsb
-  :field eps_vuhf: ax25_frame.payload.ax25_info.data.eps_str.eps_vuhf
-  :field eps_t_venv: ax25_frame.payload.ax25_info.data.eps_str.eps_t_venv
-  :field eps_hour: ax25_frame.payload.ax25_info.data.eps_str.eps_hour
-  :field eps_minute: ax25_frame.payload.ax25_info.data.eps_str.eps_minute
-  :field cdhs_sun1: ax25_frame.payload.ax25_info.data.obc_str.cdhs_sun1
-  :field cdhs_sun2: ax25_frame.payload.ax25_info.data.obc_str.cdhs_sun2
-  :field cdhs_sun3: ax25_frame.payload.ax25_info.data.obc_str.cdhs_sun3
-  :field cdhs_acc_x: ax25_frame.payload.ax25_info.data.obc_str.cdhs_acc_x
-  :field cdhs_acc_y: ax25_frame.payload.ax25_info.data.obc_str.cdhs_acc_y
-  :field cdhs_acc_z: ax25_frame.payload.ax25_info.data.obc_str.cdhs_acc_z
-  :field cdhs_gyro_x: ax25_frame.payload.ax25_info.data.obc_str.cdhs_gyro_x
-  :field cdhs_gyro_y: ax25_frame.payload.ax25_info.data.obc_str.cdhs_gyro_y
-  :field cdhs_gyro_z: ax25_frame.payload.ax25_info.data.obc_str.cdhs_gyro_z
-  :field cdhs_temp: ax25_frame.payload.ax25_info.data.obc_str.cdhs_temp
-  :field cdhs_mx: ax25_frame.payload.ax25_info.data.obc_str.cdhs_mx
-  :field cdhs_my: ax25_frame.payload.ax25_info.data.obc_str.cdhs_my
-  :field cdhs_mz: ax25_frame.payload.ax25_info.data.obc_str.cdhs_mz
-  :field monitor: ax25_frame.payload.ax25_info.monitor
+  :field identifier: ax25_frame.payload.ax25_info.tlm.identifier
+  :field eps_pv1: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_pv1
+  :field eps_pv2: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_pv2
+  :field eps_pv3: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_pv3
+  :field eps_pv4: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_pv4
+  :field eps_battery: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_battery
+  :field eps_power33: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_power33
+  :field eps_power5: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_power5
+  :field eps_vgps: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_vgps
+  :field eps_sw: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_sw
+  :field eps_t_bat: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_t_bat
+  :field eps_day: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_day
+  :field eps_vmtq: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_vmtq
+  :field eps_vadsb: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_vadsb
+  :field eps_vuhf: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_vuhf
+  :field eps_t_venv: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_t_venv
+  :field eps_hour: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_hour
+  :field eps_minute: ax25_frame.payload.ax25_info.tlm.data.eps_str.eps_minute
+  :field cdhs_sun1: ax25_frame.payload.ax25_info.tlm.data.obc_str.cdhs_sun1
+  :field cdhs_sun2: ax25_frame.payload.ax25_info.tlm.data.obc_str.cdhs_sun2
+  :field cdhs_sun3: ax25_frame.payload.ax25_info.tlm.data.obc_str.cdhs_sun3
+  :field cdhs_acc_x: ax25_frame.payload.ax25_info.tlm.data.obc_str.cdhs_acc_x
+  :field cdhs_acc_y: ax25_frame.payload.ax25_info.tlm.data.obc_str.cdhs_acc_y
+  :field cdhs_acc_z: ax25_frame.payload.ax25_info.tlm.data.obc_str.cdhs_acc_z
+  :field cdhs_gyro_x: ax25_frame.payload.ax25_info.tlm.data.obc_str.cdhs_gyro_x
+  :field cdhs_gyro_y: ax25_frame.payload.ax25_info.tlm.data.obc_str.cdhs_gyro_y
+  :field cdhs_gyro_z: ax25_frame.payload.ax25_info.tlm.data.obc_str.cdhs_gyro_z
+  :field cdhs_temp: ax25_frame.payload.ax25_info.tlm.data.obc_str.cdhs_temp
+  :field cdhs_mx: ax25_frame.payload.ax25_info.tlm.data.obc_str.cdhs_mx
+  :field cdhs_my: ax25_frame.payload.ax25_info.tlm.data.obc_str.cdhs_my
+  :field cdhs_mz: ax25_frame.payload.ax25_info.tlm.data.obc_str.cdhs_mz
+  :field monitor: ax25_frame.payload.ax25_info.tlm.monitor
+  :field message: ax25_frame.payload.ax25_info.beacon.message
+  :field rx_volt: ax25_frame.payload.ax25_info.beacon.rx_volt
+  :field tx_volt: ax25_frame.payload.ax25_info.beacon.tx_volt
+  :field ttc_temp: ax25_frame.payload.ax25_info.beacon.ttc_temp
+  :field monitor: ax25_frame.payload.ax25_info.beacon.monitor
 seq:
   - id: ax25_frame
     type: ax25_frame
@@ -127,20 +132,43 @@ types:
       - id: pid
         type: u1
       - id: ax25_info
-        type: header_t
+        type: beacon_t
         size-eos: true
+  beacon_t:
+    seq:
+      - id: tlm
+        type: header_t
+        if: is_beacon == false
+      - id: beacon
+        type: ascii_beacon_t
+        size-eos: true
+        if: is_beacon
+    instances:
+      is_beacon:
+        value: >-
+          beacon_id == 0x52
+            ? true
+            : false
+      beacon_id:
+        type: u1
+        pos: 1
   header_t:
     seq:
       - id: identifier
         type: str
         encoding: ASCII
-        size: 5
+        terminator: 0x3a
       - id: data
         type:
           switch-on: identifier
           cases:
-            "'>EPS:'": eps_str_t
-            "'>OBC:'": obc_str_t
+            "'>EPS'": eps_str_t
+            "'>OBC'": obc_str_t
+            "'>ADSB'": unknown_t
+            "'>GPS1'": unknown_t
+            "'>GPS2'": unknown_t
+            "'>GPS3'": unknown_t
+            "'>MTQSD'": unknown_t
             _: unknown_t
     instances:
       monitor:
@@ -152,6 +180,79 @@ types:
     seq:
       - id: content
         size-eos: true
+  ascii_beacon_t:
+    seq:
+      - id: identifier
+        type: str
+        encoding: ASCII
+        size: 2
+        valid:
+          any-of:
+            - "'>R'"
+      - id: rx_volt_str
+        type: str
+        encoding: ASCII
+        size: 2
+      - id: pad0
+        size: 1
+      - id: rx_volt_frac_str
+        type: str
+        encoding: ASCII
+        size: 1
+      - id: pad1
+        size: 2
+      - id: tx_volt_str
+        type: str
+        encoding: ASCII
+        size: 1
+      - id: pad2
+        size: 1
+      - id: tx_volt_frac_str
+        type: str
+        encoding: ASCII
+        size: 1
+      - id: pad3
+        size: 1
+      - id: ttc_temp_str
+        type: str
+        encoding: ASCII
+        size: 2
+      - id: pad4
+        size: 1
+      - id: ttc_temp_frac_str
+        type: str
+        encoding: ASCII
+        size: 1
+      - id: message
+        type: str
+        encoding: ASCII
+        size-eos: true
+    instances:
+      rx_volt:
+        value: (rx_volt_str.to_i + rx_volt_frac_str.to_i / 10.0)
+      tx_volt:
+        value: (tx_volt_str.to_i + tx_volt_frac_str.to_i / 10.0)
+      ttc_temp:
+        value: >-
+          (ttc_temp_str.to_i +
+            (ttc_temp_is_neg
+              ? (-1 * ttc_temp_frac_str.to_i / 10.0)
+              : (ttc_temp_frac_str.to_i / 10.0)
+            )
+          )
+      ttc_temp_sign:
+        type: u1
+        pos: 12
+      ttc_temp_is_neg:
+        value: >-
+          ttc_temp_sign == 0x2d
+            ? true
+            : false
+      monitor:
+        type: str
+        encoding: ASCII
+        size-eos: true
+        pos: 0
   obc_str_t:
     seq:
       - id: obc_str
@@ -237,7 +338,7 @@ types:
         type: u2
         doc: 'x * 0.01 [n]'
       - id: eps_t_bat
-        type: u2
+        type: s2
         doc: 'x * 0.01 [degC]'
       - id: eps_day
         type: u2
@@ -252,8 +353,8 @@ types:
         type: u2
         doc: 'x * 0.01 [V]'
       - id: eps_t_venv
-        type: u2
-        doc: 'x * 0.01 [V]'
+        type: s2
+        doc: 'x * 0.01 [degC]'
       - id: eps_hour
         type: u2
         doc: 'x * 0.01 [n]'
