@@ -19,7 +19,7 @@ doc: |
   :field deployment_status: ax25_frame.payload.ax25_info.data.deployment_status
   :field obc_temperature: ax25_frame.payload.ax25_info.data.obc_temperature
   :field bus_voltage: ax25_frame.payload.ax25_info.data.bus_voltage
-  :field bus current: ax25_frame.payload.ax25_info.data.bus_current
+  :field bus_current: ax25_frame.payload.ax25_info.data.bus_current
   :field battery_temperature: ax25_frame.payload.ax25_info.data.battery_temperature
   :field radiation: ax25_frame.payload.ax25_info.data.radiation
   :field checksum: ax25_frame.payload.ax25_info.data.checksum
@@ -140,6 +140,10 @@ types:
         type: u2
       - id: deployment_status
         type: u1
+      - id: arm_deployment_percentage
+        type: u1
+      - id: expansion_deployment_percentage
+        type: u1
       - id: obc_temperature
         type: f4
       - id: bus_voltage
@@ -152,8 +156,6 @@ types:
         type: f4
       - id: checksum
         type: u1
-      - id: unparsed
-        size-eos: true
   sf_message_t:
     seq:
       - id: message_slot
@@ -166,5 +168,3 @@ types:
         size: size
       - id: checksum
         type: u1
-      - id: unparsed
-        size-eos: true
