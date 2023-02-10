@@ -17,6 +17,8 @@ doc: |
   :field transmitted_on: ax25_frame.payload.ax25_info.header.transmitted_on
   :field boot_counter: ax25_frame.payload.ax25_info.data.boot_counter
   :field deployment_status: ax25_frame.payload.ax25_info.data.deployment_status
+  :field arm_deployment_percentage: ax25_frame.payload.ax25_info.data.arm_deployment_percentage
+  :field expansion_deployment_percentage: ax25_frame.payload.ax25_info.data.expansion_deployment_percentage
   :field obc_temperature: ax25_frame.payload.ax25_info.data.obc_temperature
   :field bus_voltage: ax25_frame.payload.ax25_info.data.bus_voltage
   :field bus_current: ax25_frame.payload.ax25_info.data.bus_current
