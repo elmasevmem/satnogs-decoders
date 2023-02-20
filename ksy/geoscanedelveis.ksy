@@ -121,13 +121,14 @@ seq:
     type:
       switch-on: type
       cases:
-        0x848a: ax25_frame
-        0x0100: geoscan_frame
+        0x848A8286: ax25_frame
+        0x01003E01: geoscan_frame
+        0x01003E05: geoscan_frame
 instances:
   len:
     value: _io.size
   type:
-    type: u2be
+    type: u4be
     pos: 0
 types:
   geoscan_frame:
