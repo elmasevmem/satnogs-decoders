@@ -23,6 +23,7 @@ from .bobcat1 import Bobcat1
 from .bugsat1 import Bugsat1
 from .cape1 import Cape1
 from .cas4 import Cas4
+from .cas5a import Cas5a
 from .cas9 import Cas9
 from .chomptt import Chomptt
 from .cirbe import Cirbe
@@ -111,6 +112,7 @@ __all__ = [
     'Bugsat1',
     'Cape1',
     'Cas4',
+    'Cas5a',
     'Cas9',
     'Chomptt',
     'Connectat11',
