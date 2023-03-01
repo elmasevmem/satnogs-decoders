@@ -11,9 +11,12 @@ doc: |
   :field rpt_callsign: ax25_frame.ax25_header.repeater.rpt_instance[0].rpt_callsign_raw.callsign_ror.callsign
   :field ctl: ax25_frame.ax25_header.ctl
   :field pid: ax25_frame.payload.pid
-  :field function_code_hm: ax25_frame.payload.function_code_hm
-  :field function_code_l: ax25_frame.payload.function_code_l
-  :field function_trailer: ax25_frame.payload.function_trailer
+  :field function_code_main: ax25_frame.payload.function_code_main
+  :field function_code_spare1: ax25_frame.payload.function_code_spare1
+  :field function_code_sub: ax25_frame.payload.function_code_sub
+  :field function_code_sub_spare1: ax25_frame.payload.function_code_sub_spare1
+  :field sub_function_code_main: ax25_frame.payload.sub_function_code_main
+  :field function_rev: ax25_frame.payload.function_rev
   :field sat_time_year: ax25_frame.payload.payload.sat_time_year
   :field sat_time_month: ax25_frame.payload.payload.sat_time_month
   :field sat_time_day: ax25_frame.payload.payload.sat_time_day
@@ -576,6 +579,18 @@ doc: |
   :field photo_cat_info_content_59_minute: ax25_frame.payload.payload.photo_cat_data.photo_cat_info_content_59.minute
   :field photo_cat_info_content_59_second: ax25_frame.payload.payload.photo_cat_data.photo_cat_info_content_59.second
   :field photo_cat_info_content_59_meta: ax25_frame.payload.payload.photo_cat_data.photo_cat_info_content_59.meta
+  :field total_nr_of_frames: ax25_frame.payload.payload.photo_header.total_nr_of_frames
+  :field frame_seq_nr: ax25_frame.payload.payload.photo_header.frame_seq_nr
+  :field frame_length: ax25_frame.payload.payload.photo_header.frame_length
+  :field photo_meta_year: ax25_frame.payload.payload.photo_meta.year
+  :field photo_meta_month: ax25_frame.payload.payload.photo_meta.month
+  :field photo_meta_day: ax25_frame.payload.payload.photo_meta.day
+  :field photo_meta_hour: ax25_frame.payload.payload.photo_meta.hour
+  :field photo_meta_minute: ax25_frame.payload.payload.photo_meta.minute
+  :field photo_meta_second: ax25_frame.payload.payload.photo_meta.second
+  :field cam_meta: ax25_frame.payload.payload.photo_meta.cam_meta
+  :field photo_specs: ax25_frame.payload.payload.photo_meta.photo_specs
+  :field data_str: ax25_frame.payload.payload.photo_data.data.data_str
 seq:
   - id: ax25_frame
     type: ax25_frame
@@ -658,36 +673,78 @@ types:
     seq:
       - id: pid
         type: u1
-      - id: function_code_hm
-        type: u4
-        valid:
-          any-of:
-            - 0x01000100
-            - 0x02000200
-      - id: function_code_l
+      - id: function_code_main
+        type: u1
+      - id: function_code_spare1
+        type: u1
+        if: 'function_code_main != 0x03'
+      - id: function_code_sub
+        type: u1
+        if: 'function_code_main != 0x03'
+      - id: function_code_sub_spare1
+        type: u1
+        if: 'function_code_main != 0x03'
+      - id: sub_function_code_main
         type: u2
         valid:
           any-of:
             - 0x0100
             - 0x0200
-      - id: function_trailer
+        if: 'function_code_main != 0x03'
+      - id: function_rev
         type: u1
-        doc: 'should contain: 0x0100010001007e, actually contains: 0x010001000100a7'
+        doc: 'should contain: 0x7e, actually contains: 0xa7'
+        if: 'function_code_main != 0x03'
       - id: payload
         type:
-          switch-on: function_code_hm
+          switch-on: function_code_main
           cases:
-            0x01000100: telemetry_t
-            0x02000200: photo_cat_t
+            0x01: telemetry_t
+            0x02: photo_cat_t
+            0x03: photo_data_t
         size-eos: true
+  photo_header_t:
+    seq:
+      - id: total_nr_of_frames
+        type: u2
+      - id: frame_seq_nr
+        type: u2
+      - id: frame_length
+        type: u2
+  photo_meta_t:
+    seq:
+      - id: year
+        type: u1
+      - id: month
+        type: u1
+      - id: day
+        type: u1
+      - id: hour
+        type: u1
+      - id: minute
+        type: u1
+      - id: second
+        type: u1
+      - id: cam_meta
+        type: u2
+      - id: photo_specs
+        type: u1
+  photo_data_t:
+    seq:
+      - id: photo_header
+        type: photo_header_t
+      - id: photo_meta
+        type: photo_meta_t
+      - id: photo_data
+        type: data_b64_t
   photo_cat_t:
     seq:
       - id: photo_cat_data
         type:
-          switch-on: _parent.function_code_l
+          switch-on: _parent.sub_function_code_main
           cases:
-            0x0100: photo_cat_first_frame_t
-            0x0200: photo_cat_second_frame_t
+            0x01: photo_cat_first_frame_t
+            0x02: photo_cat_second_frame_t
   photo_cat_first_frame_t:
     seq:
       - id: photo_cat_info_content_0
@@ -1375,3 +1432,15 @@ types:
       - id: current_delayed_telemetry_interval_time_second
         type: u1
         doc: 'W6-second: 00~59, representing 0 seconds~59 seconds'
+  data_b64_t:
+    seq:
+      - id: data
+        process: satnogsdecoders.process.b64encode
+        type: str_b64_t
+        size-eos: true
+  str_b64_t:
+    seq:
+      - id: data_str
+        type: str
+        encoding: ASCII
+        size-eos: true
