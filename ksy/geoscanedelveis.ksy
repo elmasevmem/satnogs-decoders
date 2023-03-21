@@ -515,15 +515,15 @@ types:
           Current from sun panels
           value = 0.00003076 * eps_system_current [A]
       - id: eps_cell_voltage_half
-        type: u1
+        type: u2
         doc: |
           Voltage of one battery
-          value = 0.0176 * eps_cell_voltage_half [V]
+          value = 0.00006928 * eps_cell_voltage_half [V]
       - id: eps_cell_voltage_full
-        type: u1
+        type: u2
         doc: |
           Voltage of both batteries
-          value = 0.0352 * eps_cell_voltage_full [V]
+          value = 0.00013856 * eps_cell_voltage_full [V]
       - id: adc_temperature_pos_x
         type: s1
         doc: |
