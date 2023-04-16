@@ -29,7 +29,7 @@ if ! docker pull "$IMAGE"; then
 fi
 
 # shellcheck disable=SC2068
-if docker run \
+if docker run --rm --read-only \
 	-u "$USER" \
 	-v "$VOLUME" \
 	"$IMAGE" \
