@@ -33,6 +33,6 @@ if docker run \
 	-u "$USER" \
 	-v "$VOLUME" \
 	"$IMAGE" \
-	${@:---target "$DEFAULT_TARGET" --outdir "$DEFAULT_OUTDIR" $DEFAULT_FILE}; then
+	${@:---version} ${@:---target "$DEFAULT_TARGET" --outdir "$DEFAULT_OUTDIR" $DEFAULT_FILE}; then
 	echo "KSYs compiled successfully!"
 fi
