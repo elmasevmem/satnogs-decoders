@@ -17,7 +17,8 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-IMAGE=${IMAGE:-librespace/kaitai:0.9}
+KSC_VERSION="0.9"
+IMAGE=${IMAGE:-librespace/kaitai:$KSC_VERSION}
 USER="$(id -u):$(id -g)"
 VOLUME="$(pwd):/workdir"
 DEFAULT_TARGET="python"
