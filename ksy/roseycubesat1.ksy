@@ -13,18 +13,7 @@ doc: |
   :field payload_to: ax25_frame.payload.ax25_info.payload_to
   :field packet_id: ax25_frame.payload.ax25_info.packet_id
   :field text: ax25_frame.payload.ax25_info.payload.text
-  :field time: ax25_frame.payload.ax25_info.payload.time
-  :field bat_v: ax25_frame.payload.ax25_info.payload.bat_v
-  :field bat_c: ax25_frame.payload.ax25_info.payload.bat_c
-  :field temperature: ax25_frame.payload.ax25_info.payload.temperature
-  :field mode: ax25_frame.payload.ax25_info.payload.mode
-  :field eps_boot_counter: ax25_frame.payload.ax25_info.payload.eps_boot_counter
-  :field command_counter: ax25_frame.payload.ax25_info.payload.command_counter
-  :field payload_size: ax25_frame.payload.ax25_info.payload_size
-  :field payload_to: ax25_frame.payload.ax25_info.payload_to
-  :field packet_id: ax25_frame.payload.ax25_info.packet_id
-  :field text: ax25_frame.payload.ax25_info.payload.text
-  :field time: ax25_frame.payload.ax25_info.payload.time
+  :field timeStamp: ax25_frame.payload.ax25_info.payload.time
   :field bat_v: ax25_frame.payload.ax25_info.payload.bat_v
   :field bat_c: ax25_frame.payload.ax25_info.payload.bat_c
   :field temperature: ax25_frame.payload.ax25_info.payload.temperature
@@ -138,10 +127,10 @@ types:
         type: u2
       - id: bat_c
         doc: battery current
-        type: u2
+        type: s2
       - id: temperature
         doc: temperature
-        type: u2
+        type: s2
       - id: mode
         doc: mode
         type: u1
