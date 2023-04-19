@@ -64,6 +64,7 @@ from .mitee1 import Mitee1
 from .mxl import Mxl
 from .mysat import Mysat
 from .netsat import Netsat
+from .neudose import Neudose
 from .neutron1 import Neutron1
 from .nutsat1 import Nutsat1
 from .opssat1 import Opssat1
@@ -153,6 +154,7 @@ __all__ = [
     'Mxl',
     'Mysat',
     'Netsat',
+    'Neudose',
     'Neutron1',
     'Nutsat1',
     'Opssat1',
