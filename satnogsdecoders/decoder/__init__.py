@@ -191,6 +191,16 @@ FIELD_REGEX = re.compile(
     r'(?:(?=:field)|\Z|\n)', re.S)
 
 
+def get_attribute(obj, name):
+    """
+    Get element by index in case of list
+    Get attribute of object by namein case of non-list object
+    """
+    if isinstance(obj, list):
+        return obj[int(name)]
+    return getattr(obj, name)
+
+
 def get_fields(struct, empty=False):
     """
     Get fields defined in docstring
@@ -204,7 +214,8 @@ def get_fields(struct, empty=False):
 
     for key, value in doc_fields:
         try:
-            fields[key] = functools.reduce(getattr, value.split('.'), struct)
+            fields[key] = functools.reduce(get_attribute, value.split('.'),
+                                           struct)
         except AttributeError:
             if empty:
                 fields[key] = None
