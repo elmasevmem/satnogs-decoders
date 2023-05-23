@@ -29,13 +29,25 @@ if ! docker pull "$IMAGE"; then
 	echo "WARNING: Docker image was not updated!" >&2
 fi
 
-# shellcheck disable=SC2068
-if docker run --rm --read-only \
-	-u "$USER" \
-	-v "$VOLUME" \
-	--read-only \
-	--rm \
-	"$IMAGE" \
-	${@:---version} ${@:---target "$DEFAULT_TARGET" --outdir "$DEFAULT_OUTDIR" $DEFAULT_FILE}; then
-	echo "KSYs compiled successfully!"
+if [ -z "$1" ]; then
+	docker run --rm --read-only \
+	       -u "$USER" \
+	       -v "$VOLUME" \
+	       --read-only \
+	       --rm \
+	       --entrypoint /bin/sh \
+	       "$IMAGE" \
+	       -ec "
+	       /usr/bin/ksc --version
+	       /usr/bin/ksc --target '$DEFAULT_TARGET' --outdir '$DEFAULT_OUTDIR' $DEFAULT_FILE
+	       echo 'KSYs compiled successfully!'
+	       "
+else
+	docker run --rm --read-only \
+	       -u "$USER" \
+	       -v "$VOLUME" \
+	       --read-only \
+	       --rm \
+	       "$IMAGE" \
+	       "$@"
 fi
