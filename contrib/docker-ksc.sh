@@ -33,6 +33,7 @@ fi
 if docker run --rm --read-only \
 	-u "$USER" \
 	-v "$VOLUME" \
+	--read-only \
 	"$IMAGE" \
 	${@:---version} ${@:---target "$DEFAULT_TARGET" --outdir "$DEFAULT_OUTDIR" $DEFAULT_FILE}; then
 	echo "KSYs compiled successfully!"
