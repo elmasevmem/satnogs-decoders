@@ -94,6 +94,8 @@ deploy:
     - pip install "$GITLAB_CI_PYPI_TOX"
   script:
     - rm -rf dist
+    - TWINE_USERNAME="$PYPI_USERNAME"
+    - TWINE_PASSWORD="$PYPI_PASSWORD"
     - tox -e "upload"
   only:
     refs:
