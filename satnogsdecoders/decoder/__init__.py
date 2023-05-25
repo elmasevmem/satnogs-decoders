@@ -31,6 +31,7 @@ from .connectat11 import Connectat11
 from .csim import Csim
 from .ctim import Ctim
 from .cubebel1 import Cubebel1
+from .cubebel2 import Cubebel2
 from .cubesatsim import Cubesatsim
 from .cute import Cute
 from .delfin3xt import Delfin3xt
@@ -118,6 +119,7 @@ __all__ = [
     'Chomptt',
     'Connectat11',
     'Cubebel1',
+    'Cubebel2',
     'Cubesatsim',
     'Cute',
     'Csim',

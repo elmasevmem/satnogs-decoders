@@ -218,6 +218,7 @@ Fetched 45 frames.
 - CAS-4A & CAS-4B by cshields
 - CHOMPTT by DL4PD
 - CubeBel-1 by DL4PD
+- CubeBel-2 by mixaill
 - Delfi N3xt by pierros
 - Elfin-A & -B by DL4PD
 - Entrysat by DL4PD
