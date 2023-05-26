@@ -9,7 +9,6 @@ variables:
   GITLAB_CI_IMAGE_ALPINE: 'alpine:3.18.0'
   GITLAB_CI_IMAGE_PYTHON: 'python:3.9.12'
   GITLAB_CI_IMAGE_KAITAI: 'librespace/kaitai:0.9'
-  GITLAB_CI_PYPI_TOX: 'tox~=3.8.0'
   GITLAB_CI_SIGN_OFF_EXCLUDE: '5a731984a23981472ef1ec7fddfd2315fe82c9f5'
 stages:
   - compile
@@ -57,7 +56,7 @@ static:
       artifacts: true
   image: ${GITLAB_CI_IMAGE_PYTHON}
   before_script:
-    - pip install "$GITLAB_CI_PYPI_TOX"
+    - pip install -cconstraints.txt tox
   script:
     - tox -e "yamllint,flake8,isort,yapf,pylint"
 
@@ -69,7 +68,7 @@ build:
       artifacts: true
   image: ${GITLAB_CI_IMAGE_PYTHON}
   before_script:
-    - pip install "$GITLAB_CI_PYPI_TOX"
+    - pip install -cconstraints.txt tox
   script:
     - rm -rf dist
     - tox -e "build"
@@ -87,7 +86,7 @@ test:
       artifacts: true
   image: ${GITLAB_CI_IMAGE_PYTHON}
   before_script:
-    - pip install "$GITLAB_CI_PYPI_TOX"
+    - pip install -cconstraints.txt tox
   script:
     - tox -e "pytest"
 
@@ -96,7 +95,7 @@ deploy:
   stage: deploy
   image: ${GITLAB_CI_IMAGE_PYTHON}
   before_script:
-    - pip install "$GITLAB_CI_PYPI_TOX"
+    - pip install -cconstraints.txt tox
   script:
     - rm -rf dist
     - TWINE_USERNAME="$PYPI_USERNAME"
