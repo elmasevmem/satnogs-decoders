@@ -3,6 +3,7 @@
 """
 
 import pytest
+
 import satnogsdecoders.decoder as decoder
 from tests.shared_methods import load_objects
 
