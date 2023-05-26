@@ -6,7 +6,7 @@ include:
   - template: 'Security/Secret-Detection.gitlab-ci.yml'
   - template: 'Security/License-Scanning.gitlab-ci.yml'
 variables:
-  GITLAB_CI_IMAGE_ALPINE: 'alpine:3.9'
+  GITLAB_CI_IMAGE_ALPINE: 'alpine:3.18.0'
   GITLAB_CI_IMAGE_PYTHON: 'python:3.8.6'
   GITLAB_CI_IMAGE_KAITAI: 'librespace/kaitai:0.9'
   GITLAB_CI_PYPI_TOX: 'tox~=3.8.0'
