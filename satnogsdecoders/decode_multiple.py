@@ -14,8 +14,8 @@ from datetime import datetime
 
 from kaitaistruct import KaitaiStructError
 
-import satnogsdecoders.decode_frame as decode_frame
 from satnogsdecoders import __version__ as decoders_version
+from satnogsdecoders import decode_frame
 
 
 class CliParameters(object):  # pylint: disable=R0903
@@ -92,9 +92,10 @@ def check_valid_format(params):
     """
     if params.fformat not in ('bin', 'csv'):
         if params.hframe is None:
-            print("Wrong input file format \'{}\'! Must be 'bin' or 'csv'!".
-                  format(params.fformat),
-                  file=sys.stderr)
+            print(
+                f"Wrong input file format \'{params.fformat}\'!"
+                f"Must be 'bin' or 'csv'!",
+                file=sys.stderr)
             sys.exit(2)
     return True
 
@@ -105,16 +106,18 @@ def parse_csv_file(dname, params, json_obj, verbose):
     """
 
     if params.fformat == 'csv':
-        lines = [line.rstrip('\n') for line in open(params.fname)]
+        with open(params.fname, encoding='utf-8') as fil:
+            lines = [line.rstrip('\n') for line in fil]
         for each_line in lines:
             try:
                 # substitute newlines, " and carriage-return
                 each_line = re.sub('["\r\n]', '', each_line)
                 bindata = binascii.unhexlify(each_line[20:])
                 if verbose == 1:
-                    print('Decoding frame (l={}): {}\n'.format(
-                        len(bindata), each_line[20:]),
-                          file=sys.stderr)
+                    print(
+                        f'Decoding frame (l={len(bindata)}):'
+                        f'{each_line[20:]}\n',
+                        file=sys.stderr)
                 timestamp = each_line[:19]
                 json_obj.append(
                     create_point(decode_frame.decode_frame(dname, bindata),
@@ -170,7 +173,7 @@ def decode_multiple(dname, params, verbose=False):
     json_obj = []
     if params.fname is not None:
         if verbose is True:
-            print('Input file is: {}'.format(params.fname), file=sys.stderr)
+            print(f'Input file is: {params.fname}', file=sys.stderr)
     parse_csv_file(dname, params, json_obj, verbose)
     parse_bin_file(dname, params, json_obj)
     parse_hex_frame(dname, params, json_obj)
