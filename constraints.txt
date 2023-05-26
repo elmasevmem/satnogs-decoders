@@ -48,6 +48,7 @@ tomli==2.0.1
 tqdm==4.65.0
 twine==3.1.1
 urllib3==2.0.2
+versioneer==0.28
 wcwidth==0.2.6
 webencodings==0.5.1
 wrapt==1.11.2

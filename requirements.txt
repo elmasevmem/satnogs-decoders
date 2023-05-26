@@ -5,3 +5,4 @@
 
 enum34==1.1.10
 kaitaistruct==0.9
+versioneer==0.28
