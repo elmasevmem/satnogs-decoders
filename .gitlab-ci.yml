@@ -79,6 +79,17 @@ build:
       - dist
 
 # 'test' stage
+deps:
+  stage: test
+  needs:
+    - job: compile
+      artifacts: true
+  image: ${GITLAB_CI_IMAGE_PYTHON}
+  before_script:
+    - pip install -cconstraints.txt tox
+  script:
+    - tox run -e "deps"
+
 test:
   stage: test
   needs:
