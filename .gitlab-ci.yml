@@ -58,7 +58,7 @@ static:
   before_script:
     - pip install -cconstraints.txt tox
   script:
-    - tox -e "yamllint,flake8,isort,yapf,pylint"
+    - tox run-parallel -e "yamllint,flake8,isort,yapf,pylint"
 
 # 'build' stage
 build:
@@ -71,7 +71,7 @@ build:
     - pip install -cconstraints.txt tox
   script:
     - rm -rf dist
-    - tox -e "build"
+    - tox run -e "build"
   artifacts:
     expire_in: 1 week
     when: always
@@ -88,7 +88,7 @@ test:
   before_script:
     - pip install -cconstraints.txt tox
   script:
-    - tox -e "pytest"
+    - tox run -e "pytest"
 
 # 'deploy' stage
 deploy:
@@ -100,7 +100,7 @@ deploy:
     - rm -rf dist
     - TWINE_USERNAME="$PYPI_USERNAME"
     - TWINE_PASSWORD="$PYPI_PASSWORD"
-    - tox -e "upload"
+    - tox run -e "upload"
   only:
     refs:
       - tags
