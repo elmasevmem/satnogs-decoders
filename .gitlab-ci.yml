@@ -109,8 +109,6 @@ deploy:
     - pip install -cconstraints.txt tox
   script:
     - rm -rf dist
-    - TWINE_USERNAME="$PYPI_USERNAME"
-    - TWINE_PASSWORD="$PYPI_PASSWORD"
     - tox run -e "upload"
   only:
     refs:
