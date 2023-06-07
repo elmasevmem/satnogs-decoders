@@ -228,6 +228,7 @@ Fetched 45 frames.
 - Painani by DL4PD
 - Polyitan-1 by deckbsd
 - QBEE by Ansgar Schmidt
+- Rhok-Sat by Rhodes College
 - Siriussat-1 & -2 by kerel
 - skCUBE by borispilka & kerel
 - Strand-1 by kerel
