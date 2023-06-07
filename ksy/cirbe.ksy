@@ -1,4 +1,3 @@
----
 meta:
   id: cirbe
   title: CIRBE 70cm SOH Packet Struct
@@ -1244,97 +1243,97 @@ types:
         doc: |
           Latched Response Fired Bitpack bit 8
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
       - id: latched_resp_fire_pack_bit7
         type: b1
         doc: |
           Latched Response Fired Bitpack bit 7
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
       - id: latched_resp_fire_pack_bit6
         type: b1
         doc: |
           Latched Response Fired Bitpack bit 6
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
       - id: latched_resp_fire_pack_bit5
         type: b1
         doc: |
           Latched Response Fired Bitpack bit 5
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
       - id: latched_resp_fire_pack_bit4
         type: b1
         doc: |
           Latched Response Fired Bitpack bit 4
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
       - id: latched_resp_fire_pack_bit3
         type: b1
         doc: |
           Latched Response Fired Bitpack bit 3
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
       - id: latched_resp_fire_pack_bit2
         type: b1
         doc: |
           Latched Response Fired Bitpack bit 2
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
       - id: latched_resp_fire_pack_bit1
         type: b1
         doc: |
           Latched Response Fired Bitpack bit 1
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
       - id: latched_resp_fire_pack_bit16
         type: b1
         doc: |
           Latched Response Fired Bitpack bit 16
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
       - id: latched_resp_fire_pack_bit15
         type: b1
         doc: |
           Latched Response Fired Bitpack bit 15
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
       - id: latched_resp_fire_pack_bit14
         type: b1
         doc: |
           Latched Response Fired Bitpack bit 14
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
       - id: latched_resp_fire_pack_bit13
         type: b1
         doc: |
           Latched Response Fired Bitpack bit 13
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
       - id: latched_resp_fire_pack_bit12
         type: b1
         doc: |
           Latched Response Fired Bitpack bit 12
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
       - id: latched_resp_fire_pack_bit11
         type: b1
         doc: |
           Latched Response Fired Bitpack bit 11
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
       - id: latched_resp_fire_pack_bit10
         type: b1
         doc: |
           Latched Response Fired Bitpack bit 10
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
       - id: latched_resp_fire_pack_bit9
         type: b1
         doc: |
           Latched Response Fired Bitpack bit 9
           Conversion coefficients: C0=1.0
-          Eng. units: none
+          Enumeration values: 0/NO 1/YES
   soh_radio_t:
     seq:
       - id: sd_minute_cur
@@ -1453,3 +1452,4 @@ types:
         type: soh_radio_t
       - id: soh_tracker_ctrl
         type: soh_tracker_ctrl_t
+
