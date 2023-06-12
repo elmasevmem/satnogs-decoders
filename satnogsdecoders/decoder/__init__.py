@@ -3,6 +3,7 @@ SatNOGS Decoder subpackage initialization
 """
 from __future__ import absolute_import, division, print_function
 
+import enum
 import functools
 import re
 
@@ -25,6 +26,7 @@ from .cape1 import Cape1
 from .cas4 import Cas4
 from .cas5a import Cas5a
 from .cas9 import Cas9
+from .catsat import Catsat
 from .chomptt import Chomptt
 from .cirbe import Cirbe
 from .connectat11 import Connectat11
@@ -117,6 +119,7 @@ __all__ = [
     'Cas4',
     'Cas5a',
     'Cas9',
+    'Catsat',
     'Chomptt',
     'Connectat11',
     'Cubebel1',
@@ -200,6 +203,8 @@ def get_attribute(obj, name):
     Get element by index in case of list
     Get attribute of object by namein case of non-list object
     """
+    if isinstance(getattr(obj, name), enum.Enum):
+        return getattr(obj, name).name
     if isinstance(obj, list):
         return obj[int(name)]
     return getattr(obj, name)
