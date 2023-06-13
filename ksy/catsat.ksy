@@ -1058,7 +1058,7 @@ types:
         type: s1
       - id: looptime
         type: s2
-      - id: maxlooptime
+      - id: max_looptime
         type: s2
       - id: bdot_rate
         type: f4

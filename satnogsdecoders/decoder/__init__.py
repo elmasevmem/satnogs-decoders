@@ -203,10 +203,10 @@ def get_attribute(obj, name):
     Get element by index in case of list
     Get attribute of object by namein case of non-list object
     """
-    if isinstance(getattr(obj, name), enum.Enum):
-        return getattr(obj, name).name
     if isinstance(obj, list):
         return obj[int(name)]
+    if isinstance(getattr(obj, name), enum.Enum):
+        return getattr(obj, name).name
     return getattr(obj, name)
 
 
