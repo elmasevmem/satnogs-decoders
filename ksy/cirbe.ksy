@@ -684,7 +684,7 @@ types:
           Conversion coefficients: C0=1.0
           Enumeration values: 0/BOOT 1/COMMAND 2/ATTITUDE_INVALID 3/TIME_INVALID 4/REFS_INVALID
       - id: recommend_sun_point
-        type: b1
+        type: u1
         doc: |
           Recommend Sun Point ADCS mode
           Conversion coefficients: C0=1.0
@@ -692,7 +692,7 @@ types:
       - id: padding_0
         type: b2
       - id: adcs_mode
-        type: b1
+        type: u1
         doc: |
           ADCS Mode
           Conversion coefficients: C0=1.0
@@ -773,13 +773,13 @@ types:
           Conversion coefficients: C0=1.0
           Eng. units: none
       - id: sun_source_failover
-        type: b1
+        type: u1
         doc: |
           Flag if sun source used is not valid
           Conversion coefficients: C0=1.0
           Enumeration values: 0/OK 1/FAIL
       - id: sun_avoid_flag
-        type: b1
+        type: u1
         doc: |
           Flag if sun avoid control override is active
           Conversion coefficients: C0=1.0
@@ -787,19 +787,19 @@ types:
       - id: padding_0
         type: b1
       - id: on_sun_flag
-        type: b1
+        type: u1
         doc: |
           Flag if sun point state equals ON_SUN
           Conversion coefficients: C0=1.0
           Enumeration values: 0/NO 1/YES
       - id: momentum_too_high
-        type: b1
+        type: u1
         doc: |
           Momentum too high for attitude control
           Conversion coefficients: C0=1.0
           Enumeration values: 0/NO 1/YES
       - id: att_ctrl_active
-        type: b1
+        type: u1
         doc: |
           Attitude Control Active
           Conversion coefficients: C0=1.0
