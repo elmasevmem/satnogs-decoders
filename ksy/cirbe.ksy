@@ -692,7 +692,7 @@ types:
       - id: padding_0
         type: b2
       - id: adcs_mode
-        type: b3
+        type: b1
         doc: |
           ADCS Mode
           Conversion coefficients: C0=1.0
@@ -787,7 +787,7 @@ types:
       - id: padding_0
         type: b1
       - id: on_sun_flag
-        type: b2
+        type: b1
         doc: |
           Flag if sun point state equals ON_SUN
           Conversion coefficients: C0=1.0
