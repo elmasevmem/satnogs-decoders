@@ -29,6 +29,7 @@ from .cas4 import Cas4
 from .cas5a import Cas5a
 from .cas9 import Cas9
 from .catsat import Catsat
+from .celesta import Celesta
 from .chomptt import Chomptt
 from .cirbe import Cirbe
 from .connectat11 import Connectat11
@@ -126,6 +127,7 @@ __all__ = [
     'Cas5a',
     'Cas9',
     'Catsat',
+    'Celesta',
     'Chomptt',
     'Connectat11',
     'Cubebel1',
