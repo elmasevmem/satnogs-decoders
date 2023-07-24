@@ -19,6 +19,7 @@ from .ax25monitor import Ax25monitor
 from .azaadisat2 import Azaadisat2
 from .bdsat import Bdsat
 from .bdsat2 import Bdsat2
+from .beesat2 import Beesat2
 from .bisonsat import Bisonsat
 from .bobcat1 import Bobcat1
 from .bugsat1 import Bugsat1
@@ -113,6 +114,7 @@ __all__ = [
     'Azaadisat2',
     'Bdsat',
     'Bdsat2',
+    'Beesat2',
     'Bisonsat',
     'Bobcat1',
     'Bugsat1',
