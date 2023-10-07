@@ -48,6 +48,7 @@ from .elfin import Elfin
 from .entrysat import Entrysat
 from .equisat import Equisat
 from .eshail2 import Eshail2
+from .estcube2 import Estcube2
 from .foresail1 import Foresail1
 from .fox import Fox
 from .gaspacs import Gaspacs
@@ -147,6 +148,7 @@ __all__ = [
     'Entrysat',
     'Eshail2',
     'Equisat',
+    'Estcube2',
     'Foresail1',
     'Fox',
     'Gaspacs',
