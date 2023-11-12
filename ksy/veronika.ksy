@@ -18,6 +18,7 @@ doc: |
   :field obc_uptime: ax25_frame.payload.ax25_info.body.obc_uptime
   :field obc_uptime_tot: ax25_frame.payload.ax25_info.body.obc_uptime_tot
   :field obc_bat: ax25_frame.payload.ax25_info.body.obc_bat
+  :field obc_temp_mcu: ax25_frame.payload.ax25_info.body.obc_temp_mcu
   :field obc_freemem: ax25_frame.payload.ax25_info.body.obc_freemem
 
   :field psu_reset_cnt: ax25_frame.payload.ax25_info.body.psu_reset_cnt
