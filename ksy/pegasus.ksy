@@ -23,7 +23,6 @@ doc: |
   :field beacon_count: tt64_frame.beacon.beacon_count
   :field prim_freq_start: tt64_frame.beacon.prim_freq_start
   :field sec_freq_start: tt64_frame.beacon.sec_freq_start
-  :field tan: tt64_frame.beacon.tan
   :field usp: tt64_frame.beacon.usp
   :field rssi_idle: tt64_frame.beacon.rssi_idle
   :field rssi_rx: tt64_frame.beacon.rssi_rx
@@ -60,7 +59,6 @@ doc: |
   :field status_3_cc1: tt64_frame.beacon.status_3_cc1
   :field status_3_cc2: tt64_frame.beacon.status_3_cc2
   :field status_3_rbf: tt64_frame.beacon.status_3_rbf
-  :field padding_e1: tt64_frame.beacon.padding_e1
   :field s_beacon_count: tt64_frame.beacon.s_beacon_count
   :field reboot_mc: tt64_frame.beacon.reboot_mc
   :field reboot_cc1: tt64_frame.beacon.reboot_cc1
@@ -100,9 +98,9 @@ doc: |
   :field i_pv2_bat1: tt64_frame.beacon.i_pv2_bat1
   :field i_pv1_bat2: tt64_frame.beacon.i_pv1_bat2
   :field i_pv2_bat2: tt64_frame.beacon.i_pv2_bat2
-  :field ant_deploy_status: tt64_frame.beacon.ant_deploy_status
+  :field ant_deploy_status_mb: tt64_frame.beacon.ant_deploy_status_mb
+  :field ant_deploy_status_lb: tt64_frame.beacon.ant_deploy_status_lb
   :field temp_comp_hw: tt64_frame.beacon.temp_comp_hw
-  :field padding_a1: tt64_frame.beacon.padding_a1
   :field rbf_state: tt64_frame.beacon.rbf_state
   :field sid_a: tt64_frame.beacon.sid_a
   :field stacie_version: tt64_frame.beacon.stacie_version
@@ -210,7 +208,6 @@ doc: |
   :field script_slot_su3: tt64_frame.beacon.script_slot_su3
   :field script_slot_su2: tt64_frame.beacon.script_slot_su2
   :field script_slot_su1: tt64_frame.beacon.script_slot_su1
-  :field script_slot_padding: tt64_frame.beacon.script_slot_padding
   :field script_slot_cs5: tt64_frame.beacon.script_slot_cs5
   :field script_slot_cs4: tt64_frame.beacon.script_slot_cs4
   :field script_slot_cs3: tt64_frame.beacon.script_slot_cs3
@@ -338,8 +335,6 @@ types:
       - id: sec_freq_start
         type: u2
         doc: Second of secondary frequency start [s]
-      - id: tan
-        size: 4
     instances:
       usp:
         value: (((usp_raw & 0b0000000011111111)*256 + (usp_raw & 0b1111111100000000))/(1023*2*3.3))
@@ -803,9 +798,12 @@ types:
         doc: Satellite Callsign
       - id: ant_temp_raw
         type: u2
-      - id: ant_deploy_status
-        size: 2
-        doc: Antenna deploy status bits
+      - id: ant_deploy_status_mb
+        type: u1
+        doc: Antenna deploy status bits (MB)
+      - id: ant_deploy_status_lb
+        type: u1
+        doc: Antenna deploy status bits (LB)
       - id: temp_comp_hw
         type: u1
         doc: STACIE temperature compensation hardware table

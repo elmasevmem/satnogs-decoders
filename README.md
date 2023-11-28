@@ -226,6 +226,7 @@ Fetched 45 frames.
 - Lightsail-2 by DL4PD
 - Ops-sat by deckbsd
 - Painani by DL4PD
+- PEGASUS by FHWNGroundStation (OE3XFH)
 - Polyitan-1 by deckbsd
 - QBEE by Ansgar Schmidt
 - Rhok-Sat by Rhodes College
