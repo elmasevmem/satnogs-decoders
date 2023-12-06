@@ -89,6 +89,7 @@ from .qbee import Qbee
 from .qubik import Qubik
 from .quetzal1 import Quetzal1
 from .ramsat import Ramsat
+from .randev import Randev
 from .rhoksat import Rhoksat
 from .roseycubesat1 import Roseycubesat1
 from .salsat import Salsat
@@ -191,6 +192,7 @@ __all__ = [
     'Qubik',
     'Quetzal1',
     'Ramsat',
+    'Randev',
     'Rhoksat',
     'Roseycubesat1',
     'Salsat',
