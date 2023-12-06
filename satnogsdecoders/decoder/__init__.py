@@ -13,6 +13,7 @@ from .alsat1n import Alsat1n
 from .amicalsat import Amicalsat
 from .armadillo import Armadillo
 from .ascii85test import Ascii85test
+from .astrocast import Astrocast
 from .asuphoenix import Asuphoenix
 from .ax25frames import Ax25frames
 from .ax25monitor import Ax25monitor
@@ -114,6 +115,7 @@ __all__ = [
     'Amicalsat',
     'Armadillo',
     'Ascii85test',
+    'Astrocast',
     'Asuphoenix',
     'Ax25frames',
     'Ax25monitor',
