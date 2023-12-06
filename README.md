@@ -212,6 +212,7 @@ Fetched 45 frames.
 - ACRUX-1 by DL4PD
 - AMICALSAT by deckbsd
 - ARMADILLO by DL4PD
+- Astrocast 0.1 & 0.2 by DL7NDR
 - ASU PHOENIX by DL4PD & deckbsd
 - AMSAT FOX DUV by DL4PD
 - AX.25 frame decoder by DL4PD
