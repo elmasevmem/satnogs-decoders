@@ -224,7 +224,10 @@ def get_attribute(obj, name):
     Get attribute of object by namein case of non-list object
     """
     if isinstance(obj, list):
-        return obj[int(name)]
+        try:
+            return obj[int(name)]
+        except ValueError:
+            return getattr(obj, name).name
     if isinstance(getattr(obj, name), enum.Enum):
         return getattr(obj, name).name
     return getattr(obj, name)
