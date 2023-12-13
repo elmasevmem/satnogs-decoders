@@ -62,6 +62,7 @@ from .inspiresat1 import Inspiresat1
 from .irazu import Irazu
 from .irvine import Irvine
 from .iss import Iss
+from .kafasat1 import Kafasat1
 from .ksu import Ksu
 from .ledsat import Ledsat
 from .lightsail2 import Lightsail2
@@ -165,6 +166,7 @@ __all__ = [
     'Irazu',
     'Irvine',
     'Iss',
+    'Kafasat1',
     'Ksu',
     'Ledsat',
     'Lightsail2',
