@@ -101,6 +101,7 @@ from .siriussat import Siriussat
 from .skcube import Skcube
 from .snet import Snet
 from .spoc import Spoc
+from .sputnixusp import Sputnixusp
 from .strand import Strand
 from .stratosattk1 import Stratosattk1
 from .suchai2 import Suchai2
@@ -205,6 +206,7 @@ __all__ = [
     'Skcube',
     'Snet',
     'Spoc',
+    'Sputnixusp',
     'Strand',
     'Stratosattk1',
     'Suchai2',
