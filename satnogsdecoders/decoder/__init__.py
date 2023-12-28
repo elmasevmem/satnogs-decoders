@@ -7,6 +7,8 @@ import enum
 import functools
 import re
 
+from .astrobios import astrobios
+from .stecco import stecco
 from .aausat4 import Aausat4
 from .acrux1 import Acrux1
 from .alsat1n import Alsat1n
@@ -112,6 +114,7 @@ from .vzlusat2 import Vzlusat2
 
 __all__ = [
     'Aausat4',
+    'Astrobios',
     'Acrux1',
     'Alsat1n',
     'Amicalsat',
@@ -205,6 +208,7 @@ __all__ = [
     'Skcube',
     'Snet',
     'Spoc',
+    'stecco',
     'Strand',
     'Stratosattk1',
     'Suchai2',
