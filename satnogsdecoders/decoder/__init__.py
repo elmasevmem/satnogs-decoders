@@ -58,6 +58,7 @@ from .grbalpha import Grbalpha
 from .greencube import Greencube
 from .grizu263a import Grizu263a
 from .gt1 import Gt1
+from .hadesd import Hadesd
 from .inspiresat1 import Inspiresat1
 from .irazu import Irazu
 from .irvine import Irvine
@@ -163,6 +164,7 @@ __all__ = [
     'Greencube',
     'Grizu263a',
     'Gt1',
+    'Hadesd',
     'Inspiresat1',
     'Irazu',
     'Irvine',
