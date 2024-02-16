@@ -45,6 +45,7 @@ from .delfipq import Delfipq
 from .dhabisat import Dhabisat
 from .diy1 import Diy1
 from .duchifat3 import Duchifat3
+from .eirsat1 import Eirsat1
 from .elfin import Elfin
 from .entrysat import Entrysat
 from .equisat import Equisat
@@ -151,6 +152,7 @@ __all__ = [
     'Dhabisat',
     'Diy1',
     'Duchifat3',
+    'Eirsat1',
     'Elfin',
     'Entrysat',
     'Eshail2',
