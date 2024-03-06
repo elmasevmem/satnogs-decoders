@@ -102,6 +102,7 @@ from .sharjahsat1 import Sharjahsat1
 from .siriussat import Siriussat
 from .skcube import Skcube
 from .snet import Snet
+from .sonate2 import Sonate2
 from .spoc import Spoc
 from .sputnixusp import Sputnixusp
 from .strand import Strand
@@ -209,6 +210,7 @@ __all__ = [
     'Siriussat',
     'Skcube',
     'Snet',
+    'Sonate2',
     'Spoc',
     'Sputnixusp',
     'Strand',
