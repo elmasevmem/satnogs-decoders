@@ -230,7 +230,7 @@ Fetched 45 frames.
 - PEGASUS by FHWNGroundStation (OE3XFH)
 - Polyitan-1 by deckbsd
 - QBEE by Ansgar Schmidt
-- Rhok-Sat by Rhodes College
+- RHOK-SAT by Rhodes College
 - SanoSat-1 (extended version for gr_satellites uploads, RTTY and CW beacon and Digipeater messages) by DL7NDR
 - Siriussat-1 & -2 by kerel
 - skCUBE by borispilka & kerel
