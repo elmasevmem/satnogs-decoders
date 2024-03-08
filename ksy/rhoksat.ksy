@@ -240,6 +240,10 @@ types:
         doc: "iMTQ coil was actuating during measurement."
        
 seq:
+  - id: resetcounter
+    type: u4
+  - id: latest_time
+    type: u4
   - id:  sp_telemetry
     type: sp_telemetry
   - id:  eps_telemetry
