@@ -68,6 +68,7 @@ from .kafasat1 import Kafasat1
 from .ksu import Ksu
 from .ledsat import Ledsat
 from .lightsail2 import Lightsail2
+from .lucky7 import Lucky7
 from .meznsat import Meznsat
 from .minxss import Minxss
 from .mirsat1 import Mirsat1
@@ -175,6 +176,7 @@ __all__ = [
     'Ksu',
     'Ledsat',
     'Lightsail2',
+    'Lucky7',
     'Meznsat',
     'Minxss',
     'Mitee1',

@@ -225,6 +225,7 @@ Fetched 45 frames.
 - Entrysat by DL4PD
 - GT-1 by dillan1
 - Lightsail-2 by DL4PD
+- Lucky-7 by DL7NDR
 - Ops-sat by deckbsd
 - Painani by DL4PD
 - PEGASUS by FHWNGroundStation (OE3XFH)
