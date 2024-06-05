@@ -5,9 +5,11 @@ meta:
 doc: |
   :field type: packet.header.type
 
+  :field bcn0_timestamp: packet.payload.hk_1_95.timestamp
   :field callsign: packet.payload.callsign
   :field motd: packet.payload.motd
 
+  :field bcn1_timestamp: packet.payload.hk_1_4_1.timestamp
   :field obc_temp_mcu: packet.payload.obc_temp_mcu
   :field obc_boot_cnt: packet.payload.obc_boot_cnt
   :field obc_clock: packet.payload.obc_clock
@@ -30,6 +32,7 @@ doc: |
   :field pdu_x2_cout_ax100: packet.payload.pdu_x2_cout.7
   :field pdu_x2_cout_inf_5v: packet.payload.pdu_x2_cout.8
 
+  :field bcn2_timestamp: packet.payload.hk_10_4_2.timestamp
   :field pdu_x3_cout_hf_up: packet.payload.pdu_x3_cout.0
   :field pdu_x3_cout_xband: packet.payload.pdu_x3_cout.1
   :field pdu_x3_cout_adcs: packet.payload.pdu_x3_cout.2
@@ -65,6 +68,7 @@ doc: |
   :field status_extgyro: packet.payload.status_extgyro
   :field status_gps: packet.payload.status_gps
 
+  :field bcn3_timestamp: packet.payload.hk_1_4_3.timestamp
   :field obc_fs_mnted: packet.payload.obc_fs_mnted
   :field obc_temp_ram: packet.payload.obc_temp_ram
   :field obc_resetcause: packet.payload.obc_resetcause
@@ -96,6 +100,7 @@ doc: |
   :field ax100_tx_freq: packet.payload.ax100_tx_freq
   :field ax100_tx_baud: packet.payload.ax100_tx_baud
 
+  :field bcn4_timestamp: packet.payload.hk_8_4_4.timestamp
   :field p60_cout_acu_x1_vcc: packet.payload.p60_cout.0
   :field p60_cout_pdu_x2_vcc: packet.payload.p60_cout.1
   :field p60_cout_pdu_x3_vcc: packet.payload.p60_cout.2
@@ -174,6 +179,7 @@ doc: |
   :field pdu_x2_latchup_ax100: packet.payload.pdu_x2_latchup.7
   :field pdu_x2_latchup_inf_5v: packet.payload.pdu_x2_latchup.8
 
+  :field bcn5_timestamp: packet.payload.hk_10_4_5.timestamp
   :field pdu_x3_vout_hf_up: packet.payload.pdu_x3_vout.0
   :field pdu_x3_vout_xband: packet.payload.pdu_x3_vout.1
   :field pdu_x3_vout_adcs: packet.payload.pdu_x3_vout.2
@@ -231,19 +237,59 @@ doc: |
   :field acu_uptime: packet.payload.acu_uptime
   :field acu_resetcause: packet.payload.acu_resetcause
 
-  :field ant_1_brn: packet.payload_ant_1_brn
-  :field ant_2_brn: packet.payload_ant_2_brn
-  :field ant_3_brn: packet.payload_ant_3_brn
-  :field ant_4_brn: packet.payload_ant_4_brn
-  :field ant_1_rel: packet.payload_ant_1_rel
-  :field ant_2_rel: packet.payload_ant_2_rel
-  :field ant_3_rel: packet.payload_ant_3_rel
-  :field ant_4_rel: packet.payload_ant_4_rel
-  :field dsp_1_brn: packet.payload_dsp_1_brn
-  :field dsp_2_brn: packet.payload_dsp_2_brn
-  :field dsp_1_rel: packet.payload_dsp_1_rel
-  :field dsp_2_rel: packet.payload_dsp_2_rel
+  :field bcn6_timestamp: packet.payload.hk_1_96_6.timestamp
+  :field ant_1_brn: packet.payload.ant_1_brn
+  :field ant_2_brn: packet.payload.ant_2_brn
+  :field ant_3_brn: packet.payload.ant_3_brn
+  :field ant_4_brn: packet.payload.ant_4_brn
+  :field ant_1_rel: packet.payload.ant_1_rel
+  :field ant_2_rel: packet.payload.ant_2_rel
+  :field ant_3_rel: packet.payload.ant_3_rel
+  :field ant_4_rel: packet.payload.ant_4_rel
+  :field dsp_1_brn: packet.payload.dsp_1_brn
+  :field dsp_2_brn: packet.payload.dsp_2_brn
+  :field dsp_1_rel: packet.payload.dsp_1_rel
+  :field dsp_2_rel: packet.payload.dsp_2_rel
 
+  :field bcn7_timestamp: packet.payload.hk_4_150_7.timestamp
+  :field extmag_x: packet.payload.extmag.0
+  :field extmag_y: packet.payload.extmag.1
+  :field extmag_z: packet.payload.extmag.2
+  :field torquer_duty_x: packet.payload.torquer_duty.0
+  :field torquer_duty_y: packet.payload.torquer_duty.1
+  :field torquer_duty_z: packet.payload.torquer_duty.2
+  :field bdot_rate_filter1: packet.payload.bdot_rate.0
+  :field bdot_rate_filter2: packet.payload.bdot_rate.1
+  :field bdot_dmag_x: packet.payload.bdot_dmag.0
+  :field bdot_dmag_y: packet.payload.bdot_dmag.1
+  :field bdot_dmag_z: packet.payload.bdot_dmag.2
+  :field bdot_torquer_x: packet.payload.bdot_torquer.0
+  :field bdot_torquer_y: packet.payload.bdot_torquer.1
+  :field bdot_torquer_z: packet.payload.bdot_torquer.2
+  :field bdot_detumble: packet.payload.bdot_detumble
+  :field ctrl_refq_0: packet.payload.ctrl_refq.0
+  :field ctrl_refq_1: packet.payload.ctrl_refq.1
+  :field ctrl_refq_2: packet.payload.ctrl_refq.2
+  :field ctrl_refq_3: packet.payload.ctrl_refq.3
+  :field ctrl_errq_0: packet.payload.ctrl_errq.0
+  :field ctrl_errq_1: packet.payload.ctrl_errq.1
+  :field ctrl_errq_2: packet.payload.ctrl_errq.2
+  :field ctrl_errq_3: packet.payload.ctrl_errq.3
+  :field ctrl_m_x: packet.payload.ctrl_m.0
+  :field ctrl_m_y: packet.payload.ctrl_m.1
+  :field ctrl_m_z: packet.payload.ctrl_m.2
+  :field ctrl_mwspeed_0: packet.payload.ctrl_mwspeed.0
+  :field ctrl_mwspeed_1: packet.payload.ctrl_mwspeed.1
+  :field ctrl_mwspeed_2: packet.payload.ctrl_mwspeed.2
+  :field ctrl_mwspeed_3: packet.payload.ctrl_mwspeed.3
+  :field ctrl_euleroff_x: packet.payload.ctrl_euleroff.0
+  :field ctrl_euleroff_y: packet.payload.ctrl_euleroff.1
+  :field ctrl_euleroff_z: packet.payload.ctrl_euleroff.2
+  :field ctrl_btorque_x: packet.payload.ctrl_btorque.0
+  :field ctrl_btorque_y: packet.payload.ctrl_btorque.1
+  :field ctrl_btorque_z: packet.payload.ctrl_btorque.2
+
+  :field bcn11_timestamp: packet.payload.hk_4_150_11.timestamp
   :field extmag_x: packet.payload.extmag.0
   :field extmag_y: packet.payload.extmag.1
   :field extmag_z: packet.payload.extmag.2
@@ -298,6 +344,7 @@ doc: |
   :field gps_satsol: packet.payload.gps_satsol
   :field pps_unix: packet.payload.pps_unix
 
+  :field bcn12_timestamp: packet.payload.hk_4_150_12.timestamp
   :field wheel_torque_0: packet.payload.wheel_torque.0
   :field wheel_torque_1: packet.payload.wheel_torque.1
   :field wheel_torque_2: packet.payload.wheel_torque.2
@@ -359,6 +406,7 @@ doc: |
   :field bdot_torquer_z: packet.payload.bdot_torquer.2
   :field bdot_detumble: packet.payload.bdot_detumble
 
+  :field bcn13_timestamp: packet.payload.hk_4_152_13.timestamp
   :field ukf_x_0: packet.payload.ukf_x.0
   :field ukf_x_1: packet.payload.ukf_x.1
   :field ukf_x_2: packet.payload.ukf_x.2
@@ -405,6 +453,7 @@ doc: |
   :field ukf_zpred_10: packet.payload.ukf_zpred.10
   :field ukf_zpred_11: packet.payload.ukf_zpred.11
 
+  :field bcn14_timestamp: packet.payload.hk_4_152_14.timestamp.timestamp
   :field ukf_z_0: packet.payload.ukf_z.0
   :field ukf_z_1: packet.payload.ukf_z.1
   :field ukf_z_2: packet.payload.ukf_z.2
@@ -447,6 +496,7 @@ doc: |
   :field ukf_rate_y: packet.payload.ukf_rate.1
   :field ukf_rate_z: packet.payload.ukf_rate.2
 
+  :field bcn15_timestamp: packet.payload.hk_4_153_15.timestamp
   :field ephem_jdat: packet.payload.ephem_jdat
   :field ephem_reci_0: packet.payload.ephem_reci.0
   :field ephem_reci_1: packet.payload.ephem_reci.1
@@ -478,6 +528,7 @@ doc: |
   :field ephem_t_eclipse: packet.payload.ephem_t_eclipse
   :field ephem_time: packet.payload.ephem_time
 
+  :field bcn16_timestamp: packet.payload.hk_4_1_16.timestamp
   :field ads_time: packet.payload.ads_time
   :field acs_time: packet.payload.acs_time
   :field sens_time: packet.payload.sens_time
@@ -491,6 +542,47 @@ doc: |
   :field adcs_clock: packet.payload.adcs_clock
   :field adcs_uptime: packet.payload.adcs_uptime
 
+  :field bcn17_timestamp: packet.payload.hk_4_154_17.timestamp
+  :field ctrl_refq_0: packet.payload.ctrl_refq.0
+  :field ctrl_refq_1: packet.payload.ctrl_refq.1
+  :field ctrl_refq_2: packet.payload.ctrl_refq.2
+  :field ctrl_refq_3: packet.payload.ctrl_refq.3
+  :field ctrl_errq_0: packet.payload.ctrl_errq.0
+  :field ctrl_errq_1: packet.payload.ctrl_errq.1
+  :field ctrl_errq_2: packet.payload.ctrl_errq.2
+  :field ctrl_errq_3: packet.payload.ctrl_errq.3
+  :field ctrl_errrate_x: packet.payload.ctrl_errrate.0
+  :field ctrl_errrate_y: packet.payload.ctrl_errrate.1
+  :field ctrl_errrate_z: packet.payload.ctrl_errrate.2
+  :field ctrl_m_x: packet.payload.ctrl_m.0
+  :field ctrl_m_y: packet.payload.ctrl_m.1
+  :field ctrl_m_z: packet.payload.ctrl_m.2
+  :field ctrl_mwtorque_0: packet.payload.ctrl_mwtorque.0
+  :field ctrl_mwtorque_1: packet.payload.ctrl_mwtorque.1
+  :field ctrl_mwtorque_2: packet.payload.ctrl_mwtorque.2
+  :field ctrl_mwtorque_3: packet.payload.ctrl_mwtorque.3
+  :field ctrl_mwspeed_0: packet.payload.ctrl_mwspeed.0
+  :field ctrl_mwspeed_1: packet.payload.ctrl_mwspeed.1
+  :field ctrl_mwspeed_2: packet.payload.ctrl_mwspeed.2
+  :field ctrl_mwspeed_3: packet.payload.ctrl_mwspeed.3
+  :field ctrl_mwmoment_0: packet.payload.ctrl_mwmoment.0
+  :field ctrl_mwmoment_1: packet.payload.ctrl_mwmoment.1
+  :field ctrl_mwmoment_2: packet.payload.ctrl_mwmoment.2
+  :field ctrl_mwmoment_3: packet.payload.ctrl_mwmoment.3
+  :field ctrl_refrate_x: packet.payload.ctrl_refrate.0
+  :field ctrl_refrate_y: packet.payload.ctrl_refrate.1
+  :field ctrl_refrate_z: packet.payload.ctrl_refrate.2
+  :field ctrl_euleroff_x: packet.payload.ctrl_euleroff.0
+  :field ctrl_euleroff_y: packet.payload.ctrl_euleroff.1
+  :field ctrl_euleroff_z: packet.payload.ctrl_euleroff.2
+  :field ctrl_btorque_x: packet.payload.ctrl_btorque.0
+  :field ctrl_btorque_y: packet.payload.ctrl_btorque.1
+  :field ctrl_btorque_z: packet.payload.ctrl_btorque.2
+  :field ctrl_bmoment_x: packet.payload.ctrl_bmoment.0
+  :field ctrl_bmoment_y: packet.payload.ctrl_bmoment.1
+  :field ctrl_bmoment_z: packet.payload.ctrl_bmoment.2
+
+  :field bcn21_timestamp: packet.payload.hk_14_0_21.timestamp
   :field core: packet.payload.core_loaded
   :field sector_history_0: packet.payload.sector_history.0
   :field sector_history_1: packet.payload.sector_history.1
@@ -534,6 +626,7 @@ doc: |
   :field chan_req_mbytes: packet.payload.chan_req_mbytes
   :field chan_time: packet.payload.chan_time
 
+  :field bcn21_timestamp: packet.payload.hk_14_29_22.timestamp
   :field chan_pps_present: packet.payload.chan_pps_present
   :field chan_pps_count: packet.payload.chan_pps_count
   :field rec_inited: packet.payload.rec_inited
@@ -549,6 +642,7 @@ doc: |
   :field mis1_fsk_incr: packet.payload.mis1_fsk_incr
   :field mis1_system_time: packet.payload.mis1_system_time
 
+  :field bcn93_timestamp: packet.payload.hk_1_93_93.timestamp
   :field inf_blob: packet.payload.inf_blob
 
 seq:
@@ -575,12 +669,14 @@ types:
             4: pdu1_bcn_med
             5: pdu2_bcn_med
             6: dep_bcn_low
+            7: adcs0_bcn_fast
             11: adcs1_bcn_low
             12: adcs2_bcn_low
             13: adcs3_bcn_low
             14: adcs4_bcn_low
             15: adcs5_bcn_low
             16: adcs6_bcn_low
+            17: adcs7_bcn_med
             21: asdr1_bcn_low
             22: asdr2_bcn_low
             93: bcn_inf
@@ -919,6 +1015,61 @@ types:
       - id: dsp_2_rel
         type: s1
 
+  adcs0_bcn_fast:
+    seq:
+      - id: hk_4_150_7
+        type: element_header
+      - id: extmag
+        type: f4
+        repeat: expr
+        repeat-expr: 3
+      - id: torquer_duty
+        type: f4
+        repeat: expr
+        repeat-expr: 3
+      - id: hk_4_151_7
+        type: element_header
+      - id: bdot_rate
+        type: f4
+        repeat: expr
+        repeat-expr: 2
+      - id: bdot_dmag
+        type: f4
+        repeat: expr
+        repeat-expr: 3
+      - id: bdot_torquer
+        type: f4
+        repeat: expr
+        repeat-expr: 3
+      - id: bdot_detumble
+        type: u1
+      - id: hk_4_154_7
+        type: element_header
+      - id: ctrl_refq
+        type: f4
+        repeat: expr
+        repeat-expr: 4
+      - id: ctrl_errq
+        type: f4
+        repeat: expr
+        repeat-expr: 4
+      - id: ctrl_m
+        type: f4
+        repeat: expr
+        repeat-expr: 3
+      - id: ctrl_mwspeed
+        type: f4
+        repeat: expr
+        repeat-expr: 4
+      - id: ctrl_euleroff
+        type: f4
+        repeat: expr
+        repeat-expr: 3
+      - id: ctrl_btorque
+        type: f4
+        repeat: expr
+        repeat-expr: 3
+
   adcs1_bcn_low:
     seq:
       - id: hk_4_150_11
@@ -1208,6 +1359,55 @@ types:
         type: u4
       - id: adcs_uptime
         type: u4
+
+  adcs7_bcn_med:
+    seq:
+      - id: hk_4_154_17
+        type: element_header
+      - id: ctrl_refq
+        type: f4
+        repeat: expr
+        repeat-expr: 4
+      - id: ctrl_errq
+        type: f4
+        repeat: expr
+        repeat-expr: 4
+      - id: ctrl_errrate
+        type: f4
+        repeat: expr
+        repeat-expr: 3
+      - id: ctrl_m
+        type: f4
+        repeat: expr
+        repeat-expr: 3
+      - id: ctrl_mwtorque
+        type: f4
+        repeat: expr
+        repeat-expr: 4
+      - id: ctrl_mwspeed
+        type: f4
+        repeat: expr
+        repeat-expr: 4
+      - id: ctrl_mwmoment
+        type: f4
+        repeat: expr
+        repeat-expr: 4
+      - id: ctrl_refrate
+        type: f4
+        repeat: expr
+        repeat-expr: 3
+      - id: ctrl_euleroff
+        type: f4
+        repeat: expr
+        repeat-expr: 3
+      - id: ctrl_btorque
+        type: f4
+        repeat: expr
+        repeat-expr: 3
+      - id: ctrl_bmoment
+        type: f4
+        repeat: expr
+        repeat-expr: 3
 
   asdr1_bcn_low:
     seq:
