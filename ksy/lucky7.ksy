@@ -4,6 +4,7 @@ meta:
   endian: be
 # 2024-05-30, DL7NDR
 # 2024-06-04, DL7NDR - removed enums because of problems in grafana and corrected "battery_voltage" to u1
+# 2024-06-08, DL7NDR - corrected mission_counter, total_reset_counter and swap_reset_counter to unsigned integers
 # doc-ref: https://www.lucky7satellite.org/download/Lucky-7_-_Amateur_Radio_Information.pdf
 doc: |
   :field obc_id: obc_id
@@ -27,7 +28,7 @@ seq:
     type: s2le
     doc: '00000 = Nominal, 0080 = Redundant'
   - id: mission_counter
-    type: s4
+    type: u4
     doc: 'last byte (unused) borrowed from obc_id to be able to use type s4; Counter since OBC Reset or OBC Swap in [s]'
   - id: callsign_and_satellite_name
     type: str
@@ -35,10 +36,10 @@ seq:
     encoding: ASCII
     valid: "'OK0SATLUCKY7'"
   - id: total_reset_counter
-    type: s2
+    type: u2
     doc: 'Total no. of resets'
   - id: swap_reset_counter
-    type: s2
+    type: u2
     doc: 'No. of resets since OBC Swap'
   - id: battery_voltage
     type: u1
