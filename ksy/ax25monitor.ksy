@@ -1,19 +1,20 @@
 ---
 meta:
   id: ax25monitor
+# 2024-06-12, DL7NDR - added 5 lines to ax25monitor.ksy to access rpt_instance (array of unknown size)
+# by using feature from @deckbsd: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/merge_requests/346
+# to query repeater callsign(s), its ssid(s) and if hbit(s) is/are set.
 doc: |
   :field dest_callsign: ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign
   :field src_callsign: ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign
   :field src_ssid: ax25_frame.ax25_header.src_ssid_raw.ssid
   :field dest_ssid: ax25_frame.ax25_header.dest_ssid_raw.ssid
-  :field rpt_callsign: ax25_frame.ax25_header.repeater.rpt_instance[0].rpt_callsign_raw.callsign_ror.callsign
+  :field rpt_instance___callsign: ax25_frame.ax25_header.repeater.rpt_instance.___.rpt_callsign_raw.callsign_ror.callsign
+  :field rpt_instance___ssid: ax25_frame.ax25_header.repeater.rpt_instance.___.rpt_ssid_raw.ssid
+  :field rpt_instance___hbit: ax25_frame.ax25_header.repeater.rpt_instance.___.rpt_ssid_raw.hbit
   :field ctl: ax25_frame.ax25_header.ctl
   :field pid: ax25_frame.payload.pid
   :field monitor: ax25_frame.payload.ax25_info.data_monitor
-
-  Attention: `rpt_callsign` cannot be accessed because `rpt_instance` is an
-  array of unknown size at the beginning of the parsing process! Left an
-  example in here.
 
 seq:
   - id: ax25_frame
@@ -90,6 +91,8 @@ types:
     instances:
       ssid:
         value: (ssid_mask & 0x0f) >> 1
+      hbit:
+        value: (ssid_mask & 0x80) >> 7
 
   i_frame:
     seq:
