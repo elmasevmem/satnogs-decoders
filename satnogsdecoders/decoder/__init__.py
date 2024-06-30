@@ -78,6 +78,7 @@ from .mysat import Mysat
 from .netsat import Netsat
 from .neudose import Neudose
 from .neutron1 import Neutron1
+from .no44 import No44
 from .nutsat1 import Nutsat1
 from .opssat1 import Opssat1
 from .oresat0 import Oresat0
@@ -186,6 +187,7 @@ __all__ = [
     'Netsat',
     'Neudose',
     'Neutron1',
+    'No44',
     'Nutsat1',
     'Opssat1',
     'Oresat0',
