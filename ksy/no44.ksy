@@ -42,9 +42,9 @@ doc: |
   :field src_callsign: no44.type_check.ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign
   :field src_ssid: no44.type_check.ax25_frame.ax25_header.src_ssid_raw.ssid
   :field dest_ssid: no44.type_check.ax25_frame.ax25_header.dest_ssid_raw.ssid
-  :field rpt_instance___callsign:  no44.type_check.ax25_frame.ax25_header.repeater.rpt_instance.___.rpt_callsign_raw.callsign_ror.callsign
-  :field rpt_instance___ssid:  no44.type_check.ax25_frame.ax25_header.repeater.rpt_instance.___.rpt_ssid_raw.ssid
-  :field rpt_instance___hbit:  no44.type_check.ax25_frame.ax25_header.repeater.rpt_instance.___.rpt_ssid_raw.hbit
+  :field rpt_instance___callsign: no44.type_check.ax25_frame.ax25_header.repeater.rpt_instance.___.rpt_callsign_raw.callsign_ror.callsign
+  :field rpt_instance___ssid: no44.type_check.ax25_frame.ax25_header.repeater.rpt_instance.___.rpt_ssid_raw.ssid
+  :field rpt_instance___hbit: no44.type_check.ax25_frame.ax25_header.repeater.rpt_instance.___.rpt_ssid_raw.hbit
   :field ctl: no44.type_check.ax25_frame.ax25_header.ctl
   :field pid: no44.type_check.ax25_frame.payload.pid
   :field monitor: no44.type_check.ax25_frame.payload.ax25_info.data_monitor
