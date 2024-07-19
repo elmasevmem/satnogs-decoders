@@ -17,7 +17,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-KSC_VERSION="0.9"
+KSC_VERSION="0.10"
 IMAGE="${IMAGE:-librespace/kaitai:$KSC_VERSION}"
 USER="$(id -u):$(id -g)"
 VOLUME="$(pwd):/workdir"

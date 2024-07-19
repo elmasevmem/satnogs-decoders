@@ -3,5 +3,5 @@
 # Please edit 'setup.cfg' to modify top-level dependencies and run
 # './contrib/refresh-requirements.sh' to regenerate this file
 
-kaitaistruct==0.9
+kaitaistruct==0.10
 versioneer==0.28
