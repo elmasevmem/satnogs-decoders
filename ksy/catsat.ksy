@@ -1223,7 +1223,7 @@ types:
         type: f4
         repeat: expr
         repeat-expr: 3
-      - id: bdot_detumb
+      - id: bdot_detumble
         type: u1
 
   adcs3_bcn_low:
