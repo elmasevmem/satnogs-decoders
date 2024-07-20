@@ -123,6 +123,7 @@ from .snet import Snet
 from .spoc import Spoc
 from .sputnixusp import Sputnixusp
 from .sr0 import Sr0
+from .ssamusat import Ssamusat
 from .strand import Strand
 from .stratosattk1 import Stratosattk1
 from .suchai2 import Suchai2
@@ -250,6 +251,7 @@ __all__ = [
     'Spoc',
     'Sputnixusp',
     'Sr0',
+    'Ssamusat',
     'Strand',
     'Stratosattk1',
     'Suchai2',
