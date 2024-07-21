@@ -224,6 +224,7 @@ Fetched 45 frames.
 - Elfin-A & -B by DL4PD
 - Entrysat by DL4PD
 - GT-1 by dillan1
+- Kashiwa by DL7NDR
 - Lightsail-2 by DL4PD
 - Lucky-7 by DL7NDR
 - NO-44 (PCSat) by DL7NDR
