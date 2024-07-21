@@ -453,7 +453,7 @@ doc: |
   :field ukf_zpred_10: packet.payload.ukf_zpred.10
   :field ukf_zpred_11: packet.payload.ukf_zpred.11
 
-  :field bcn14_timestamp: packet.payload.hk_4_152_14.timestamp.timestamp
+  :field bcn14_timestamp: packet.payload.hk_4_152_14.timestamp
   :field ukf_z_0: packet.payload.ukf_z.0
   :field ukf_z_1: packet.payload.ukf_z.1
   :field ukf_z_2: packet.payload.ukf_z.2
