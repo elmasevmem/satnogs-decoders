@@ -47,6 +47,7 @@ from .diy1 import Diy1
 from .duchifat3 import Duchifat3
 from .eirsat1 import Eirsat1
 from .elfin import Elfin
+from .enso import Enso
 from .entrysat import Entrysat
 from .equisat import Equisat
 from .eshail2 import Eshail2
@@ -157,6 +158,7 @@ __all__ = [
     'Duchifat3',
     'Eirsat1',
     'Elfin',
+    'Enso',
     'Entrysat',
     'Eshail2',
     'Equisat',

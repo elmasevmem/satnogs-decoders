@@ -222,6 +222,7 @@ Fetched 45 frames.
 - CubeBel-2 by mixaill
 - Delfi N3xt by pierros
 - Elfin-A & -B by DL4PD
+- ENSO by deckbsd
 - Entrysat by DL4PD
 - GT-1 by dillan1
 - Kashiwa by DL7NDR
