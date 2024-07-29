@@ -41,7 +41,8 @@ doc: |
   :field ttc_last_reset_cause: ax25_frame.payload.ax25_info.ttc_last_reset_cause
   :field ttc_total_valid_rcv_packets: ax25_frame.payload.ax25_info.ttc_total_valid_rcv_packets
   :field ttc_tx_packets: ax25_frame.payload.ax25_info.ttc_tx_packets
-  :field ttc_tx_power: ax25_frame.payload.ax25_info.ttc_tx_power
+  :field ttc_power_fw_val: ax25_frame.payload.ax25_info.ttc_power_fw_val
+  :field ttc_power_rev_val: ax25_frame.payload.ax25_info.ttc_power_rev_val
   :field ttc_last_err_code: ax25_frame.payload.ax25_info.ttc_last_err_code
   :field ttc_pwr_config: ax25_frame.payload.ax25_info.ttc_pwr_config
   :field ttc_pwr_amp_temp: ax25_frame.payload.ax25_info.ttc_pwr_amp_temp
@@ -186,7 +187,10 @@ types:
         type: u4
       - id: temperature
         type: u2
-        doc: 'Celsius'
+        doc: |
+          if >= 4095 temperature is an unsigned int
+          else temperature is a 13 bits signed int (8192 = 2^13)
+          unit : Celsius
       - id: sat_mode
         type: u1
         doc: |
@@ -337,8 +341,10 @@ types:
         type: u2
       - id: ttc_tx_packets
         type: u2
-      - id: ttc_tx_power
-        type: u2
+      - id: ttc_power_fw
+        type: u1
+      - id: ttc_power_rev
+        type: u1
       - id: ttc_last_err_code
         type: u1
         doc: |
@@ -432,4 +438,8 @@ types:
       eps_charge_cur_val:
         value: eps_charge_cur * 12
       temperature_val:
-        value: 'temperature <= 4095 ? (temperature * 0.0625) : (temperature + 57344) * 0.0625'
+        value: 'temperature <= 4095 ? (temperature * 0.0625) : (temperature - 8192) * 0.0625'
+      ttc_power_fw_val:
+        value: ttc_power_fw * 10
+      ttc_power_rev_val:
+        value: ttc_power_rev * 10
