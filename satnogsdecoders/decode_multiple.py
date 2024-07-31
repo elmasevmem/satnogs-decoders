@@ -7,6 +7,7 @@ from __future__ import print_function
 
 import argparse
 import binascii
+import csv
 import json
 import re
 import sys
@@ -106,27 +107,25 @@ def parse_csv_file(dname, params, json_obj, verbose):
     """
 
     if params.fformat == 'csv':
-        with open(params.fname, encoding='utf-8') as fil:
-            lines = [line.rstrip('\n') for line in fil]
-        for each_line in lines:
-            try:
-                # substitute newlines, " and carriage-return
-                each_line = re.sub('["\r\n]', '', each_line)
-                bindata = binascii.unhexlify(each_line[20:])
-                if verbose == 1:
-                    print(
-                        f'Decoding frame (l={len(bindata)}):'
-                        f'{each_line[20:]}\n',
-                        file=sys.stderr)
-                timestamp = each_line[:19]
-                json_obj.append(
-                    create_point(decode_frame.decode_frame(dname, bindata),
-                                 timestamp, dname, decoders_version))
-            # pylint: disable=broad-except
-            except (Exception, KaitaiStructError) as error:
-                if verbose is True:
-                    print('^~~~ Invalid frame!', file=sys.stderr)
-                    print(error, file=sys.stderr)
+        with open(params.fname, mode='r', encoding='utf-8') as data:
+            reader = csv.reader(data, delimiter='|')
+            for row in reader:
+                try:
+                    bindata = binascii.unhexlify(row[1])
+                    if verbose == 1:
+                        print(
+                            f'Decoding frame (l={len(bindata)}):'
+                            f'{row[1]}\n',
+                            file=sys.stderr)
+                    timestamp = row[0]
+                    json_obj.append(
+                        create_point(decode_frame.decode_frame(dname, bindata),
+                                     timestamp, dname, decoders_version))
+                # pylint: disable=broad-except
+                except (Exception, KaitaiStructError) as error:
+                    if verbose is True:
+                        print('^~~~ Invalid frame!', file=sys.stderr)
+                        print(error, file=sys.stderr)
     return json_obj
 
 
