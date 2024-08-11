@@ -224,6 +224,7 @@ Fetched 45 frames.
 - Elfin-A & -B by DL4PD
 - ENSO by deckbsd
 - Entrysat by DL4PD
+- GRBBeta by DL7NDR
 - GT-1 by dillan1
 - Kashiwa by DL7NDR
 - Lightsail-2 by DL4PD

@@ -57,6 +57,7 @@ from .fox import Fox
 from .gaspacs import Gaspacs
 from .geoscanedelveis import Geoscanedelveis
 from .grbalpha import Grbalpha
+from .grbbeta import Grbbeta
 from .greencube import Greencube
 from .grizu263a import Grizu263a
 from .gt1 import Gt1
@@ -168,6 +169,7 @@ __all__ = [
     'Gaspacs',
     'Geoscanedelveis',
     'Grbalpha',
+    'Grbbeta',
     'Greencube',
     'Grizu263a',
     'Gt1',
