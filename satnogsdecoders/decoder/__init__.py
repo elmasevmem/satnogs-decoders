@@ -33,6 +33,7 @@ from .catsat import Catsat
 from .celesta import Celesta
 from .chomptt import Chomptt
 from .cirbe import Cirbe
+from .co65 import Co65
 from .connectat11 import Connectat11
 from .csim import Csim
 from .ctim import Ctim
@@ -145,6 +146,7 @@ __all__ = [
     'Catsat',
     'Celesta',
     'Chomptt',
+    'Co65',
     'Connectat11',
     'Cubebel1',
     'Cubebel2',
