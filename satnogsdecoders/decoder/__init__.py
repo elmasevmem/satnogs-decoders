@@ -85,6 +85,7 @@ from .no44 import No44
 from .nutsat1 import Nutsat1
 from .opssat1 import Opssat1
 from .oresat0 import Oresat0
+from .oresat0_5 import Oresat05
 from .origamisat1 import Origamisat1
 from .painani import Painani
 from .pegasus import Pegasus
@@ -197,6 +198,7 @@ __all__ = [
     'Nutsat1',
     'Opssat1',
     'Oresat0',
+    'Oresat05',
     'Origamisat1',
     'Painani',
     'Pegasus',
