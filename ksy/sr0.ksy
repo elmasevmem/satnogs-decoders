@@ -3,7 +3,7 @@ meta:
    id: sr0
    title: SR0 DemoSAT decoder
    endian: le
-# 2024-08-19, DL7NDR
+# 2024-08-19, DL7NDR - 2024-08-22 little fix in line 33
 doc: |
   :field callsign_lora: id1.id2.callsign_lora
   :field frame_number: id1.id2.frame_number
@@ -30,7 +30,7 @@ doc: |
   :field dest_ssid: id1.id2.ax25_frame.ax25_header.dest_ssid_raw.ssid
   :field ctl: id1.id2.ax25_frame.ax25_header.ctl
   :field pid: id1.id2.ax25_frame.ax25_header.pid
-  :field callsign_lora: id1.id2.ax25_frame.ax25_payload.callsign_fsk
+  :field callsign_fsk: id1.id2.ax25_frame.ax25_payload.callsign_fsk
   :field frame_number: id1.id2.ax25_frame.ax25_payload.frame_number
   :field message_type: id1.id2.ax25_frame.ax25_payload.message_type
   :field transmission_power: id1.id2.ax25_frame.ax25_payload.transmission_power
