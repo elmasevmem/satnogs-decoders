@@ -102,6 +102,7 @@ from .ramsat import Ramsat
 from .randev import Randev
 from .rhoksat import Rhoksat
 from .roseycubesat1 import Roseycubesat1
+from .sakura import Sakura
 from .salsat import Salsat
 from .sanosat1 import Sanosat1
 from .selfiesat import Selfiesat
@@ -217,6 +218,7 @@ __all__ = [
     'Randev',
     'Rhoksat',
     'Roseycubesat1',
+    'Sakura',
     'Salsat',
     'Sanosat1',
     'Selfiesat',
