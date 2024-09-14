@@ -29,6 +29,7 @@ doc: |
   :field mis_end_flag: sakura.type_check.mis_end_flag
   :field aprs_flag: sakura.type_check.aprs_flag
   :field current_mis: sakura.type_check.current_mis
+  :field cw_beacon: sakura.type_check.cw_beacon
   :field beacon_type: sakura.type_check.beacon_type
   :field cam_callsign_header: sakura.type_check.type_check_1.cam_callsign_header
   :field cam_ctrl: sakura.type_check.type_check_1.cam_ctrl
@@ -211,6 +212,191 @@ types:
         beacon_type:
               value:  '0 == 0 ? "CW" : "CW"'
 
+# reformating from integer to hex to show beacon
+
+        batt_v_hex_left:
+              value: batt_v / 16
+
+        batt_v_hex_left_digit:
+              value: 'batt_v_hex_left.to_s == "10" ? "a" : (batt_v_hex_left.to_s == "11" ? "b" : (batt_v_hex_left.to_s == "12" ? "c" : (batt_v_hex_left.to_s == "13" ? "d" : (batt_v_hex_left.to_s == "14" ? "e" : (batt_v_hex_left.to_s == "15" ? "f" : batt_v_hex_left.to_s)))))'
+
+        batt_v_hex_right:
+              value: batt_v % 16
+
+        batt_v_hex_right_digit:
+              value: 'batt_v_hex_right.to_s == "10" ? "a" : (batt_v_hex_right.to_s == "11" ? "b" : (batt_v_hex_right.to_s == "12" ? "c" : (batt_v_hex_right.to_s == "13" ? "d" : (batt_v_hex_right.to_s == "14" ? "e" : (batt_v_hex_right.to_s == "15" ? "f" : batt_v_hex_right.to_s)))))'
+
+        batt_v_hex:
+              value: batt_v_hex_left_digit + batt_v_hex_right_digit
+
+
+        batt_i_hex_left:
+              value: batt_i / 16
+
+        batt_i_hex_left_digit:
+              value: 'batt_i_hex_left.to_s == "10" ? "a" : (batt_i_hex_left.to_s == "11" ? "b" : (batt_i_hex_left.to_s == "12" ? "c" : (batt_i_hex_left.to_s == "13" ? "d" : (batt_i_hex_left.to_s == "14" ? "e" : (batt_i_hex_left.to_s == "15" ? "f" : batt_i_hex_left.to_s)))))'
+
+        batt_i_hex_right:
+              value: batt_i % 16
+
+        batt_i_hex_right_digit:
+              value: 'batt_i_hex_right.to_s == "10" ? "a" : (batt_i_hex_right.to_s == "11" ? "b" : (batt_i_hex_right.to_s == "12" ? "c" : (batt_i_hex_right.to_s == "13" ? "d" : (batt_i_hex_right.to_s == "14" ? "e" : (batt_i_hex_right.to_s == "15" ? "f" : batt_i_hex_right.to_s)))))'
+
+        batt_i_hex:
+              value: batt_i_hex_left_digit + batt_i_hex_right_digit
+
+
+        batt_t_hex_left:
+              value: batt_t / 16
+
+        batt_t_hex_left_digit:
+              value: 'batt_t_hex_left.to_s == "10" ? "a" : (batt_t_hex_left.to_s == "11" ? "b" : (batt_t_hex_left.to_s == "12" ? "c" : (batt_t_hex_left.to_s == "13" ? "d" : (batt_t_hex_left.to_s == "14" ? "e" : (batt_t_hex_left.to_s == "15" ? "f" : batt_t_hex_left.to_s)))))'
+
+        batt_t_hex_right:
+              value: batt_t % 16
+
+        batt_t_hex_right_digit:
+              value: 'batt_t_hex_right.to_s == "10" ? "a" : (batt_t_hex_right.to_s == "11" ? "b" : (batt_t_hex_right.to_s == "12" ? "c" : (batt_t_hex_right.to_s == "13" ? "d" : (batt_t_hex_right.to_s == "14" ? "e" : (batt_t_hex_right.to_s == "15" ? "f" : batt_t_hex_right.to_s)))))'
+
+        batt_t_hex:
+              value: batt_t_hex_left_digit + batt_t_hex_right_digit
+
+
+        bpb_t_hex_left:
+              value: bpb_t / 16
+
+        bpb_t_hex_left_digit:
+              value: 'bpb_t_hex_left.to_s == "10" ? "a" : (bpb_t_hex_left.to_s == "11" ? "b" : (bpb_t_hex_left.to_s == "12" ? "c" : (bpb_t_hex_left.to_s == "13" ? "d" : (bpb_t_hex_left.to_s == "14" ? "e" : (bpb_t_hex_left.to_s == "15" ? "f" : bpb_t_hex_left.to_s)))))'
+
+        bpb_t_hex_right:
+              value: bpb_t % 16
+
+        bpb_t_hex_right_digit:
+              value: 'bpb_t_hex_right.to_s == "10" ? "a" : (bpb_t_hex_right.to_s == "11" ? "b" : (bpb_t_hex_right.to_s == "12" ? "c" : (bpb_t_hex_right.to_s == "13" ? "d" : (bpb_t_hex_right.to_s == "14" ? "e" : (bpb_t_hex_right.to_s == "15" ? "f" : bpb_t_hex_right.to_s)))))'
+
+        bpb_t_hex:
+              value: bpb_t_hex_left_digit + bpb_t_hex_right_digit
+
+
+        raw_i_hex_left:
+              value: raw_i / 16
+
+        raw_i_hex_left_digit:
+              value: 'raw_i_hex_left.to_s == "10" ? "a" : (raw_i_hex_left.to_s == "11" ? "b" : (raw_i_hex_left.to_s == "12" ? "c" : (raw_i_hex_left.to_s == "13" ? "d" : (raw_i_hex_left.to_s == "14" ? "e" : (raw_i_hex_left.to_s == "15" ? "f" : raw_i_hex_left.to_s)))))'
+
+        raw_i_hex_right:
+              value: raw_i % 16
+
+        raw_i_hex_right_digit:
+              value: 'raw_i_hex_right.to_s == "10" ? "a" : (raw_i_hex_right.to_s == "11" ? "b" : (raw_i_hex_right.to_s == "12" ? "c" : (raw_i_hex_right.to_s == "13" ? "d" : (raw_i_hex_right.to_s == "14" ? "e" : (raw_i_hex_right.to_s == "15" ? "f" : raw_i_hex_right.to_s)))))'
+
+        raw_i_hex:
+              value: raw_i_hex_left_digit + raw_i_hex_right_digit
+
+
+
+        data_1_dec_value_1:
+              value: 'power_5v0.to_i == 1 ? 128 : 0'
+        data_1_dec_value_2:
+              value: 'pwr_ant_dep.to_i == 1 ? 64 : 0'
+        data_1_dec_value_3:
+              value: 'power_com.to_i == 1 ? 32 : 0'
+        data_1_dec_value_4:
+              value: 'sap_minus_x.to_i == 1 ? 16 : 0'
+        data_1_dec_value_5:
+              value: 'sap_plus_y.to_i == 1 ? 8 : 0'
+        data_1_dec_value_6:
+              value: 'sap_minus_y.to_i == 1 ? 4 : 0'
+        data_1_dec_value_7:
+              value: 'sap_plus_z.to_i == 1 ? 2 : 0'
+        data_1_dec_value_8:
+              value: 'sap_minus_z.to_i == 1 ? 1 : 0'
+
+        data_1_dec:
+              value: data_1_dec_value_1 + data_1_dec_value_2 + data_1_dec_value_3 + data_1_dec_value_4 + data_1_dec_value_5 + data_1_dec_value_6 + data_1_dec_value_7 + data_1_dec_value_8
+
+        data_1_hex_left:
+              value: data_1_dec / 16
+
+        data_1_hex_left_digit:
+              value: 'data_1_hex_left.to_s == "10" ? "a" : (data_1_hex_left.to_s == "11" ? "b" : (data_1_hex_left.to_s == "12" ? "c" : (data_1_hex_left.to_s == "13" ? "d" : (data_1_hex_left.to_s == "14" ? "e" : (data_1_hex_left.to_s == "15" ? "f" : data_1_hex_left.to_s)))))'
+
+        data_1_hex_right:
+              value: data_1_dec % 16
+
+        data_1_hex_right_digit:
+              value: 'data_1_hex_right.to_s == "10" ? "a" : (data_1_hex_right.to_s == "11" ? "b" : (data_1_hex_right.to_s == "12" ? "c" : (data_1_hex_right.to_s == "13" ? "d" : (data_1_hex_right.to_s == "14" ? "e" : (data_1_hex_right.to_s == "15" ? "f" : data_1_hex_right.to_s)))))'
+
+        data_1_hex:
+              value: data_1_hex_left_digit + data_1_hex_right_digit
+
+
+
+        data_2_dec_value_1:
+              value: reserve_cmd_counter * 16
+        data_2_dec_value_2:
+              value: gmsk_cmd_counter *2
+        data_2_dec_value_3:
+              value: 'kill_sw.to_i == 1 ? 1 : 0'
+
+        data_2_dec:
+              value: data_2_dec_value_1 + data_2_dec_value_2 + data_2_dec_value_3
+
+        data_2_hex_left:
+              value: data_2_dec / 16
+
+        data_2_hex_left_digit:
+              value: 'data_2_hex_left.to_s == "10" ? "a" : (data_2_hex_left.to_s == "11" ? "b" : (data_2_hex_left.to_s == "12" ? "c" : (data_2_hex_left.to_s == "13" ? "d" : (data_2_hex_left.to_s == "14" ? "e" : (data_2_hex_left.to_s == "15" ? "f" : data_2_hex_left.to_s)))))'
+
+        data_2_hex_right:
+              value: data_2_dec % 16
+
+        data_2_hex_right_digit:
+              value: 'data_2_hex_right.to_s == "10" ? "a" : (data_2_hex_right.to_s == "11" ? "b" : (data_2_hex_right.to_s == "12" ? "c" : (data_2_hex_right.to_s == "13" ? "d" : (data_2_hex_right.to_s == "14" ? "e" : (data_2_hex_right.to_s == "15" ? "f" : data_2_hex_right.to_s)))))'
+
+        data_2_hex:
+              value: data_2_hex_left_digit + data_2_hex_right_digit
+
+
+
+        data_3_dec_value_1:
+              value: kill_counter * 64
+        data_3_dec_value_2:
+              value: 'mission_pic_on_off.to_i == 1 ? 32 : 0'
+        data_3_dec_value_3:
+              value: 'mis_error_flag.to_i == 1 ? 16 : 0'
+        data_3_dec_value_4:
+              value: 'mis_end_flag.to_i == 1 ? 8 : 0'
+        data_3_dec_value_5:
+              value: 'aprs_flag.to_i == 1 ? 4 : 0'
+        data_3_dec_value_6:
+              value: current_mis
+
+        data_3_dec:
+              value: data_3_dec_value_1 + data_3_dec_value_2 + data_3_dec_value_3 + data_3_dec_value_4 + data_3_dec_value_5 + data_3_dec_value_6
+
+        data_3_hex_left:
+              value: data_3_dec / 16
+
+        data_3_hex_left_digit:
+              value: 'data_3_hex_left.to_s == "10" ? "a" : (data_3_hex_left.to_s == "11" ? "b" : (data_3_hex_left.to_s == "12" ? "c" : (data_3_hex_left.to_s == "13" ? "d" : (data_3_hex_left.to_s == "14" ? "e" : (data_3_hex_left.to_s == "15" ? "f" : data_3_hex_left.to_s)))))'
+
+        data_3_hex_right:
+              value: data_3_dec % 16
+
+        data_3_hex_right_digit:
+              value: 'data_3_hex_right.to_s == "10" ? "a" : (data_3_hex_right.to_s == "11" ? "b" : (data_3_hex_right.to_s == "12" ? "c" : (data_3_hex_right.to_s == "13" ? "d" : (data_3_hex_right.to_s == "14" ? "e" : (data_3_hex_right.to_s == "15" ? "f" : data_3_hex_right.to_s)))))'
+
+        data_3_hex:
+              value: data_3_hex_left_digit + data_3_hex_right_digit
+
+
+
+        cw_beacon:
+              value: batt_v_hex + batt_i_hex + batt_t_hex + bpb_t_hex + raw_i_hex + data_1_hex + data_2_hex + data_3_hex
+
+
+
   digital_beacon:
     seq:
       - id: type_check_1
@@ -234,12 +420,16 @@ types:
         valid: '"JS1YMY0JS1YNI0"'
       - id: cam_ctrl
         type: u1
+        valid: 0x3e
       - id: cam_pid
         type: u1
+        valid: 0xf0
       - id: cam_sat_id
         type: u1
+        valid: 0x53
       - id: cam_packet_id
         type: u1
+        valid: 0xcc
       - id: cam_reserved
         type: u1
       - id: packet_number_byte1
