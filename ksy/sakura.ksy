@@ -405,6 +405,7 @@ types:
           cases:
             0xcc: cam
             0x11: auto_gmsk_or_hk
+            _: discard
 
     instances:
         check_1:
@@ -488,6 +489,12 @@ types:
         check_2:
               type: u1
               pos: 22
+
+  discard:
+    seq:
+      - id: first_byte
+        type: u1
+        valid: 0x00
 
   hk:
     seq:
