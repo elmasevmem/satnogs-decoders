@@ -219,6 +219,7 @@ Fetched 45 frames.
 - CAS-4A & CAS-4B by cshields
 - CHOMPTT by DL4PD
 - CO-65 (CW) by DL7NDR
+- CosmoGirl-Sat by DL7NDR
 - CubeBel-1 by DL4PD
 - CubeBel-2 by mixaill
 - Delfi N3xt by pierros

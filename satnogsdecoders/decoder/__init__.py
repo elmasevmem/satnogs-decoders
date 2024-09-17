@@ -35,6 +35,7 @@ from .chomptt import Chomptt
 from .cirbe import Cirbe
 from .co65 import Co65
 from .connectat11 import Connectat11
+from .cosmogirlsat import Cosmogirlsat
 from .csim import Csim
 from .ctim import Ctim
 from .cubebel1 import Cubebel1
@@ -150,6 +151,7 @@ __all__ = [
     'Chomptt',
     'Co65',
     'Connectat11',
+    'Cosmogirlsat',
     'Cubebel1',
     'Cubebel2',
     'Cubesatsim',
