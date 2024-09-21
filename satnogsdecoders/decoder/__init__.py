@@ -65,6 +65,7 @@ from .grizu263a import Grizu263a
 from .gt1 import Gt1
 from .hadesd import Hadesd
 from .inspiresat1 import Inspiresat1
+from .io86 import Io86
 from .irazu import Irazu
 from .irvine import Irvine
 from .iss import Iss
@@ -182,6 +183,7 @@ __all__ = [
     'Gt1',
     'Hadesd',
     'Inspiresat1',
+    'Io86',
     'Irazu',
     'Irvine',
     'Iss',
