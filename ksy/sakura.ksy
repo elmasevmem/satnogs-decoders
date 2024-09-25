@@ -4,31 +4,31 @@ meta:
   title: Sakura CW, HK, AUTO GMSK beacon + CAM downlink + Digi decoder
   endian: be
 doc-ref: "https://sites.google.com/p.chibakoudai.jp/gardens-03/home-english/documents/transmission-format"
-# 2024-09-11, DL7NDR + 徳永 大輝 (TOKUNAGA Daiki)
+# 2024-09-11, DL7NDR + 徳永 大輝 (TOKUNAGA Daiki) [bugfixed 2024-09-25]
 doc: |
   :field cw_callsign_and_satellite_name: sakura.type_check.cw_callsign_and_satellite_name
-  :field batt_v: sakura.type_check.batt_v
-  :field batt_i: sakura.type_check.batt_i
-  :field batt_t: sakura.type_check.batt_t
-  :field bpb_t: sakura.type_check.bpb_t
-  :field raw_i: sakura.type_check.raw_i
-  :field power_5v0: sakura.type_check.power_5v0
-  :field pwr_ant_dep: sakura.type_check.pwr_ant_dep
-  :field power_com: sakura.type_check.power_com
-  :field sap_minus_x: sakura.type_check.sap_minus_x
-  :field sap_plus_y: sakura.type_check.sap_plus_y
-  :field sap_minus_y: sakura.type_check.sap_minus_y
-  :field sap_plus_z: sakura.type_check.sap_plus_z
-  :field sap_minus_z: sakura.type_check.sap_minus_z
-  :field reserve_cmd_counter: sakura.type_check.reserve_cmd_counter
-  :field gmsk_cmd_counter: sakura.type_check.gmsk_cmd_counter
-  :field kill_sw: sakura.type_check.kill_sw
-  :field kill_counter: sakura.type_check.kill_counter
-  :field mission_pic_on_off: sakura.type_check.mission_pic_on_off
-  :field mis_error_flag: sakura.type_check.mis_error_flag
-  :field mis_end_flag: sakura.type_check.mis_end_flag
-  :field aprs_flag: sakura.type_check.aprs_flag
-  :field current_mis: sakura.type_check.current_mis
+  :field cw_batt_v: sakura.type_check.cw_batt_v
+  :field cw_batt_i: sakura.type_check.cw_batt_i
+  :field cw_batt_t: sakura.type_check.cw_batt_t
+  :field cw_bpb_t: sakura.type_check.cw_bpb_t
+  :field cw_raw_i: sakura.type_check.cw_raw_i
+  :field cw_power_5v0: sakura.type_check.cw_power_5v0
+  :field cw_pwr_ant_dep: sakura.type_check.cw_pwr_ant_dep
+  :field cw_power_com: sakura.type_check.cw_power_com
+  :field cw_sap_minus_x: sakura.type_check.cw_sap_minus_x
+  :field cw_sap_plus_y: sakura.type_check.cw_sap_plus_y
+  :field cw_sap_minus_y: sakura.type_check.cw_sap_minus_y
+  :field cw_sap_plus_z: sakura.type_check.cw_sap_plus_z
+  :field cw_sap_minus_z: sakura.type_check.cw_sap_minus_z
+  :field cw_reserve_cmd_counter: sakura.type_check.cw_reserve_cmd_counter
+  :field cw_gmsk_cmd_counter: sakura.type_check.cw_gmsk_cmd_counter
+  :field cw_kill_sw: sakura.type_check.cw_kill_sw
+  :field cw_kill_counter: sakura.type_check.cw_kill_counter
+  :field cw_mission_pic_on_off: sakura.type_check.cw_mission_pic_on_off
+  :field cw_mis_error_flag: sakura.type_check.cw_mis_error_flag
+  :field cw_mis_end_flag: sakura.type_check.cw_mis_end_flag
+  :field cw_aprs_flag: sakura.type_check.cw_aprs_flag
+  :field cw_current_mis: sakura.type_check.cw_current_mis
   :field cw_beacon: sakura.type_check.cw_beacon
   :field beacon_type: sakura.type_check.beacon_type
   :field cam_callsign_header: sakura.type_check.type_check_1.cam_callsign_header
@@ -163,49 +163,49 @@ types:
         size: 21
         encoding: ASCII
         valid: '"sakura js1ymy js1yni "' # 73616B757261206A7331796D79206A7331796E6920
-      - id: batt_v # identical to HK byte 59
+      - id: cw_batt_v
         type: u1
-      - id: batt_i # identical to HK byte 60+61
+      - id: cw_batt_i
         type: u1
-      - id: batt_t # identical to HK byte 58
+      - id: cw_batt_t
         type: u1
-      - id: bpb_t # identical to HK byte 41+42
+      - id: cw_bpb_t
         type: u1
-      - id: raw_i # identical to HK byte 63+64
+      - id: cw_raw_i
         type: u1
-      - id: power_5v0 # identical to HK byte 75+76 (bit 13)
+      - id: cw_power_5v0
         type: b1
-      - id: pwr_ant_dep # identical to HK byte 75+76 (bit 11)
+      - id: cw_pwr_ant_dep
         type: b1
-      - id: power_com # identical to HK byte 75+76 (bit 14)
+      - id: cw_power_com
         type: b1
-      - id: sap_minus_x
+      - id: cw_sap_minus_x
         type: b1
-      - id: sap_plus_y
+      - id: cw_sap_plus_y
         type: b1
-      - id: sap_minus_y
+      - id: cw_sap_minus_y
         type: b1
-      - id: sap_plus_z
+      - id: cw_sap_plus_z
         type: b1
-      - id: sap_minus_z
+      - id: cw_sap_minus_z
         type: b1
-      - id: reserve_cmd_counter
+      - id: cw_reserve_cmd_counter
         type: b4
-      - id: gmsk_cmd_counter
+      - id: cw_gmsk_cmd_counter
         type: b3
-      - id: kill_sw # identical to HK byte 68
+      - id: cw_kill_sw
         type: b1
-      - id: kill_counter
+      - id: cw_kill_counter
         type: b2
-      - id: mission_pic_on_off
+      - id: cw_mission_pic_on_off
         type: b1
-      - id: mis_error_flag
+      - id: cw_mis_error_flag
         type: b1
-      - id: mis_end_flag
+      - id: cw_mis_end_flag
         type: b1
-      - id: aprs_flag
+      - id: cw_aprs_flag
         type: b1
-      - id: current_mis # identical to HK byte 84
+      - id: cw_current_mis
         type: b2
 
     instances:
@@ -215,13 +215,13 @@ types:
 # reformating from integer to hex to show beacon
 
         batt_v_hex_left:
-              value: batt_v / 16
+              value: cw_batt_v / 16
 
         batt_v_hex_left_digit:
               value: 'batt_v_hex_left.to_s == "10" ? "a" : (batt_v_hex_left.to_s == "11" ? "b" : (batt_v_hex_left.to_s == "12" ? "c" : (batt_v_hex_left.to_s == "13" ? "d" : (batt_v_hex_left.to_s == "14" ? "e" : (batt_v_hex_left.to_s == "15" ? "f" : batt_v_hex_left.to_s)))))'
 
         batt_v_hex_right:
-              value: batt_v % 16
+              value: cw_batt_v % 16
 
         batt_v_hex_right_digit:
               value: 'batt_v_hex_right.to_s == "10" ? "a" : (batt_v_hex_right.to_s == "11" ? "b" : (batt_v_hex_right.to_s == "12" ? "c" : (batt_v_hex_right.to_s == "13" ? "d" : (batt_v_hex_right.to_s == "14" ? "e" : (batt_v_hex_right.to_s == "15" ? "f" : batt_v_hex_right.to_s)))))'
@@ -231,13 +231,13 @@ types:
 
 
         batt_i_hex_left:
-              value: batt_i / 16
+              value: cw_batt_i / 16
 
         batt_i_hex_left_digit:
               value: 'batt_i_hex_left.to_s == "10" ? "a" : (batt_i_hex_left.to_s == "11" ? "b" : (batt_i_hex_left.to_s == "12" ? "c" : (batt_i_hex_left.to_s == "13" ? "d" : (batt_i_hex_left.to_s == "14" ? "e" : (batt_i_hex_left.to_s == "15" ? "f" : batt_i_hex_left.to_s)))))'
 
         batt_i_hex_right:
-              value: batt_i % 16
+              value: cw_batt_i % 16
 
         batt_i_hex_right_digit:
               value: 'batt_i_hex_right.to_s == "10" ? "a" : (batt_i_hex_right.to_s == "11" ? "b" : (batt_i_hex_right.to_s == "12" ? "c" : (batt_i_hex_right.to_s == "13" ? "d" : (batt_i_hex_right.to_s == "14" ? "e" : (batt_i_hex_right.to_s == "15" ? "f" : batt_i_hex_right.to_s)))))'
@@ -247,13 +247,13 @@ types:
 
 
         batt_t_hex_left:
-              value: batt_t / 16
+              value: cw_batt_t / 16
 
         batt_t_hex_left_digit:
               value: 'batt_t_hex_left.to_s == "10" ? "a" : (batt_t_hex_left.to_s == "11" ? "b" : (batt_t_hex_left.to_s == "12" ? "c" : (batt_t_hex_left.to_s == "13" ? "d" : (batt_t_hex_left.to_s == "14" ? "e" : (batt_t_hex_left.to_s == "15" ? "f" : batt_t_hex_left.to_s)))))'
 
         batt_t_hex_right:
-              value: batt_t % 16
+              value: cw_batt_t % 16
 
         batt_t_hex_right_digit:
               value: 'batt_t_hex_right.to_s == "10" ? "a" : (batt_t_hex_right.to_s == "11" ? "b" : (batt_t_hex_right.to_s == "12" ? "c" : (batt_t_hex_right.to_s == "13" ? "d" : (batt_t_hex_right.to_s == "14" ? "e" : (batt_t_hex_right.to_s == "15" ? "f" : batt_t_hex_right.to_s)))))'
@@ -263,13 +263,13 @@ types:
 
 
         bpb_t_hex_left:
-              value: bpb_t / 16
+              value: cw_bpb_t / 16
 
         bpb_t_hex_left_digit:
               value: 'bpb_t_hex_left.to_s == "10" ? "a" : (bpb_t_hex_left.to_s == "11" ? "b" : (bpb_t_hex_left.to_s == "12" ? "c" : (bpb_t_hex_left.to_s == "13" ? "d" : (bpb_t_hex_left.to_s == "14" ? "e" : (bpb_t_hex_left.to_s == "15" ? "f" : bpb_t_hex_left.to_s)))))'
 
         bpb_t_hex_right:
-              value: bpb_t % 16
+              value: cw_bpb_t % 16
 
         bpb_t_hex_right_digit:
               value: 'bpb_t_hex_right.to_s == "10" ? "a" : (bpb_t_hex_right.to_s == "11" ? "b" : (bpb_t_hex_right.to_s == "12" ? "c" : (bpb_t_hex_right.to_s == "13" ? "d" : (bpb_t_hex_right.to_s == "14" ? "e" : (bpb_t_hex_right.to_s == "15" ? "f" : bpb_t_hex_right.to_s)))))'
@@ -279,13 +279,13 @@ types:
 
 
         raw_i_hex_left:
-              value: raw_i / 16
+              value: cw_raw_i / 16
 
         raw_i_hex_left_digit:
               value: 'raw_i_hex_left.to_s == "10" ? "a" : (raw_i_hex_left.to_s == "11" ? "b" : (raw_i_hex_left.to_s == "12" ? "c" : (raw_i_hex_left.to_s == "13" ? "d" : (raw_i_hex_left.to_s == "14" ? "e" : (raw_i_hex_left.to_s == "15" ? "f" : raw_i_hex_left.to_s)))))'
 
         raw_i_hex_right:
-              value: raw_i % 16
+              value: cw_raw_i % 16
 
         raw_i_hex_right_digit:
               value: 'raw_i_hex_right.to_s == "10" ? "a" : (raw_i_hex_right.to_s == "11" ? "b" : (raw_i_hex_right.to_s == "12" ? "c" : (raw_i_hex_right.to_s == "13" ? "d" : (raw_i_hex_right.to_s == "14" ? "e" : (raw_i_hex_right.to_s == "15" ? "f" : raw_i_hex_right.to_s)))))'
@@ -296,21 +296,21 @@ types:
 
 
         data_1_dec_value_1:
-              value: 'power_5v0.to_i == 1 ? 128 : 0'
+              value: 'cw_power_5v0.to_i == 1 ? 128 : 0'
         data_1_dec_value_2:
-              value: 'pwr_ant_dep.to_i == 1 ? 64 : 0'
+              value: 'cw_pwr_ant_dep.to_i == 1 ? 64 : 0'
         data_1_dec_value_3:
-              value: 'power_com.to_i == 1 ? 32 : 0'
+              value: 'cw_power_com.to_i == 1 ? 32 : 0'
         data_1_dec_value_4:
-              value: 'sap_minus_x.to_i == 1 ? 16 : 0'
+              value: 'cw_sap_minus_x.to_i == 1 ? 16 : 0'
         data_1_dec_value_5:
-              value: 'sap_plus_y.to_i == 1 ? 8 : 0'
+              value: 'cw_sap_plus_y.to_i == 1 ? 8 : 0'
         data_1_dec_value_6:
-              value: 'sap_minus_y.to_i == 1 ? 4 : 0'
+              value: 'cw_sap_minus_y.to_i == 1 ? 4 : 0'
         data_1_dec_value_7:
-              value: 'sap_plus_z.to_i == 1 ? 2 : 0'
+              value: 'cw_sap_plus_z.to_i == 1 ? 2 : 0'
         data_1_dec_value_8:
-              value: 'sap_minus_z.to_i == 1 ? 1 : 0'
+              value: 'cw_sap_minus_z.to_i == 1 ? 1 : 0'
 
         data_1_dec:
               value: data_1_dec_value_1 + data_1_dec_value_2 + data_1_dec_value_3 + data_1_dec_value_4 + data_1_dec_value_5 + data_1_dec_value_6 + data_1_dec_value_7 + data_1_dec_value_8
@@ -333,11 +333,11 @@ types:
 
 
         data_2_dec_value_1:
-              value: reserve_cmd_counter * 16
+              value: cw_reserve_cmd_counter * 16
         data_2_dec_value_2:
-              value: gmsk_cmd_counter *2
+              value: cw_gmsk_cmd_counter *2
         data_2_dec_value_3:
-              value: 'kill_sw.to_i == 1 ? 1 : 0'
+              value: 'cw_kill_sw.to_i == 1 ? 1 : 0'
 
         data_2_dec:
               value: data_2_dec_value_1 + data_2_dec_value_2 + data_2_dec_value_3
@@ -360,17 +360,17 @@ types:
 
 
         data_3_dec_value_1:
-              value: kill_counter * 64
+              value: cw_kill_counter * 64
         data_3_dec_value_2:
-              value: 'mission_pic_on_off.to_i == 1 ? 32 : 0'
+              value: 'cw_mission_pic_on_off.to_i == 1 ? 32 : 0'
         data_3_dec_value_3:
-              value: 'mis_error_flag.to_i == 1 ? 16 : 0'
+              value: 'cw_mis_error_flag.to_i == 1 ? 16 : 0'
         data_3_dec_value_4:
-              value: 'mis_end_flag.to_i == 1 ? 8 : 0'
+              value: 'cw_mis_end_flag.to_i == 1 ? 8 : 0'
         data_3_dec_value_5:
-              value: 'aprs_flag.to_i == 1 ? 4 : 0'
+              value: 'cw_aprs_flag.to_i == 1 ? 4 : 0'
         data_3_dec_value_6:
-              value: current_mis
+              value: cw_current_mis
 
         data_3_dec:
               value: data_3_dec_value_1 + data_3_dec_value_2 + data_3_dec_value_3 + data_3_dec_value_4 + data_3_dec_value_5 + data_3_dec_value_6
