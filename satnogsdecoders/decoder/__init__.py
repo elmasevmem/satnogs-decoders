@@ -47,6 +47,7 @@ from .delfin3xt import Delfin3xt
 from .delfipq import Delfipq
 from .dhabisat import Dhabisat
 from .diy1 import Diy1
+from .dora import Dora
 from .duchifat3 import Duchifat3
 from .eirsat1 import Eirsat1
 from .elfin import Elfin
@@ -166,6 +167,7 @@ __all__ = [
     'Delfipq',
     'Dhabisat',
     'Diy1',
+    'Dora',
     'Duchifat3',
     'Eirsat1',
     'Elfin',
