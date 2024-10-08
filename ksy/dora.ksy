@@ -2,9 +2,7 @@ meta:
   id: dora
   endian: be # Default big endian
 doc: |
-  :field openlst_destination: openlst_header.openlst_destination
-  :field openlst_seq_num: openlst_header.openlst_seq_num
-  :field openlst_system: openlst_header.openlst_system
+  :field openlst_header: openlst_header
   :field callsign: callsign
   :field ccsds_version: ccsds_frame.ccsds_header.ccsds_version
   :field ccsds_packet_type: ccsds_frame.ccsds_header.packet_type
@@ -159,7 +157,7 @@ doc: |
   :field payload_sdr_bright_10: ccsds_frame.ccsds_data.payload_telemetry_2.sdr_bright_10
 seq:
   - id: openlst_header
-    type: openlst_header
+    type: u4
   - id: callsign
     type: str
     encoding: ASCII
@@ -173,15 +171,6 @@ seq:
     type: ccsds_frame
 
 types:
-  openlst_header:
-    seq:
-    - id: openlst_destination
-      type: b16
-    - id: openlst_seq_num
-      type: u2
-    - id: openlst_system
-      type: u1
-
   ccsds_frame:
     seq:
       - id: ccsds_header
