@@ -204,8 +204,13 @@ types:
     seq:
       - id: timestamp
         type: u8
-      - id: missionticks
+      - id: missionticks_raw
         type: u8
+        doc: |
+          Applying a 48bits mask on it because
+          InfluxDB doesn t support uint64, only int64.
+          So we need to put a limitation on the max value
+          on fields with u8 types.
       - id: state
         type: u1
       - id: received_packets
@@ -225,6 +230,10 @@ types:
         type: battery_telemetry
       - id: payload_telemetry_1
         type: payload_telemetry_1
+
+    instances:
+      missionticks:
+        value: 'missionticks_raw & 0xFFFFFFFFFFFF'
 
   adcs_telemetry:
     seq:
@@ -563,7 +572,7 @@ types:
         type: u2
       - id: current_payload_schedule
         type: u2
-      - id: timestamp
+      - id: timestamp_raw
         type: u8
       - id: mode
         type: u1
@@ -587,7 +596,9 @@ types:
         type: u1
       - id: filter_bank_power_ch2
         type: u1
-
+    instances:
+        timestamp:
+          value: 'timestamp_raw & 0xFFFFFFFF'
 
   second_dora_packet:
     seq:
