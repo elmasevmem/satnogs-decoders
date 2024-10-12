@@ -205,6 +205,9 @@ types:
           type: b1
         - id: apid
           type: b11
+          valid:
+            any-of:
+              - '3'
         - id: sequence_flags
           type: b2
         - id: sequence_count
