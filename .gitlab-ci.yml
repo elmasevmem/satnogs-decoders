@@ -139,7 +139,7 @@ dependency_scanning:
     - job: compile
       artifacts: true
   variables:
-    DS_DEFAULT_ANALYZERS: 'gemnasium,gemnasium-python'
+    DS_EXCLUDED_ANALYZERS: 'gemnasium-maven'
 sast:
   stage: security
   needs:
