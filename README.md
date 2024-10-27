@@ -250,6 +250,7 @@ Fetched 45 frames.
 - TARGIT by dillan1
 - TBEX-A/-B by DL4PD
 - Unisat-6 by cshields
+- Veronika by DL7NDR (extends the original version by features for digipeater and adds cw beacon decoder)
 
 ## License
 Helper scripts: AGPL-3.0-or-later
