@@ -1,9 +1,4 @@
 ---
-include:
-  - template: 'Workflows/MergeRequest-Pipelines.gitlab-ci.yml'
-  - template: 'Security/Dependency-Scanning.gitlab-ci.yml'
-  - template: 'Security/SAST.gitlab-ci.yml'
-  - template: 'Security/Secret-Detection.gitlab-ci.yml'
 variables:
   GITLAB_CI_IMAGE_ALPINE: 'alpine:3.18.0'
   GITLAB_CI_IMAGE_PYTHON: 'python:3.9.12'
@@ -17,6 +12,12 @@ stages:
   - deploy
   - trigger
   - security
+
+include:
+  - template: 'Workflows/MergeRequest-Pipelines.gitlab-ci.yml'
+  - template: 'Security/Dependency-Scanning.gitlab-ci.yml'
+  - template: 'Security/SAST.gitlab-ci.yml'
+  - template: 'Security/Secret-Detection.gitlab-ci.yml'
 
 # 'compile' stage
 compile:
