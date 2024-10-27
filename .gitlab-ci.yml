@@ -37,6 +37,9 @@ compile:
     paths:
       - satnogsdecoders/decoder
 
+.default_before_script: &default_before_script
+  - pip install -cconstraints.txt tox
+
 # 'static' stage
 sign_off:
   stage: static
@@ -49,7 +52,7 @@ static:
       artifacts: true
   image: ${GITLAB_CI_IMAGE_PYTHON}
   before_script:
-    - pip install -cconstraints.txt tox
+    - *default_before_script
   script:
     - tox run-parallel -e "yamllint,flake8,isort,yapf,pylint"
 
@@ -61,7 +64,7 @@ build:
       artifacts: true
   image: ${GITLAB_CI_IMAGE_PYTHON}
   before_script:
-    - pip install -cconstraints.txt tox
+    - *default_before_script
   script:
     - rm -rf dist
     - tox run -e "build"
@@ -79,7 +82,7 @@ deps:
       artifacts: true
   image: ${GITLAB_CI_IMAGE_PYTHON}
   before_script:
-    - pip install -cconstraints.txt tox
+    - *default_before_script
   script:
     - tox run -e "deps"
 
@@ -90,7 +93,7 @@ test:
       artifacts: true
   image: ${GITLAB_CI_IMAGE_PYTHON}
   before_script:
-    - pip install -cconstraints.txt tox
+    - *default_before_script
   script:
     - tox run -e "pytest"
 
@@ -99,7 +102,7 @@ deploy:
   stage: deploy
   image: ${GITLAB_CI_IMAGE_PYTHON}
   before_script:
-    - pip install -cconstraints.txt tox
+    - *default_before_script
   script:
     - rm -rf dist
     - tox run -e "upload"
