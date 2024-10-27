@@ -4,7 +4,7 @@ meta:
   title: GRBBeta beacon, message and digi decoder
   endian: be
 doc-ref: "https://grbbeta.tuke.sk/index.php/en/home/"
-# 2024-08-01, DL7NDR
+# 2024-08-01, DL7NDR; 2024-10-27, extended by Samuel Toman to process PSU HK
 doc: |
   :field uptime_total: id1.id2.uptime_total
   :field radio_boot_count: id1.id2.radio_boot_count
@@ -48,7 +48,56 @@ doc: |
   :field vhf_actual_rssi: id1.id2.id3.id4.ax25_frame.ax25_payload.vhf_actual_rssi
   :field vhf_value_of_rssi_when_carrier_detected: id1.id2.id3.id4.ax25_frame.ax25_payload.vhf_value_of_rssi_when_carrier_detected
   :field message: id1.id2.id3.id4.id5.ax25_frame.message
-
+  :field csp_hdr_crc: id1.id2.id3.id4.id5.csp_header.crc
+  :field csp_hdr_rdp: id1.id2.id3.id4.id5.csp_header.rdp
+  :field csp_hdr_xtea: id1.id2.id3.id4.id5.csp_header.xtea
+  :field csp_hdr_hmac: id1.id2.id3.id4.id5.csp_header.hmac
+  :field csp_hdr_src_port: id1.id2.id3.id4.id5.csp_header.source_port
+  :field csp_hdr_dst_port: id1.id2.id3.id4.id5.csp_header.destination_port
+  :field csp_hdr_destination: id1.id2.id3.id4.id5.csp_header.destination
+  :field csp_hdr_source: id1.id2.id3.id4.id5.csp_header.source
+  :field csp_hdr_priority: id1.id2.id3.id4.id5.csp_header.priority
+  :field psu_utc_time_stamp_rtc: id1.id2.id3.id4.id5.csp_data.telemetry.utc_time_stamp_rtc
+  :field psu_uptime_rst: id1.id2.id3.id4.id5.csp_data.telemetry.uptime_rst
+  :field psu_uptime_tot: id1.id2.id3.id4.id5.csp_data.telemetry.uptime_tot
+  :field psu_reset_cnt: id1.id2.id3.id4.id5.csp_data.telemetry.reset_cnt
+  :field psu_last_rst_src: id1.id2.id3.id4.id5.csp_data.telemetry.last_rst_src
+  :field psu_packets_recvd_cnt: id1.id2.id3.id4.id5.csp_data.telemetry.packets_recvd_cnt
+  :field psu_psu_error_count: id1.id2.id3.id4.id5.csp_data.telemetry.psu_error_count
+  :field psu_pv_in_volt1: id1.id2.id3.id4.id5.csp_data.telemetry.pv_in_volt1
+  :field psu_pv_in_volt2: id1.id2.id3.id4.id5.csp_data.telemetry.pv_in_volt2
+  :field psu_pv_in_volt3: id1.id2.id3.id4.id5.csp_data.telemetry.pv_in_volt3
+  :field psu_pv_in_amp1: id1.id2.id3.id4.id5.csp_data.telemetry.pv_in_amp1
+  :field psu_pv_in_amp2: id1.id2.id3.id4.id5.csp_data.telemetry.pv_in_amp2
+  :field psu_pv_in_amp3: id1.id2.id3.id4.id5.csp_data.telemetry.pv_in_amp3
+  :field psu_pv_in_power1: id1.id2.id3.id4.id5.csp_data.telemetry.pv_in_power1
+  :field psu_pv_in_power2: id1.id2.id3.id4.id5.csp_data.telemetry.pv_in_power2
+  :field psu_pv_in_power3: id1.id2.id3.id4.id5.csp_data.telemetry.pv_in_power3
+  :field psu_system_state: id1.id2.id3.id4.id5.csp_data.telemetry.system_state
+  :field psu_out_sys_ch_amp1: id1.id2.id3.id4.id5.csp_data.telemetry.out_sys_ch_amp1
+  :field psu_out_sys_ch_amp2: id1.id2.id3.id4.id5.csp_data.telemetry.out_sys_ch_amp2
+  :field psu_out_sys_ch_amp3: id1.id2.id3.id4.id5.csp_data.telemetry.out_sys_ch_amp3
+  :field psu_out_sys_ch_amp4: id1.id2.id3.id4.id5.csp_data.telemetry.out_sys_ch_amp4
+  :field psu_out_sys_ch_amp5: id1.id2.id3.id4.id5.csp_data.telemetry.out_sys_ch_amp5
+  :field psu_out_sys_ch_amp6: id1.id2.id3.id4.id5.csp_data.telemetry.out_sys_ch_amp6
+  :field psu_out_sys_bat_unreg_amp: id1.id2.id3.id4.id5.csp_data.telemetry.out_sys_bat_unreg_amp
+  :field psu_bat_volt: id1.id2.id3.id4.id5.csp_data.telemetry.bat_volt
+  :field psu_bat_amp_charge: id1.id2.id3.id4.id5.csp_data.telemetry.bat_amp_charge
+  :field psu_bat_amp_discharge: id1.id2.id3.id4.id5.csp_data.telemetry.bat_amp_discharge
+  :field psu_bat_kelvin: id1.id2.id3.id4.id5.csp_data.telemetry.bat_kelvin
+  :field psu_system_kelvin: id1.id2.id3.id4.id5.csp_data.telemetry.system_kelvin
+  :field psu_channel_0_status: id1.id2.id3.id4.id5.csp_data.telemetry.channel_0_status
+  :field psu_channel_1_status: id1.id2.id3.id4.id5.csp_data.telemetry.channel_1_status
+  :field psu_channel_2_status: id1.id2.id3.id4.id5.csp_data.telemetry.channel_2_status
+  :field psu_channel_3_status: id1.id2.id3.id4.id5.csp_data.telemetry.channel_3_status
+  :field psu_channel_4_status: id1.id2.id3.id4.id5.csp_data.telemetry.channel_4_status
+  :field psu_channel_5_status: id1.id2.id3.id4.id5.csp_data.telemetry.channel_5_status
+  :field psu_channel_6_status: id1.id2.id3.id4.id5.csp_data.telemetry.channel_6_status
+  :field psu_mppt_ch1_state: id1.id2.id3.id4.id5.csp_data.telemetry.mppt_ch1_state
+  :field psu_mppt_ch2_state: id1.id2.id3.id4.id5.csp_data.telemetry.mppt_ch2_state
+  :field psu_mppt_ch3_state: id1.id2.id3.id4.id5.csp_data.telemetry.mppt_ch3_state
+  
+  
 seq:
   - id: id1
     type: type1
@@ -110,7 +159,7 @@ types:
           rf_power_amplifier_act_temperature:
             value: rf_power_amplifier_act_temperature_raw.to_i
           cw_beacon:
-            value: '"de ha2grb = u"+uptime_total_raw+"r"+radio_boot_count_raw+"t"+radio_mcu_act_temperature_raw+"p"+rf_power_amplifier_act_temperature_raw+" ar"'
+             value: '"u"+uptime_total_raw+"r"+radio_boot_count_raw+"t"+radio_mcu_act_temperature_raw+"p"+rf_power_amplifier_act_temperature_raw'
 
 # checking for Digi
   not_cw_message:
@@ -196,7 +245,7 @@ types:
             type: u1
         instances:
           ssid:
-            value: (ssid_mask & 0x0f) >> 1
+            value: (ssid_mask & 0x1f) >> 1
           hbit:
             value: (ssid_mask & 0x80) >> 7
 
@@ -262,7 +311,7 @@ types:
              type: u1
          instances:
            ssid:
-             value: (ssid_mask & 0x0f) >> 1
+             value: (ssid_mask & 0x1f) >> 1
 
       ax25_payload:
         seq:
@@ -395,7 +444,7 @@ types:
              type: u1
          instances:
            ssid:
-             value: (ssid_mask & 0x0f) >> 1
+             value: (ssid_mask & 0x1f) >> 1
 
       ax25_payload:
         seq:
@@ -490,6 +539,7 @@ types:
           switch-on: message_type4
           cases:
             0x846103f0: msg # (HA2GR)B + ssid mask + ctl + pid
+            _: not_message
 
     instances:
       message_type4:
@@ -544,6 +594,176 @@ types:
             type: u1
         instances:
           ssid:
-            value: (ssid_mask & 0x0f) >> 1
+            value: (ssid_mask & 0x1f) >> 1
           hbit:
             value: (ssid_mask & 0x80) >> 7
+
+# checking for CSP packets such as PSU HK
+  not_message:
+
+    seq:
+      - id: csp_header
+        type: csp_header_t
+      - id: csp_data
+        type: csp_data_t
+    
+    types:
+      csp_header_t:
+        seq:
+          - id: csp_header_raw
+            type: u4
+        instances:
+          priority:
+            value: '(csp_header_raw >> 30)'
+          source:
+            value: '((csp_header_raw >> 25) & 0x1F)'
+          destination:
+            value: '((csp_header_raw >> 20) & 0x1F)'
+          destination_port:
+            value: '((csp_header_raw >> 14) & 0x3F)'
+          source_port:
+            value: '((csp_header_raw >> 8) & 0x3F)'
+          reserved:
+            value: '((csp_header_raw >> 4) & 0x0F)'
+          hmac:
+            value: '((csp_header_raw & 0x08) >> 3)'
+          xtea:
+            value: '((csp_header_raw & 0x04) >> 2)'
+          rdp:
+            value: '((csp_header_raw & 0x02) >> 1)'
+          crc:
+            value: '(csp_header_raw & 0x01)'
+    
+      csp_data_t:
+        seq:
+          - id: telemetry
+            type: psu_hk_t
+            if: (_parent.csp_header.source == 2) and (_parent.csp_header.source_port == 9)
+    
+      # beacon
+      psu_hk_t:
+        meta:
+          endian: le  # Little-endian for this field
+        seq:
+          - id: utc_time_stamp_rtc
+            type: u4
+            doc: "Time epoch, seconds since 1970 (NMEA: RMC + PPS 1Hz)"
+          - id: uptime_rst
+            type: u4
+            doc: "Uptime since last reset"
+          - id: uptime_tot
+            type: u4
+            doc: "Total uptime"
+          - id: reset_cnt
+            type: u4
+            doc: "Count of all MCU resets (nonvolatile)"
+          - id: last_rst_src
+            type: u2
+            doc: "Source of last reset"
+          - id: packets_recvd_cnt
+            type: u4
+            doc: "Count of all packets received (nonvolatile)"
+          - id: psu_error_count
+            type: u4
+            doc: "Number of errors experienced"
+        
+          # Photovoltaic panels parameters
+          - id: pv_in_volt1
+            type: u2
+            doc: "Voltage on PV input 1 (Volts)"
+          - id: pv_in_volt2
+            type: u2
+            doc: "Voltage on PV input 2 (Volts)"
+          - id: pv_in_volt3
+            type: u2
+            doc: "Voltage on PV input 3 (Volts)"
+          - id: pv_in_amp1
+            type: u2
+            doc: "Current on PV input 1 (Amperes)"
+          - id: pv_in_amp2
+            type: u2
+            doc: "Current on PV input 2 (Amperes)"
+          - id: pv_in_amp3
+            type: u2
+            doc: "Current on PV input 3 (Amperes)"
+          - id: pv_in_power1
+            type: u2
+            doc: "Power on PV input 1 (Watts)"
+          - id: pv_in_power2
+            type: u2
+            doc: "Power on PV input 2 (Watts)"
+          - id: pv_in_power3
+            type: u2
+            doc: "Power on PV input 3 (Watts)"
+          - id: ppt_mode
+            type: u1
+            doc: "Current PPT mode (1<<0 MPPT1 ON, 1<<1 MPPT2 ON, 1<<2 MPPT3 ON)"
+          - id: channel_status
+            type: u1
+            doc: "Bit-masked status of channels 1-6, unregulated"
+          - id: system_state
+            type: u1
+            doc: "Power system state"
+        
+          # Output current in different power branches
+          - id: out_sys_ch_amp1
+            type: u2
+            doc: "Output current channel 1"
+          - id: out_sys_ch_amp2
+            type: u2
+            doc: "Output current channel 2"
+          - id: out_sys_ch_amp3
+            type: u2
+            doc: "Output current channel 3"
+          - id: out_sys_ch_amp4
+            type: u2
+            doc: "Output current channel 4"
+          - id: out_sys_ch_amp5
+            type: u2
+            doc: "Output current channel 5"
+          - id: out_sys_ch_amp6
+            type: u2
+            doc: "Output current channel 6"
+          - id: out_sys_bat_unreg_amp
+            type: u2
+            doc: "Output current unregulated battery channel"
+        
+          # Battery and system measurements
+          - id: bat_volt
+            type: u2
+            doc: "Battery voltage"
+          - id: bat_amp_charge
+            type: u2
+            doc: "Battery charge current"
+          - id: bat_amp_discharge
+            type: u2
+            doc: "Battery discharge current"
+          - id: bat_kelvin_raw
+            type: u2
+            doc: "Battery temperature in Kelvin"
+          - id: system_kelvin_raw
+            type: u2
+            doc: "System temperature in Kelvin"
+        instances:
+          channel_0_status:
+            value: (channel_status >> 0 ) & 0x01
+          channel_1_status:
+            value: (channel_status >> 1 ) & 0x01
+          channel_2_status:
+            value: (channel_status >> 2 ) & 0x01
+          channel_3_status:
+            value: (channel_status >> 3 ) & 0x01
+          channel_4_status:
+            value: (channel_status >> 4 ) & 0x01
+          channel_5_status:
+            value: (channel_status >> 5 ) & 0x01
+          channel_6_status:
+            value: (channel_status >> 6 ) & 0x01
+
+          mppt_ch1_state:
+            value: (ppt_mode >> 0 ) & 0x01
+          mppt_ch2_state:
+            value: (ppt_mode >> 1 ) & 0x01
+          mppt_ch3_state:
+            value: (ppt_mode >> 2 ) & 0x01
+
