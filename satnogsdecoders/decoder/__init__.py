@@ -59,6 +59,7 @@ from .estcube2 import Estcube2
 from .foresail1 import Foresail1
 from .fox import Fox
 from .gaspacs import Gaspacs
+from .geoscan import Geoscan
 from .geoscanedelveis import Geoscanedelveis
 from .grbalpha import Grbalpha
 from .grbbeta import Grbbeta
@@ -181,6 +182,7 @@ __all__ = [
     'Foresail1',
     'Fox',
     'Gaspacs',
+    'Geoscan',
     'Geoscanedelveis',
     'Grbalpha',
     'Grbbeta',
