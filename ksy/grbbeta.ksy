@@ -84,8 +84,8 @@ doc: |
   :field psu_bat_volt: id1.id2.id3.id4.id5.csp_data.telemetry.bat_volt
   :field psu_bat_amp_charge: id1.id2.id3.id4.id5.csp_data.telemetry.bat_amp_charge
   :field psu_bat_amp_discharge: id1.id2.id3.id4.id5.csp_data.telemetry.bat_amp_discharge
-  :field psu_bat_kelvin: id1.id2.id3.id4.id5.csp_data.telemetry.bat_kelvin
-  :field psu_system_kelvin: id1.id2.id3.id4.id5.csp_data.telemetry.system_kelvin
+  :field psu_bat_temp_kelvin: id1.id2.id3.id4.id5.csp_data.telemetry.bat_temp_kelvin
+  :field psu_system_temp_kelvin: id1.id2.id3.id4.id5.csp_data.telemetry.system_temp_kelvin
   :field psu_channel_0_status: id1.id2.id3.id4.id5.csp_data.telemetry.channel_0_status
   :field psu_channel_1_status: id1.id2.id3.id4.id5.csp_data.telemetry.channel_1_status
   :field psu_channel_2_status: id1.id2.id3.id4.id5.csp_data.telemetry.channel_2_status
@@ -738,10 +738,10 @@ types:
           - id: bat_amp_discharge
             type: u2
             doc: "Battery discharge current"
-          - id: bat_kelvin_raw
+          - id: bat_temp_kelvin
             type: u2
             doc: "Battery temperature in Kelvin"
-          - id: system_kelvin_raw
+          - id: system_temp_kelvin
             type: u2
             doc: "System temperature in Kelvin"
         instances:
