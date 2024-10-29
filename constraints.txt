@@ -42,7 +42,7 @@ more-itertools==10.5.0
 nh3==0.2.18
 packaging==24.1
 pathspec==0.12.1
-pkginfo==1.11.2
+pkginfo==1.10.0
 platformdirs==4.3.6
 pluggy==1.5.0
 py==1.11.0
@@ -65,11 +65,11 @@ toml==0.10.2
 tomli==2.0.2
 tomlkit==0.13.2
 tox==4.5.2
-twine==4.0.2
+twine==5.1.1
 typing-extensions==4.12.2
 urllib3==2.2.3
 versioneer==0.28
-virtualenv==20.27.0
+virtualenv==20.27.1
 wrapt==1.16.0
 yamllint==1.15.0
 yapf==0.29.1
