@@ -9,6 +9,7 @@ import re
 
 from .aausat4 import Aausat4
 from .acrux1 import Acrux1
+from .aepex import Aepex
 from .alsat1n import Alsat1n
 from .amicalsat import Amicalsat
 from .armadillo import Armadillo
@@ -132,6 +133,7 @@ from .vzlusat2 import Vzlusat2
 __all__ = [
     'Aausat4',
     'Acrux1',
+    'Aepex',
     'Alsat1n',
     'Amicalsat',
     'Armadillo',
