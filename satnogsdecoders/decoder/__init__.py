@@ -129,6 +129,7 @@ from .us6 import Us6
 from .uwe4 import Uwe4
 from .veronika import Veronika
 from .vzlusat2 import Vzlusat2
+from .yomogi import Yomogi
 
 __all__ = [
     'Aausat4',
@@ -253,6 +254,7 @@ __all__ = [
     'Uwe4',
     'Veronika',
     'Vzlusat2',
+    'Yomogi',
 ]
 
 FIELD_REGEX = re.compile(

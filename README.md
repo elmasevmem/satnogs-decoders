@@ -251,6 +251,7 @@ Fetched 45 frames.
 - TBEX-A/-B by DL4PD
 - Unisat-6 by cshields
 - Veronika by DL7NDR (extends the original version by features for digipeater and adds cw beacon decoder)
+- Yomogi by DL7NDR & 徳永 大輝 (TOKUNAGA Daiki)
 
 ## License
 Helper scripts: AGPL-3.0-or-later
