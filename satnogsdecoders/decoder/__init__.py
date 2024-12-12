@@ -128,6 +128,7 @@ from .strand import Strand
 from .stratosattk1 import Stratosattk1
 from .suchai2 import Suchai2
 from .targit import Targit
+from .tubin import Tubin
 from .us6 import Us6
 from .uwe4 import Uwe4
 from .veronika import Veronika
@@ -256,6 +257,7 @@ __all__ = [
     'Stratosattk1',
     'Suchai2',
     'Targit',
+    'Tubin',
     'Us6',
     'Uwe4',
     'Veronika',
