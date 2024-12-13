@@ -173,12 +173,12 @@ types:
         contents: [0x4f, 0x48, 0x32, 0x46, 0x31, 0x53]
       - id: control
         type: u1
-      - id: extension_length
+      - id: len_extension
         type: u1
       - id: sequence_number
         type: u2
       - id: extensions
-        size: extension_length
+        size: len_extension
 
     instances:
       has_payload:
