@@ -220,6 +220,7 @@ Fetched 45 frames.
 - CHOMPTT by DL4PD
 - CO-65 (CW) by DL7NDR
 - CosmoGirl-Sat by DL7NDR
+- CroCube by DL7NDR (extended version for Digi and CW)
 - CubeBel-1 by DL4PD
 - CubeBel-2 by mixaill
 - Delfi N3xt by pierros
