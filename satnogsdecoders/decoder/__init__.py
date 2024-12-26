@@ -30,6 +30,7 @@ from .cape1 import Cape1
 from .cas4 import Cas4
 from .cas5a import Cas5a
 from .cas9 import Cas9
+from .casaasat import Casaasat
 from .catsat import Catsat
 from .celesta import Celesta
 from .chomptt import Chomptt
@@ -156,6 +157,7 @@ __all__ = [
     'Cas4',
     'Cas5a',
     'Cas9',
+    'Casaasat',
     'Catsat',
     'Celesta',
     'Chomptt',

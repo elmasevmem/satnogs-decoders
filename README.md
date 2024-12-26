@@ -217,6 +217,7 @@ Fetched 45 frames.
 - AMSAT FOX DUV by DL4PD
 - AX.25 frame decoder by DL4PD
 - CAS-4A & CAS-4B by cshields
+- CASAA-Sat decoder by DL7NDR
 - CHOMPTT by DL4PD
 - CO-65 (CW) by DL7NDR
 - CosmoGirl-Sat by DL7NDR
