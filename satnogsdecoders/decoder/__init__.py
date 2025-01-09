@@ -373,3 +373,40 @@ def get_fields(struct: KaitaiStruct, empty=False):
                 fields[key] = None
 
     return fields
+
+
+def kaitai_to_dict(struct):
+    """
+    Convert a Kaitai Struct parsed object to a nested dictionary.
+    Handles nested objects, arrays, and primitive types.
+
+    Args:
+        struct: A Kaitai Struct parsed object
+
+    Returns:
+        dict: A nested dictionary representation of the Kaitai object / frame
+    """
+    if isinstance(struct, (int, float, str, bool)) or struct is None:
+        return struct
+    if isinstance(struct, bytes):
+        return struct.hex()
+    if isinstance(struct, list):
+        return [kaitai_to_dict(item) for item in struct]
+    if hasattr(struct, '__dict__'):
+        result = {}
+        # Get all public attributes (not starting with '_')
+        for key in dir(struct):
+            # Skip private attributes
+            if key.startswith('_'):
+                continue
+
+            value = getattr(struct, key)
+
+            # Skip callable methods
+            if callable(value):
+                continue
+
+            result[key] = kaitai_to_dict(value)
+        return result
+    raise ValueError('struct must be a valid kaitai struct'
+                     'or recursive sub-member.')
