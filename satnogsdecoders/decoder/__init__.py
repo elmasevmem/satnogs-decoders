@@ -7,6 +7,8 @@ import enum
 import functools
 import re
 
+from kaitaistruct import KaitaiStruct
+
 from .aausat4 import Aausat4
 from .acrux1 import Acrux1
 from .aepex import Aepex
@@ -325,9 +327,18 @@ def get_dynamic_fields(obj, path_list, indexes, inframe_index, key):
                               inframe_index + 1, key)
 
 
-def get_fields(struct, empty=False):
+def get_fields(struct: KaitaiStruct, empty=False):
     """
-    Get fields defined in docstring
+    Extract fields from Kaitai Struct as defined in the Struct docstring
+    and return as dictionary.
+
+    Args:
+        struct: Satellite Decoder object
+        empty (bool): If True, fields with invalid paths get None value.
+                      If False, fields with invalid paths are omitted.
+
+    Returns:
+        dict: Field values mapped to field names
     """
     fields = {}
     dynamic_fields = {}
