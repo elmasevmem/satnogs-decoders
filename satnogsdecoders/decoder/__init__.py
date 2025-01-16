@@ -14,6 +14,7 @@ from .acrux1 import Acrux1
 from .aepex import Aepex
 from .alsat1n import Alsat1n
 from .amicalsat import Amicalsat
+from .amusat import Amusat
 from .armadillo import Armadillo
 from .ascii85test import Ascii85test
 from .astrocast import Astrocast
@@ -125,7 +126,6 @@ from .snet import Snet
 from .spoc import Spoc
 from .sputnixusp import Sputnixusp
 from .sr0 import Sr0
-from .ssamusat import Ssamusat
 from .strand import Strand
 from .stratosattk1 import Stratosattk1
 from .suchai2 import Suchai2
@@ -143,6 +143,7 @@ __all__ = [
     'Aepex',
     'Alsat1n',
     'Amicalsat',
+    'Amusat',
     'Armadillo',
     'Ascii85test',
     'Astrocast',
@@ -254,7 +255,6 @@ __all__ = [
     'Spoc',
     'Sputnixusp',
     'Sr0',
-    'Ssamusat',
     'Strand',
     'Stratosattk1',
     'Suchai2',
