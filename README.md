@@ -226,6 +226,7 @@ Fetched 45 frames.
 - Elfin-A & -B by DL4PD
 - ENSO by deckbsd
 - Entrysat by DL4PD
+- FO-29 by DL7NDR
 - GRBAlpha by DL7NDR (bugfixed and extended)
 - GRBBeta by DL7NDR
 - GT-1 by dillan1
