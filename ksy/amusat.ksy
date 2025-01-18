@@ -2,7 +2,7 @@ meta:
   id: amusat
   endian: be
   title: AMUSAT
-doc-ref: 'https://smallsatgasteam.github.io/GASPACS-Comms-Info/'
+doc-ref: 'https://amu-sat.github.io/'
 doc: |
   :field flag1: flag1
   :field dest_address: ax25_header.dest_address
