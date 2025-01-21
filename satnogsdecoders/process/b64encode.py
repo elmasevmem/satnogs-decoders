@@ -9,6 +9,7 @@ class B64encode(object):  # pylint: disable=too-few-public-methods
     """
     b64decode preprocessor class
     """
+
     def __init__(self):
         pass
 

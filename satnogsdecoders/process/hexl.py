@@ -9,6 +9,7 @@ class Hexl(object):  # pylint: disable=too-few-public-methods
     """
     Hexl preprocessor class
     """
+
     def __init__(self):
         pass
 
