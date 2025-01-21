@@ -34,10 +34,10 @@ def byte2bit(in_bytes):
     Original Author: Filippo Valmori
     """
     in_len = len(in_bytes)
-    out_len = (in_len << 3)
+    out_len = in_len << 3
     out_bits = [0] * out_len
     for j in range(out_len):
-        byte_idx = (j >> 3)
+        byte_idx = j >> 3
         bit_idx = 7 - (j % 8)
         if (in_bytes[byte_idx] >> bit_idx) % 2:
             out_bits[j] = 1
@@ -50,11 +50,11 @@ def bit2byte(in_bits):
     Original Author: Filippo Valmori
     """
     in_len = len(in_bits)
-    out_len = (in_len >> 3)
+    out_len = in_len >> 3
     out_bytes = [0] * out_len
     for j in range(in_len):
         if in_bits[j]:
-            byte_idx = (j >> 3)
+            byte_idx = j >> 3
             bit_idx = 7 - (j % 8)
             out_bytes[byte_idx] += (1 << bit_idx)
     return out_bytes
@@ -84,7 +84,7 @@ class LFSR:
         """
         output = self.reg & 1
         newbit = pop_count(self.reg & self.mask) % 2
-        self.reg = ((self.reg >> 1) | (newbit << self.length))
+        self.reg = (self.reg >> 1) | (newbit << self.length)
         return output
 
     def next_byte(self):

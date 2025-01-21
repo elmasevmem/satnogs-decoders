@@ -5,7 +5,7 @@ some commonly used methods
 import json
 import sys
 
-PY2 = (sys.version_info < (3, 0))
+PY2 = sys.version_info < (3, 0)
 
 
 def check_type(result):
