@@ -9,7 +9,7 @@ SecretStorage==3.3.3
 astroid==3.3.8
 backports.tarfile==1.2.0
 build==1.2.2.post1
-cachetools==5.5.0
+cachetools==5.5.1
 certifi==2024.12.14
 cffi==1.17.1
 chardet==5.2.0
@@ -66,6 +66,6 @@ twine==6.1.0
 typing-extensions==4.12.2
 urllib3==2.3.0
 virtualenv==20.29.1
-yamllint==1.35.1
+yamllint==1.15.0
 yapf==0.43.0
 zipp==3.21.0
