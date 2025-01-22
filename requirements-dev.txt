@@ -27,6 +27,7 @@ flake8==7.1.1
 id==1.5.0
 idna==3.10
 importlib-metadata==8.6.1
+influxdb==5.3.2
 iniconfig==2.0.0
 isort==5.13.2
 jaraco.classes==3.4.0
@@ -38,6 +39,7 @@ markdown-it-py==3.0.0
 mccabe==0.7.0
 mdurl==0.1.2
 more-itertools==10.6.0
+msgpack==1.1.0
 nh3==0.2.20
 packaging==24.2
 pathspec==0.12.1
@@ -54,11 +56,14 @@ pyproject-hooks==1.2.0
 pytest-forked==1.6.0
 pytest-xdist==3.6.1
 pytest==8.3.4
+python-dateutil==2.9.0.post0
+pytz==2024.2
 readme-renderer==44.0
 requests-toolbelt==1.0.0
 requests==2.32.3
 rfc3986==2.0.0
 rich==13.9.4
+six==1.17.0
 tomli==2.2.1
 tomlkit==0.13.2
 tox==4.24.1
