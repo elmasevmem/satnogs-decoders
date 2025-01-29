@@ -230,6 +230,7 @@ Fetched 45 frames.
 - GRBAlpha by DL7NDR (bugfixed and extended)
 - GRBBeta by DL7NDR
 - GT-1 by dillan1
+- HYPE by DL7NDR
 - IO-86 by DL7NDR
 - Kashiwa by DL7NDR
 - KOSEN-1 by DL7NDR
