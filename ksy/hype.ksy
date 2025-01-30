@@ -39,11 +39,11 @@ seq:
   - id: vbus
     type: u2
   - id: balance_raw
-    type: u2
+    type: s2
   - id: charge_raw
     type: u2
   - id: sat_temp
-    type: u2
+    type: s2
   - id: sw_ver
     type: u2
   - id: restart_counter
@@ -51,11 +51,11 @@ seq:
   - id: uptime
     type: u4
   - id: x_rate_raw
-    type: u2
+    type: s2
   - id: y_rate_raw
-    type: u2
+    type: s2
   - id: z_rate_raw
-    type: u2
+    type: s2
   - id: sys_status
     type: u1
 
