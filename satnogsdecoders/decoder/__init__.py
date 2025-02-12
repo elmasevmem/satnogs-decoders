@@ -73,6 +73,7 @@ from .greencube import Greencube
 from .grizu263a import Grizu263a
 from .gt1 import Gt1
 from .hadesd import Hadesd
+from .hadesr import Hadesr
 from .hype import Hype
 from .inspiresat1 import Inspiresat1
 from .io86 import Io86
@@ -204,6 +205,7 @@ __all__ = [
     'Grizu263a',
     'Gt1',
     'Hadesd',
+    'Hadesr',
     'Hype',
     'Inspiresat1',
     'Io86',
