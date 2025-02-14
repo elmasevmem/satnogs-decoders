@@ -12,6 +12,7 @@ from kaitaistruct import KaitaiStruct
 from .aausat4 import Aausat4
 from .acrux1 import Acrux1
 from .aepex import Aepex
+from .aisat import Aisat
 from .alsat1n import Alsat1n
 from .amicalsat import Amicalsat
 from .amusat import Amusat
@@ -143,6 +144,7 @@ __all__ = [
     'Aausat4',
     'Acrux1',
     'Aepex',
+    'Aisat',
     'Alsat1n',
     'Amicalsat',
     'Amusat',

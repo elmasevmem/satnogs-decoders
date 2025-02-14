@@ -208,6 +208,7 @@ Fetched 45 frames.
 ## Existing decoders
 - AAUSAT4 by OZ3RF & DL4PD
 - ACRUX-1 by DL4PD
+- Aisat by DL7NDR
 - AMICALSAT by deckbsd
 - ARMADILLO by DL4PD
 - Astrocast 0.1 & 0.2 by DL7NDR
