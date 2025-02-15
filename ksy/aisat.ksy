@@ -66,7 +66,7 @@ types:
 
    instances:
      beacon:
-       value: 'pa.to_s + " C"'
+       value: '"PA " + pa.to_s + " C"'
 
   pcb:
    seq:
@@ -75,4 +75,4 @@ types:
 
    instances:
      beacon:
-       value: 'pcb.to_s + " C"'
+       value: '"PCB " + pcb.to_s + " C"'
