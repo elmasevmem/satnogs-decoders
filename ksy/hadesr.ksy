@@ -5,6 +5,9 @@ meta:
   bit-endian: be
 
 doc: |
+  :field type: cubesat_frame.first_header.type
+  :field address: cubesat_frame.first_header.address
+  :field sclock: cubesat_frame.metadata.sclock
   :field peaksignal: cubesat_frame.metadata.peaksignal
   :field modasignal: cubesat_frame.metadata.modasignal
   :field lastcmdsignal: cubesat_frame.metadata.lastcmdsignal
@@ -165,12 +168,15 @@ doc: |
   :field vp9: cubesat_frame.metadata.vp9
   :field ip9: cubesat_frame.metadata.ip9
   :field pp9: cubesat_frame.metadata.pp9
+  :field experiment_clock: cubesat_frame.metadata.experiment_clock
+  :field experiment_id: cubesat_frame.metadata.experiment_id
+  :field frame_number: cubesat_frame.metadata.frame_number
 
 seq:
   - id: cubesat_frame
     type: cubesat_frame
     doc-ref: https://www.amsat-ea.org/app/download/13945587/AMSAT+EA+-+Transmissions+description+for+MARIA-G_UNNE-1_HADES-R_HADES-ICM.pdf
-    
+
 types:
   cubesat_frame:
     seq:
@@ -185,38 +191,35 @@ types:
             0x3: status_frame
             0x4: powerstats_frame
             0x5: tempstats_frame
-            0x8: deploy_frame
-            0x9: extpowerstats_frame
-        doc: |
-            Frame types not supported:
             0x6: sunsensors_frame
             0x7: icmgamemsg_frame
+            0x8: deploy_frame
+            0x9: extpowerstats_frame
             0xA: nebrijagame_frame
             0xB: fraunhoferexp_frame
             0xC: ephemeris_frame
             0xE: timeseries_frame
-            0xF: smartirexp_frame
-            
-  
+            0xF: experiment_frame
+
   first_header:
     seq:
       - id: type
         type: b4
         valid:
-          any-of: [0x1, 0x2, 0x3, 0x4, 0x5, 0x8, 0x9]
+          any-of: [0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xE, 0xF]
       - id: address
         type: b4
         doc: |
-          0x2 if the satellite is HADES-ICM, 
-          0xB if the satellite is MARIA-G, 
-          0xC if it is UNNE-1, or 
+          0x2 if the satellite is HADES-ICM,
+          0xB if the satellite is MARIA-G,
+          0xC if it is UNNE-1, or
           0xD if it is HADES-R
         valid:
           any-of: [0xD]
-        
+
   power_frame:
     seq:
-      - id: sclock_tmp
+      - id: sclock
         type: u4
       - id: spa_tmp
         type: u1
@@ -250,16 +253,16 @@ types:
         type: u1
       - id: lastcmdnoise
         type: u1
-        
+
     instances:
       days:
-        value: sclock_tmp / 86400
+        value: sclock / 86400
       hours:
-        value: (sclock_tmp % 86400)/3600
+        value: (sclock % 86400)/3600
       minutes:
-        value: (sclock_tmp % 3600)/60
+        value: (sclock % 3600)/60
       seconds:
-        value: sclock_tmp % 60
+        value: sclock % 60
       spi:
           value: ((spi_tmp << 1))
       spa:
@@ -271,7 +274,7 @@ types:
       spd:
           value: ((spd_tmp << 1))
       vbus1:
-          value: ((vbusadc_vbatadc_hi_tmp >> 4)) * 1400 / 1000 
+          value: ((vbusadc_vbatadc_hi_tmp >> 4)) * 1400 / 1000
       vbus2:
           value: ((vcpuadc_lo_vbus2_tmp & 0x0fff)) * 4
       vbus3:
@@ -279,12 +282,12 @@ types:
       vbat1:
           value: ((vbatadc_lo_vcpuadc_hi_tmp << 8 ) & 0x0f00 | (vbatadc_lo_vcpuadc_hi_tmp >> 8 ) & 0x0fff )  * 1400 / 1000
       vbat2:
-          value: ((vbus3_vbat2_hi_tmp << 8) & 0x0f00 | vbat2_lo_ibat_hi_tmp >> 8) * 4 
+          value: ((vbus3_vbat2_hi_tmp << 8) & 0x0f00 | vbat2_lo_ibat_hi_tmp >> 8) * 4
       vbus1_vbat1:
           value: ((vbus1 - vbat1))
       vbus3_vbus2:
           value: ((vbus3 - vbus2))
-      vcpu: 
+      vcpu:
           value: 1210*4096/((vbatadc_lo_vcpuadc_hi_tmp << 4 ) & 0x0ff0 | vcpuadc_lo_vbus2_tmp >> 12 )
       icpu:
           value: (( ibat_lo_icpu_hi_tmp << 4) & 0x0ff0 | icpu_lo_ipl_tmp >> 12)
@@ -295,8 +298,8 @@ types:
 
   temp_frame:
     seq:
-      - id: sclock_tmp
-        type: u4    
+      - id: sclock
+        type: u4
       - id: tpa_tmp
         type: u1
       - id: tpb_tmp
@@ -320,13 +323,13 @@ types:
 
     instances:
       days:
-        value: sclock_tmp / 86400
+        value: sclock / 86400
       hours:
-        value: (sclock_tmp % 86400)/3600
+        value: (sclock % 86400)/3600
       minutes:
-        value: (sclock_tmp % 3600)/60
+        value: (sclock % 3600)/60
       seconds:
-        value: sclock_tmp % 60    
+        value: sclock % 60
       tpa:
         value: (tpa_tmp/2.0) - 40.0
       tpb:
@@ -348,7 +351,7 @@ types:
 
   status_frame:
     seq:
-      - id: sclock_tmp
+      - id: sclock
         type: u4
       - id: uptime
         type: u4
@@ -385,13 +388,13 @@ types:
 
     instances:
       days:
-        value: sclock_tmp / 86400
+        value: sclock / 86400
       hours:
-        value: (sclock_tmp % 86400)/3600
+        value: (sclock % 86400)/3600
       minutes:
-        value: (sclock_tmp % 3600)/60
+        value: (sclock % 3600)/60
       seconds:
-        value: sclock_tmp % 60
+        value: sclock % 60
       daysup:
         value: uptime / 86400
       hoursup:
@@ -399,7 +402,7 @@ types:
       minutesup:
         value: (uptime % 3600)/60
       secondsup:
-        value: uptime % 60        
+        value: uptime % 60
       npayloadfails:
           value: ((npayloadfails_lstrst_tmp >> 4))
       last_reset_cause:
@@ -411,8 +414,8 @@ types:
 
   powerstats_frame:
     seq:
-      - id: sclock_tmp
-        type: u4    
+      - id: sclock
+        type: u4
       - id: minvbusadc_vbatadc_hi_tmp
         type: u2
       - id: minvbatadc_lo_vcpuadc_hi_tmp
@@ -464,13 +467,13 @@ types:
 
     instances:
       days:
-        value: sclock_tmp / 86400
+        value: sclock / 86400
       hours:
-        value: (sclock_tmp % 86400)/3600
+        value: (sclock % 86400)/3600
       minutes:
-        value: (sclock_tmp % 3600)/60
+        value: (sclock % 3600)/60
       seconds:
-        value: sclock_tmp % 60
+        value: sclock % 60
       minvbus1:
         value: 1400*((minvbusadc_vbatadc_hi_tmp >> 4)) / 1000
       minvbat1:
@@ -503,7 +506,7 @@ types:
 
   tempstats_frame:
     seq:
-      - id: sclock_tmp
+      - id: sclock
         type: u4
       - id: mintpa_tmp
         type: u1
@@ -548,13 +551,13 @@ types:
 
     instances:
       days:
-        value: sclock_tmp / 86400
+        value: sclock / 86400
       hours:
-        value: (sclock_tmp % 86400)/3600
+        value: (sclock % 86400)/3600
       minutes:
-        value: (sclock_tmp % 3600)/60
+        value: (sclock % 3600)/60
       seconds:
-        value: sclock_tmp % 60
+        value: sclock % 60
       mintpa:
           value: (mintpa_tmp/2.0) - 40.0
       mintpb:
@@ -591,10 +594,15 @@ types:
           value: (maxtrx_tmp/2.0) - 40.0
       maxtcpu:
           value: (maxtcpu_tmp/2.0) - 40.0
-          
+
+  sunsensors_frame:
+    seq:
+      - id: no_value
+        size: 0
+
   icmgamemsg_frame:
     seq:
-      - id: sclock_tmp
+      - id: sclock
         type: u4
       - id: msg_num
         type: u1
@@ -602,17 +610,17 @@ types:
         type: str
         encoding: UTF-8
         size-eos: true
-        
+
     instances:
       days:
-        value: sclock_tmp / 86400
+        value: sclock / 86400
       hours:
-        value: (sclock_tmp % 86400)/3600
+        value: (sclock % 86400)/3600
       minutes:
-        value: (sclock_tmp % 3600)/60
+        value: (sclock % 3600)/60
       seconds:
-        value: sclock_tmp % 60
-        
+        value: sclock % 60
+
   deploy_frame:
     seq:
       - id: vloc
@@ -770,3 +778,68 @@ types:
         type: u2
       - id: pp9
         type: u2
+
+  nebrijagame_frame:
+    seq:
+      - id: no_value
+        size: 0
+
+  fraunhoferexp_frame:
+    seq:
+      - id: no_value
+        size: 0
+
+  ephemeris_frame:
+    seq:
+      - id: time_utc
+        type: u4
+      - id: adr
+        type: u2
+      - id: ful
+        type: u4
+      - id: fdl
+        type: u4
+      - id: tle_epoch
+        type: u4
+      - id: tle_xndt2o
+        type: u4
+      - id: tle_xndd6o
+        type: u4
+      - id: tle_bstar
+        type: u4
+      - id: tle_xincl
+        type: u4
+      - id: tle_xnodeo
+        type: u4
+      - id: tle_eo
+        type: u4
+      - id: tle_omegao
+        type: u4
+      - id: tle_xmo
+        type: u4
+      - id: tle_xno
+        type: u4
+      - id: lat
+        type: u2
+      - id: lon
+        type: u2
+      - id: alt
+        type: u2
+      - id: cnt
+        type: u1
+
+  timeseries_frame:
+    seq:
+      - id: no_value
+        size: 0
+
+  experiment_frame:
+    seq:
+      - id: experiment_clock
+        type: u4
+      - id: experiment_id
+        type: u1
+      - id: frame_number
+        type: u1
+      - id: experiment_data
+        size-eos: true

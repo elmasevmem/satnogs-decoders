@@ -230,7 +230,9 @@ Fetched 45 frames.
 - FO-29 by DL7NDR
 - GRBAlpha by DL7NDR (bugfixed and extended)
 - GRBBeta by DL7NDR
+- GreenCube by K8DP
 - GT-1 by dillan1
+- HADES-R by K8DP
 - HYPE by DL7NDR
 - IO-86 by DL7NDR
 - Kashiwa by DL7NDR
