@@ -51,7 +51,7 @@ doc: |
   :field total_image_packets: information_field.image_data_0.total_image_packets
   :field image_packet_number: information_field.image_data_0.image_packet_number
   :field payload_array_size: information_field.image_data_0.payload_array_size
-  :field payload_data: information_field.image_data_0.payload_data
+  :field payload_data: information_field.image_data_0.payload_data.b64encstring.image_data_b64_encoded
   :field fcs: fcs
   :field flag2: flag2
 
@@ -77,6 +77,18 @@ seq:
     doc: "AX.25 Flag 2 (1 byte)"
 
 types:
+  base64:
+    seq:
+      - id: b64encstring
+        process: satnogsdecoders.process.b64encode
+        type: base64string
+        size: 251
+  base64string:
+    seq:
+      - id: image_data_b64_encoded
+        type: str
+        encoding: UTF-8
+        size: 251
   ax25_header_struct:
     seq:
       - id: dest_address
@@ -284,5 +296,6 @@ types:
         doc: "Payload Array Size (1 byte)"    
 
       - id: payload_data
-        type: b251
+        type: base64
+        size: 251
         doc: "Image Payload Data (251 bytes)"
