@@ -4,46 +4,65 @@ Kaitai Structs, preprocessors and helper scripts for decoding SatNOGS received d
 
 ## Adding a new decoder
 
-1. Write the kaitai structure and add it to the ksy folder.
-   - Naming example:
-     * Satellite Name (arbitrary): `CubeBel-1`
-     * KS filename: `cubebel1.ksy`
-     * KS file header: see [1]
-     * KS compiler output: `cubebel1.py`
-     * Python capitalized function name: `Cubebel1`
-     * The python module name should match the python function naming rules in [PEP8](https://www.python.org/dev/peps/pep-0008/#id40).
-   - Add documentation fields in kaitai structure
-     * Add "doc-ref", is the source of information about the decoder
-     * Add -orig-id, is the name of field which is the same with the source of information, "doc-ref"
-     * At the beginning of kaitai struct after the meta data it is necessary to add, the way that the influxdb value it matches to the kaitai field. For example:
-     ```yaml
-     doc: |
-       :field influxdb_field: katai_field
+This project uses the [Kaitai Struct](https://kaitai.io/) language and compiler to describe the various telemetry formats.
+To add a new decoder, write a Kaitai struct and add it to the folder
+[ksy](https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/tree/master/ksy).
+More details are given in the wiki guide [SatNOGS: Adding a new data decoder](https://wiki.satnogs.org/Adding_a_new_data_decoder).
 
-     doc: |
-       :field dest_callsign: ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign
-    ```
+Every new telemetry decoder _should_ have references to original documentation (highly recommended, but not enforced).
+Those references can be added with `doc-ref` key, see [kaitai docs: Documenting your spec](https://doc.kaitai.io/user_guide.html#ksy-documentation).
 
-2. Add the python class name of your decoder to the list in `satnogsdecoders/decoder/__init__.py`
+- Naming conventions:
+  * Satellite Name (arbitrary): `CubeBel-1`
+  * Kaitai Struct filename: `cubebel1.ksy`
+  * Compiled Python output: `cubebel1.py`
+  * Python class name: `Cubebel1`
 
-`__init__.py`:
-```python
-__all__ = [
-    [..],
-    'Cubebel1',
-    [..],
-]
-
-[..]
-from .cubebel1 import Cubebel1
-[..]
-```
-
-[1] `cubebel1.ksy`:
+This is an example Kaitai struct:
 ```yaml
 meta:
-  id: cubebel1
+  id: my_satellite
+  title: MySatellite Telemetry Protocol
+  endian: be
+  doc-ref: |
+    https://example.com/mysatellite/protocol-spec-v1.pdf
+  doc: |
+      :field timestamp: timestamp
+      :field battery_voltage_v: battery_voltage_v
+      :field temperature_c: temperature_c
+seq:
+  - id: sync
+    contents: [0xde, 0xad]
+  - id: frame_type
+    type: u1
+    enum: frame_types
+  - id: timestamp
+    type: u4
+  - id: battery_voltage
+    type: u2
+  - id: temperature
+    type: s2
+  - id: crc16
+    type: u2
+
+instances:
+  battery_voltage_v:
+    value: battery_voltage * 0.1
+  temperature_c:
+    value: temperature * 0.5
+
+enums:
+  frame_types:
+    0: beacon
+    1: telemetry
+    2: payload_data
 ```
+
+A real Kaitai struct is [cubebel1.ksy](https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/cubebel1.ksy).
+
+Note for existing users:
+Registering of new decoders in `satnogsdecoders/decoder/__init__.py` is no longer necessary.
+
 
 ## Installation in development mode
 
