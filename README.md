@@ -237,6 +237,7 @@ Fetched 45 frames.
 - CAS-4A & CAS-4B by cshields
 - CASAA-Sat decoder by DL7NDR
 - CHOMPTT by DL4PD
+- CO-57 (CW) by DL7NDR
 - CO-65 (CW) by DL7NDR
 - CosmoGirl-Sat by DL7NDR
 - CroCube by DL7NDR (extended version for Digi and CW)
