@@ -1,11 +1,13 @@
 ---
 meta:
   id: no44
-  title: NO-44 (PCSAT, 26931) telemetry decoder + APRS
+  title: NO-44 (PCSAT, 26931) decoder
   endian: be
 #  doc-ref: http://www.aprs.org/pcsat/tlm-eqns.htm
-#  2024-06-30, DL7NDR
+#  2024-06-29, DL7NDR
+#  2025-03-14, DL7NDR (corrections)
 doc: |
+  :field counter: no44.type_check.counter
   :field current_plus_x: no44.type_check.current_plus_x
   :field current_plus_z: no44.type_check.current_plus_z
   :field current_plus_y: no44.type_check.current_plus_y
@@ -38,6 +40,7 @@ doc: |
   :field b_batt_b_volt: no44.type_check.b_batt_b_volt
   :field power_out_b: no44.type_check.power_out_b
   :field eight_v_reg_b: no44.type_check.eight_v_reg_b
+  :field monitor: no44.type_check.monitor
   :field dest_callsign: no44.type_check.ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign
   :field src_callsign: no44.type_check.ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign
   :field src_ssid: no44.type_check.ax25_frame.ax25_header.src_ssid_raw.ssid
@@ -125,7 +128,7 @@ types:
               encoding: ASCII
             - id: last_number
               type: str
-              size-eos: true
+              terminator: 0x0D
               encoding: ASCII
 
          instances:
@@ -193,6 +196,9 @@ types:
                  value:  0.0356 * value_4.to_i
                  if: cycle_count.substring(2,4) == "11"
 
+               monitor:
+                 value:  '"T#"+counter+","+value_1+","+value_2+","+value_3+","+value_4+","+five_v_reference+","+ones+","+cycle_count+","+last_number'
+
 
   side_b:
          seq:
@@ -250,7 +256,7 @@ types:
               encoding: ASCII
             - id: last_number
               type: str
-              size-eos: true
+              terminator: 0x0D
               encoding: ASCII
 
          instances:
@@ -317,6 +323,11 @@ types:
                eight_v_reg_b:
                  value:  0.0351 * value_4.to_i
                  if: cycle_count.substring(2,4) == "11"
+
+               monitor:
+                 value:  '"T#"+counter+","+value_1+","+value_2+","+value_3+","+value_4+","+five_v_reference+","+ones+","+cycle_count+","+last_number'
+
+
 
   aprs:
     seq:
@@ -393,7 +404,7 @@ types:
             type: u1
         instances:
           ssid:
-            value: (ssid_mask & 0x0f) >> 1
+            value: (ssid_mask & 0x1f) >> 1
           hbit:
             value: (ssid_mask & 0x80) >> 7
 
