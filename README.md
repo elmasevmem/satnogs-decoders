@@ -274,6 +274,7 @@ Fetched 45 frames.
 - SR-0 DemoSat by DL7NDR
 - Strand-1 by kerel
 - TARGIT by dillan1
+- TeikyoSat-4 (CW) by DL7NDR
 - TBEX-A/-B by DL4PD
 - Unisat-6 by cshields
 - Veronika by DL7NDR (extends the original version by features for digipeater and adds cw beacon decoder)
