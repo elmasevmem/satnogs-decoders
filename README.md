@@ -254,6 +254,7 @@ Fetched 45 frames.
 - GreenCube by K8DP
 - GT-1 by dillan1
 - HADES-R by K8DP
+- HADES-ICM by K8DP
 - HYPE by DL7NDR
 - IO-86 by DL7NDR
 - Kashiwa by DL7NDR
