@@ -82,13 +82,13 @@ types:
       - id: b64encstring
         process: satnogsdecoders.process.b64encode
         type: base64string
-        size: 251
+        size: 236
   base64string:
     seq:
       - id: image_data_b64_encoded
         type: str
         encoding: UTF-8
-        size: 251
+        size: 236
   ax25_header_struct:
     seq:
       - id: dest_address
@@ -284,11 +284,11 @@ types:
         doc: "Image Number (1 byte)"
 
       - id: total_image_packets
-        type: u1
+        type: u8
         doc: "Toal Image Packets (1 byte)"
 
       - id: image_packet_number
-        type: u1
+        type: u8
         doc: "Image Packet Number (1 byte)"
 
       - id: payload_array_size
@@ -297,5 +297,5 @@ types:
 
       - id: payload_data
         type: base64
-        size: 251
-        doc: "Image Payload Data (251 bytes)"
+        size: 236
+        doc: "Image Payload Data (236 bytes)"
