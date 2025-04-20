@@ -273,6 +273,7 @@ Fetched 45 frames.
 - SanoSat-1 (extended version for gr_satellites uploads, RTTY and CW beacon and Digipeater messages) by DL7NDR
 - Siriussat-1 & -2 by kerel
 - skCUBE by borispilka & kerel
+- SNUGLITE by DL7NDR
 - SR-0 DemoSat by DL7NDR
 - Strand-1 by kerel
 - TARGIT by dillan1
