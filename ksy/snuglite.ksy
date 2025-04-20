@@ -83,7 +83,7 @@ doc: |
   :field count_antenna_release_trial: beacon_types.type_check.count_antenna_release_trial
   :field count_boom_release_trial: beacon_types.type_check.count_boom_release_trial
   :field beacon_type: beacon_types.type_check.beacon_type
-  :field time: beacon_types.type_check.time
+  :field satellite_time: beacon_types.type_check.satellite_time
 
 seq:
   - id: beacon_types
@@ -426,7 +426,7 @@ types:
      value: 'time_second.to_s.length == 1 ? "0"+time_second.to_s : time_second.to_s'
      doc: 'only for calculation, do not display'
 
-    time:
+    satellite_time:
      value: '"20" + year + "-" + month + "-" + day + "T" + hour + ":" + minute + ":" + second + "Z"'
 
 
@@ -570,5 +570,5 @@ types:
      value: 'time_second.to_s.length == 1 ? "0"+time_second.to_s : time_second.to_s'
      doc: 'only for calculation, do not display'
 
-    time:
+    satellite_time:
      value: '"20" + year + "-" + month + "-" + day + "T" + hour + ":" + minute + ":" + second + "Z"'
