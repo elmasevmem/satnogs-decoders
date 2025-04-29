@@ -4,6 +4,7 @@ meta:
   title: GRBAlpha beacon + digipeater decoder
   endian: le
 # 2024-10-08, DL7NDR [bugfixed and extended by digipeater decoder]
+# 2025-04-29, DL7NDR [added support for new GPS beacon]
 doc: |
   :field uptime_total: grbalpha.type_check.uptime_total
   :field uptime_since_last: grbalpha.type_check.uptime_since_last
@@ -34,46 +35,51 @@ doc: |
   :field rs485_transmitted: grbalpha.type_check.rs485_transmitted
   :field csp_mcu_received: grbalpha.type_check.csp_mcu_received
   :field csp_mcu_transmitted: grbalpha.type_check.csp_mcu_transmitted
-  :field obc_timestamp: grbalpha.type_check.bytes.obc_timestamp
-  :field obc_temp: grbalpha.type_check.bytes.obc_temp
-  :field obc_tmp112_xp: grbalpha.type_check.bytes.obc_tmp112_xp
-  :field obc_tmp112_yp: grbalpha.type_check.bytes.obc_tmp112_yp
-  :field obc_tmp112_xn: grbalpha.type_check.bytes.obc_tmp112_xn
-  :field obc_tmp112_yn: grbalpha.type_check.bytes.obc_tmp112_yn
-  :field obc_tmp112_zp: grbalpha.type_check.bytes.obc_tmp112_zp
-  :field obc_mag_mmc_x: grbalpha.type_check.bytes.obc_mag_mmc_x
-  :field obc_mag_mmc_y: grbalpha.type_check.bytes.obc_mag_mmc_y
-  :field obc_mag_mmc_z: grbalpha.type_check.bytes.obc_mag_mmc_z
-  :field obc_mag_mpu_x: grbalpha.type_check.bytes.obc_mag_mpu_x
-  :field obc_mag_mpu_y: grbalpha.type_check.bytes.obc_mag_mpu_y
-  :field obc_mag_mpu_z: grbalpha.type_check.bytes.obc_mag_mpu_z
-  :field obc_mpu_temp: grbalpha.type_check.bytes.obc_mpu_temp
-  :field obc_gyr_mpu_x: grbalpha.type_check.bytes.obc_gyr_mpu_x
-  :field obc_gyr_mpu_y: grbalpha.type_check.bytes.obc_gyr_mpu_y
-  :field obc_gyr_mpu_z: grbalpha.type_check.bytes.obc_gyr_mpu_z
-  :field obc_acc_mpu_x: grbalpha.type_check.bytes.obc_acc_mpu_x
-  :field obc_acc_mpu_y: grbalpha.type_check.bytes.obc_acc_mpu_y
-  :field obc_acc_mpu_z: grbalpha.type_check.bytes.obc_acc_mpu_z
-  :field obc_uptime_rst: grbalpha.type_check.bytes.obc_uptime_rst
-  :field obc_uptime_total: grbalpha.type_check.bytes.obc_uptime_total
-  :field obc_rst_cnt: grbalpha.type_check.bytes.obc_rst_cnt
-  :field obc_packet_rec_cnt: grbalpha.type_check.bytes.obc_packet_rec_cnt
-  :field obc_suns_temp_yn: grbalpha.type_check.bytes.obc_suns_temp_yn
-  :field obc_suns_temp_yp: grbalpha.type_check.bytes.obc_suns_temp_yp
-  :field obc_suns_temp_xp: grbalpha.type_check.bytes.obc_suns_temp_xp
-  :field obc_suns_temp_xn: grbalpha.type_check.bytes.obc_suns_temp_xn
-  :field obc_suns_temp_zn: grbalpha.type_check.bytes.obc_suns_temp_zn
-  :field obc_suns_irad_yn: grbalpha.type_check.bytes.obc_suns_irad_yn
-  :field obc_suns_irad_yp: grbalpha.type_check.bytes.obc_suns_irad_yp
-  :field obc_suns_irad_xp: grbalpha.type_check.bytes.obc_suns_irad_xp
-  :field obc_suns_irad_xn: grbalpha.type_check.bytes.obc_suns_irad_xn
-  :field obc_suns_irad_zn: grbalpha.type_check.bytes.obc_suns_irad_zn
-  :field gps_rst_cnt: grbalpha.type_check.bytes.gps_rst_cnt
-  :field gps_fix_quality: grbalpha.type_check.bytes.gps_fix_quality
-  :field gps_tracked: grbalpha.type_check.bytes.gps_tracked
-  :field gps_temp: grbalpha.type_check.bytes.gps_temp
-  :field obc_free_mem: grbalpha.type_check.bytes.obc_free_mem
-  :field obc_crc: grbalpha.type_check.bytes.obc_crc
+  :field unix_time: grbalpha.type_check.obc_gps.type_check_2.unix_time
+  :field lock_count: grbalpha.type_check.obc_gps.type_check_2.lock_count
+  :field latitude: grbalpha.type_check.obc_gps.type_check_2.latitude
+  :field longitude: grbalpha.type_check.obc_gps.type_check_2.longitude
+  :field altitude: grbalpha.type_check.obc_gps.type_check_2.altitude
+  :field obc_timestamp: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_timestamp
+  :field obc_temp: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_temp
+  :field obc_tmp112_xp: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_tmp112_xp
+  :field obc_tmp112_yp: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_tmp112_yp
+  :field obc_tmp112_xn: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_tmp112_xn
+  :field obc_tmp112_yn: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_tmp112_yn
+  :field obc_tmp112_zp: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_tmp112_zp
+  :field obc_mag_mmc_x: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_mag_mmc_x
+  :field obc_mag_mmc_y: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_mag_mmc_y
+  :field obc_mag_mmc_z: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_mag_mmc_z
+  :field obc_mag_mpu_x: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_mag_mpu_x
+  :field obc_mag_mpu_y: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_mag_mpu_y
+  :field obc_mag_mpu_z: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_mag_mpu_z
+  :field obc_mpu_temp: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_mpu_temp
+  :field obc_gyr_mpu_x: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_gyr_mpu_x
+  :field obc_gyr_mpu_y: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_gyr_mpu_y
+  :field obc_gyr_mpu_z: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_gyr_mpu_z
+  :field obc_acc_mpu_x: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_acc_mpu_x
+  :field obc_acc_mpu_y: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_acc_mpu_y
+  :field obc_acc_mpu_z: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_acc_mpu_z
+  :field obc_uptime_rst: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_uptime_rst
+  :field obc_uptime_total: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_uptime_total
+  :field obc_rst_cnt: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_rst_cnt
+  :field obc_packet_rec_cnt: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_packet_rec_cnt
+  :field obc_suns_temp_yn: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_suns_temp_yn
+  :field obc_suns_temp_yp: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_suns_temp_yp
+  :field obc_suns_temp_xp: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_suns_temp_xp
+  :field obc_suns_temp_xn: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_suns_temp_xn
+  :field obc_suns_temp_zn: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_suns_temp_zn
+  :field obc_suns_irad_yn: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_suns_irad_yn
+  :field obc_suns_irad_yp: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_suns_irad_yp
+  :field obc_suns_irad_xp: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_suns_irad_xp
+  :field obc_suns_irad_xn: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_suns_irad_xn
+  :field obc_suns_irad_zn: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_suns_irad_zn
+  :field gps_rst_cnt: grbalpha.type_check.obc_gps.type_check_2.bytes.gps_rst_cnt
+  :field gps_fix_quality: grbalpha.type_check.obc_gps.type_check_2.bytes.gps_fix_quality
+  :field gps_tracked: grbalpha.type_check.obc_gps.type_check_2.bytes.gps_tracked
+  :field gps_temp: grbalpha.type_check.obc_gps.type_check_2.bytes.gps_temp
+  :field obc_free_mem: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_free_mem
+  :field obc_crc: grbalpha.type_check.obc_gps.type_check_2.bytes.obc_crc
   :field src_callsign: grbalpha.type_check.ax25_frame.ax25_header.dnxd_src_callsign_raw.callsign_ror.callsign
   :field src_ssid: grbalpha.type_check.ax25_frame.ax25_header.dnxd_src_ssid_raw.ssid
   :field dest_callsign: grbalpha.type_check.ax25_frame.ax25_header.dnxd_dest_callsign_raw.callsign_ror.callsign
@@ -99,7 +105,7 @@ types:
           switch-on: check
           cases:
             0x8EA48461: comd # GRB-0
-            0x8EA4847F: obc # GRB-15
+            0x8EA4847F: obc_or_gps # GRB-15
             0x8EA48471: dnxd # GRB-8 for "busy" or "thank you for using" messages from DNxD
             _: digi # everything else (for via OM9GRB-8 or -7)
 
@@ -368,98 +374,183 @@ types:
         if: csp_mcu_transmitted_raw != "," # will be processed only if field is more than just ",". If only ",", then field will return NULL.
         value: csp_mcu_transmitted_raw.substring(1,csp_mcu_transmitted_raw.length).to_i
 
-  obc:
+  obc_or_gps:
     seq:
       - id: skip_ax25_header
         type: b128
         valid: '178959006690963876281585086672433775600' # 86A240404040E09E9A728EA4847F03F0 = CQ-0 OM9GRB-15 03F0
-      - id: bytes
-        process: satnogsdecoders.process.b64decode
-        type: obc_bytes
-        size: 124
 
-  obc_bytes:
-    seq:
-      - id: obc_timestamp
-        type: u4
-      - id: obc_temp
-        type: s2
-      - id: obc_tmp112_xp
-        type: s2
-      - id: obc_tmp112_yp
-        type: s2
-      - id: obc_tmp112_xn
-        type: s2
-      - id: obc_tmp112_yn
-        type: s2
-      - id: obc_tmp112_zp
-        type: s2
-      - id: obc_mag_mmc_x
-        type: s2
-      - id: obc_mag_mmc_y
-        type: s2
-      - id: obc_mag_mmc_z
-        type: s2
-      - id: obc_mag_mpu_x
-        type: s2
-      - id: obc_mag_mpu_y
-        type: s2
-      - id: obc_mag_mpu_z
-        type: s2
-      - id: obc_mpu_temp
-        type: f4
-      - id: obc_gyr_mpu_x
-        type: s2
-      - id: obc_gyr_mpu_y
-        type: s2
-      - id: obc_gyr_mpu_z
-        type: s2
-      - id: obc_acc_mpu_x
-        type: s2
-      - id: obc_acc_mpu_y
-        type: s2
-      - id: obc_acc_mpu_z
-        type: s2
-      - id: obc_uptime_rst
-        type: u4
-      - id: obc_uptime_total
-        type: u4
-      - id: obc_rst_cnt
-        type: u4
-      - id: obc_packet_rec_cnt
-        type: u4
-      - id: obc_suns_temp_yn
-        type: u2
-      - id: obc_suns_temp_yp
-        type: u2
-      - id: obc_suns_temp_xp
-        type: u2
-      - id: obc_suns_temp_xn
-        type: u2
-      - id: obc_suns_temp_zn
-        type: u2
-      - id: obc_suns_irad_yn
-        type: u2
-      - id: obc_suns_irad_yp
-        type: u2
-      - id: obc_suns_irad_xp
-        type: u2
-      - id: obc_suns_irad_xn
-        type: u2
-      - id: obc_suns_irad_zn
-        type: u2
-      - id: gps_rst_cnt
-        type: u4
-      - id: gps_fix_quality
-        type: u1
-      - id: gps_tracked
-        type: u1
-      - id: gps_temp
-        type: s2
-      - id: obc_free_mem
-        type: u2
-      - id: obc_crc
-        type: u2
+
+      - id: obc_gps
+        type: obc_gps_t
+
+    types:
+      obc_gps_t:
+        seq:
+          - id: type_check_2
+            type:
+              switch-on: check_2
+              cases:
+                0x4750533A: gps # GPS":"
+                _: obc
+
+        instances:
+            check_2:
+                  type: u4be
+                  pos: 16
+
+      gps:
+        seq:
+          - id: gps
+            type: u4
+            valid: '978538567' # 0x4750533A
+          - id: unix_time_raw
+            type: str
+            terminator: 0x2C
+            encoding: utf8
+          - id: lock_count_raw
+            type: str
+            terminator: 0x2C
+            encoding: utf8
+          - id: latitude_before_dot_raw
+            type: str
+            terminator: 0x2E
+            encoding: utf8
+          - id: latitude_after_dot_raw
+            type: str
+            terminator: 0x2C
+            encoding: utf8
+          - id: longitude_before_dot_raw
+            type: str
+            terminator: 0x2E
+            encoding: utf8
+          - id: longitude_after_dot_raw
+            type: str
+            terminator: 0x2C
+            encoding: utf8
+          - id: altitude_before_dot_raw
+            type: str
+            terminator: 0x2E
+            encoding: utf8
+          - id: altitude_after_dot_raw
+            type: str
+            size-eos: true
+            encoding: utf8
+
+
+        instances:
+          unix_time:
+            value: unix_time_raw.to_i
+          lock_count:
+            value: lock_count_raw.to_i
+          latitude_before_dot:
+            value: latitude_before_dot_raw.to_i
+          latitude_after_dot:
+            value: latitude_after_dot_raw.to_i
+          latitude:
+            value: 'latitude_before_dot_raw.substring(0,1) == "-" ? latitude_before_dot - 0.00001*latitude_after_dot : latitude_before_dot + 0.00001*latitude_after_dot'
+          longitude_before_dot:
+            value: longitude_before_dot_raw.to_i
+          longitude_after_dot:
+            value: longitude_after_dot_raw.to_i
+          longitude:
+            value: 'longitude_before_dot_raw.substring(0,1) == "-" ? longitude_before_dot - 0.00001*longitude_after_dot : longitude_before_dot + 0.00001*longitude_after_dot'
+          altitude_before_dot:
+            value: altitude_before_dot_raw.to_i
+          altitude_after_dot:
+            value: altitude_after_dot_raw.to_i
+          altitude:
+            value: altitude_before_dot + 0.1*altitude_after_dot
+
+      obc:
+        seq:
+          - id: bytes
+            process: satnogsdecoders.process.b64decode
+            type: obc_bytes
+            size: 124
+
+      obc_bytes:
+        seq:
+          - id: obc_timestamp
+            type: u4
+          - id: obc_temp
+            type: s2
+          - id: obc_tmp112_xp
+            type: s2
+          - id: obc_tmp112_yp
+            type: s2
+          - id: obc_tmp112_xn
+            type: s2
+          - id: obc_tmp112_yn
+            type: s2
+          - id: obc_tmp112_zp
+            type: s2
+          - id: obc_mag_mmc_x
+            type: s2
+          - id: obc_mag_mmc_y
+            type: s2
+          - id: obc_mag_mmc_z
+            type: s2
+          - id: obc_mag_mpu_x
+            type: s2
+          - id: obc_mag_mpu_y
+            type: s2
+          - id: obc_mag_mpu_z
+            type: s2
+          - id: obc_mpu_temp
+            type: f4
+          - id: obc_gyr_mpu_x
+            type: s2
+          - id: obc_gyr_mpu_y
+            type: s2
+          - id: obc_gyr_mpu_z
+            type: s2
+          - id: obc_acc_mpu_x
+            type: s2
+          - id: obc_acc_mpu_y
+            type: s2
+          - id: obc_acc_mpu_z
+            type: s2
+          - id: obc_uptime_rst
+            type: u4
+          - id: obc_uptime_total
+            type: u4
+          - id: obc_rst_cnt
+            type: u4
+          - id: obc_packet_rec_cnt
+            type: u4
+          - id: obc_suns_temp_yn
+            type: u2
+          - id: obc_suns_temp_yp
+            type: u2
+          - id: obc_suns_temp_xp
+            type: u2
+          - id: obc_suns_temp_xn
+            type: u2
+          - id: obc_suns_temp_zn
+            type: u2
+          - id: obc_suns_irad_yn
+            type: u2
+          - id: obc_suns_irad_yp
+            type: u2
+          - id: obc_suns_irad_xp
+            type: u2
+          - id: obc_suns_irad_xn
+            type: u2
+          - id: obc_suns_irad_zn
+            type: u2
+          - id: gps_rst_cnt
+            type: u4
+          - id: gps_fix_quality
+            type: u1
+          - id: gps_tracked
+            type: u1
+          - id: gps_temp
+            type: s2
+          - id: obc_free_mem
+            type: u2
+          - id: obc_crc
+            type: u2
 
   dnxd:
     seq:
