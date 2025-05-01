@@ -4,6 +4,7 @@ meta:
 # 2024-06-12, DL7NDR - added 5 lines to ax25monitor.ksy to access rpt_instance (array of unknown size)
 # by using feature from @deckbsd: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/merge_requests/346
 # to query repeater callsign(s), its ssid(s) and if hbit(s) is/are set.
+# 2025-05-01, DL7NDR - bugfix to read SSIDs > 7
 doc: |
   :field dest_callsign: ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign
   :field src_callsign: ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign
@@ -90,7 +91,7 @@ types:
         type: u1
     instances:
       ssid:
-        value: (ssid_mask & 0x0f) >> 1
+        value: (ssid_mask & 0x1f) >> 1
       hbit:
         value: (ssid_mask & 0x80) >> 7
 

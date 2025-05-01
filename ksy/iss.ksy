@@ -1,11 +1,15 @@
 ---
 meta:
   id: iss
+# 2025-05-01 DL7NDR - bugfix to read SSIDs > 7 and support for repeater callsigns, its ssids and hbits
 doc: |
   :field dest_callsign: ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign
   :field dest_ssid: ax25_frame.ax25_header.dest_ssid_raw.ssid
   :field src_callsign: ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign
   :field src_ssid: ax25_frame.ax25_header.src_ssid_raw.ssid
+  :field rpt_instance___callsign: ax25_frame.ax25_header.repeater.rpt_instance.___.rpt_callsign_raw.callsign_ror.callsign
+  :field rpt_instance___ssid: ax25_frame.ax25_header.repeater.rpt_instance.___.rpt_ssid_raw.ssid
+  :field rpt_instance___hbit: ax25_frame.ax25_header.repeater.rpt_instance.___.rpt_ssid_raw.hbit
   :field ctl: ax25_frame.ax25_header.ctl
   :field pid: ax25_frame.payload.pid
   :field data_type: ax25_frame.payload.info.data_type
@@ -19,9 +23,6 @@ doc: |
   :field temp: ax25_frame.payload.info.temp
   :field aprs_message: ax25_frame.payload.info.aprs_message
 
-  Attention: `rpt_callsign` cannot be accessed because `rpt_instance` is an
-  array of unknown size at the beginning of the parsing process! Left an
-  example in here.
 
 seq:
   - id: ax25_frame
@@ -90,7 +91,9 @@ types:
         type: u1
     instances:
       ssid:
-        value: (ssid_mask & 0x0f) >> 1
+        value: (ssid_mask & 0x1f) >> 1
+      hbit:
+        value: (ssid_mask & 0x80) >> 7
   i_frame:
     seq:
       - id: pid
