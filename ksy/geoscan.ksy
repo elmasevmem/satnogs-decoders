@@ -5,10 +5,12 @@ meta:
   endian: le
 
 doc: |
-  :field callsign: ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign
+  :field callsign_start_str: ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign_start.callsign_start_str
+  :field callsign_end_str: ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign_end.callsign_end_str
   :field ssid_mask: ax25_frame.ax25_header.dest_ssid_raw.ssid_mask
   :field ssid: ax25_frame.ax25_header.dest_ssid_raw.ssid
-  :field src_callsign_raw_callsign: ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign
+  :field src_callsign_raw_callsign_start_str: ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign_start.callsign_start_str
+  :field src_callsign_raw_callsign_end_str: ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign_end.callsign_end_str
   :field src_ssid_raw_ssid_mask: ax25_frame.ax25_header.src_ssid_raw.ssid_mask
   :field src_ssid_raw_ssid: ax25_frame.ax25_header.src_ssid_raw.ssid
   :field ctl: ax25_frame.ax25_header.ctl
@@ -18,7 +20,7 @@ doc: |
   :field eps_mode: ax25_frame.payload.eps_mode
   :field eps_switch_count: ax25_frame.payload.eps_switch_count
   :field eps_consumption_current: ax25_frame.payload.eps_consumption_current
-  :field eps_system_current: ax25_frame.payload.eps_system_current
+  :field eps_solar_cells_current: ax25_frame.payload.eps_solar_cells_current
   :field eps_cell_voltage_half: ax25_frame.payload.eps_cell_voltage_half
   :field eps_cell_voltage_full: ax25_frame.payload.eps_cell_voltage_full
   :field eps_systems_status: ax25_frame.payload.eps_systems_status
@@ -89,10 +91,28 @@ types:
 
   callsign:
     seq:
-      - id: callsign
+      - id: callsign_start
+        type: callsign_start_raw
+      - id: callsign_end
+        type: callsign_end_raw
+
+  callsign_start_raw:
+    seq:
+      - id: callsign_start_str
         type: str
         encoding: ASCII
-        size: 6
+        size: 2
+        valid:
+          any-of:
+            - '"BE"'
+            - '"RS"'
+
+  callsign_end_raw:
+    seq:
+      - id: callsign_end_str
+        type: str
+        encoding: ASCII
+        size: 4
 
   ssid_mask:
     seq:
@@ -292,4 +312,3 @@ types:
           Number of received QSO
       - id: comm_reserved
         type: u2
-
