@@ -275,6 +275,7 @@ Fetched 45 frames.
 - skCUBE by borispilka & kerel
 - SNUGLITE by DL7NDR
 - SR-0 DemoSat by DL7NDR
+- STARS (CW) by DL7NDR
 - Strand-1 by kerel
 - TARGIT by dillan1
 - TeikyoSat-4 (CW) by DL7NDR
