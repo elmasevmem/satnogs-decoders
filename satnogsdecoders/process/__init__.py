@@ -11,8 +11,9 @@ from .elfin_pp import ElfinPp
 from .hexl import Hexl
 from .scrambler import Scrambler
 from .unhexl import Unhexl
+from .leftjustzero import LeftJustZero
 
 __all__ = [
     'ElfinPp', 'B85encode', 'B85decode', 'Scrambler', 'B64encode', 'B64decode',
-    'Hexl', 'Unhexl'
+    'Hexl', 'Unhexl', 'LeftJustZero'
 ]
