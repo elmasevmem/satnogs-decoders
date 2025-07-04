@@ -10,6 +10,7 @@ class LeftJustZero(object):  # pylint: disable=too-few-public-methods
     """
     LeftJustZero preprocessor class
     """
+
     def __init__(self, length):
         self.length = length
 
