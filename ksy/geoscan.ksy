@@ -5,61 +5,203 @@ meta:
   endian: le
 
 doc: |
-  :field callsign_start_str: ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign_start.callsign_start_str
-  :field callsign_end_str: ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign_end.callsign_end_str
-  :field ssid_mask: ax25_frame.ax25_header.dest_ssid_raw.ssid_mask
-  :field ssid: ax25_frame.ax25_header.dest_ssid_raw.ssid
-  :field src_callsign_raw_callsign_start_str: ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign_start.callsign_start_str
-  :field src_callsign_raw_callsign_end_str: ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign_end.callsign_end_str
-  :field src_ssid_raw_ssid_mask: ax25_frame.ax25_header.src_ssid_raw.ssid_mask
-  :field src_ssid_raw_ssid: ax25_frame.ax25_header.src_ssid_raw.ssid
-  :field ctl: ax25_frame.ax25_header.ctl
-  :field pid: ax25_frame.ax25_header.pid
-  :field beacon_id: ax25_frame.payload.beacon_id
-  :field eps_timestamp: ax25_frame.payload.eps_timestamp
-  :field eps_mode: ax25_frame.payload.eps_mode
-  :field eps_switch_count: ax25_frame.payload.eps_switch_count
-  :field eps_consumption_current: ax25_frame.payload.eps_consumption_current
-  :field eps_solar_cells_current: ax25_frame.payload.eps_solar_cells_current
-  :field eps_cell_voltage_half: ax25_frame.payload.eps_cell_voltage_half
-  :field eps_cell_voltage_full: ax25_frame.payload.eps_cell_voltage_full
-  :field eps_systems_status: ax25_frame.payload.eps_systems_status
-  :field eps_temperature_cell1: ax25_frame.payload.eps_temperature_cell1
-  :field eps_temperature_cell2: ax25_frame.payload.eps_temperature_cell2
-  :field eps_boot_count: ax25_frame.payload.eps_boot_count
-  :field eps_heater_mode: ax25_frame.payload.eps_heater_mode
-  :field eps_reserved: ax25_frame.payload.eps_reserved
-  :field obc_boot_count: ax25_frame.payload.obc_boot_count
-  :field obc_active_status: ax25_frame.payload.obc_active_status
-  :field obc_temperature_pos_x: ax25_frame.payload.obc_temperature_pos_x
-  :field obc_temperature_neg_x: ax25_frame.payload.obc_temperature_neg_x
-  :field obc_temperature_pos_y: ax25_frame.payload.obc_temperature_pos_y
-  :field obc_temperature_neg_y: ax25_frame.payload.obc_temperature_neg_y
-  :field gnss_sat_number: ax25_frame.payload.gnss_sat_number
-  :field adcs_mode: ax25_frame.payload.adcs_mode
-  :field adcs_reserved: ax25_frame.payload.adcs_reserved
-  :field cam_photos_number: ax25_frame.payload.cam_photos_number
-  :field cam_mode: ax25_frame.payload.cam_mode
-  :field cam_reserved: ax25_frame.payload.cam_reserved
-  :field comm_type: ax25_frame.payload.comm_type
-  :field comm_bus_voltage: ax25_frame.payload.comm_bus_voltage
-  :field comm_boot_count: ax25_frame.payload.comm_boot_count
-  :field comm_rssi: ax25_frame.payload.comm_rssi
-  :field comm_rssi_minimal: ax25_frame.payload.comm_rssi_minimal
-  :field comm_received_valid_packets: ax25_frame.payload.comm_received_valid_packets
-  :field comm_received_invalid_packets: ax25_frame.payload.comm_received_invalid_packets
-  :field comm_sent_packets: ax25_frame.payload.comm_sent_packets
-  :field comm_status: ax25_frame.payload.comm_status
-  :field comm_mode: ax25_frame.payload.comm_mode
-  :field comm_temperature: ax25_frame.payload.comm_temperature
-  :field comm_qso_received: ax25_frame.payload.comm_qso_received
-  :field comm_reserved: ax25_frame.payload.comm_reserved
+  :field callsign_start_str: data.ax25_header.dest_callsign_raw.callsign_ror.callsign_start.callsign_start_str
+  :field callsign_end_str: data.ax25_header.dest_callsign_raw.callsign_ror.callsign_end.callsign_end_str
+  :field ssid_mask: data.ax25_header.dest_ssid_raw.ssid_mask
+  :field ssid: data.ax25_header.dest_ssid_raw.ssid
+  :field src_callsign_raw_callsign_start_str: data.ax25_header.src_callsign_raw.callsign_ror.callsign_start.callsign_start_str
+  :field src_callsign_raw_callsign_end_str: data.ax25_header.src_callsign_raw.callsign_ror.callsign_end.callsign_end_str
+  :field src_ssid_raw_ssid_mask: data.ax25_header.src_ssid_raw.ssid_mask
+  :field src_ssid_raw_ssid: data.ax25_header.src_ssid_raw.ssid
+  :field ctl: data.ax25_header.ctl
+  :field pid: data.ax25_header.pid
+  :field beacon_id: data.payload.beacon_id
+  :field eps_timestamp: data.payload.eps_timestamp
+  :field eps_mode: data.payload.eps_mode
+  :field eps_switch_count: data.payload.eps_switch_count
+  :field eps_consumption_current: data.payload.eps_consumption_current
+  :field eps_solar_cells_current: data.payload.eps_solar_cells_current
+  :field eps_cell_voltage_half: data.payload.eps_cell_voltage_half
+  :field eps_cell_voltage_full: data.payload.eps_cell_voltage_full
+  :field eps_systems_status: data.payload.eps_systems_status
+  :field eps_temperature_cell1: data.payload.eps_temperature_cell1
+  :field eps_temperature_cell2: data.payload.eps_temperature_cell2
+  :field eps_boot_count: data.payload.eps_boot_count
+  :field eps_heater_mode: data.payload.eps_heater_mode
+  :field eps_reserved: data.payload.eps_reserved
+  :field obc_boot_count: data.payload.obc_boot_count
+  :field obc_active_status: data.payload.obc_active_status
+  :field obc_temperature_pos_x: data.payload.obc_temperature_pos_x
+  :field obc_temperature_neg_x: data.payload.obc_temperature_neg_x
+  :field obc_temperature_pos_y: data.payload.obc_temperature_pos_y
+  :field obc_temperature_neg_y: data.payload.obc_temperature_neg_y
+  :field gnss_sat_number: data.payload.gnss_sat_number
+  :field adcs_mode: data.payload.adcs_mode
+  :field adcs_reserved: data.payload.adcs_reserved
+  :field cam_photos_number: data.payload.cam_photos_number
+  :field cam_mode: data.payload.cam_mode
+  :field cam_reserved: data.payload.cam_reserved
+  :field comm_type: data.payload.comm_type
+  :field comm_bus_voltage: data.payload.comm_bus_voltage
+  :field comm_boot_count: data.payload.comm_boot_count
+  :field comm_rssi: data.payload.comm_rssi
+  :field comm_rssi_minimal: data.payload.comm_rssi_minimal
+  :field comm_received_valid_packets: data.payload.comm_received_valid_packets
+  :field comm_received_invalid_packets: data.payload.comm_received_invalid_packets
+  :field comm_sent_packets: data.payload.comm_sent_packets
+  :field comm_status: data.payload.comm_status
+  :field comm_mode: data.payload.comm_mode
+  :field comm_temperature: data.payload.comm_temperature
+  :field comm_qso_received: data.payload.comm_qso_received
+  :field comm_reserved: data.payload.comm_reserved
+  :field packet_id: data.data_header.packet_id
+  :field packet_size: data.data_header.packet_size
+  :field packet_info: data.data_header.packet_info
+  :field cmd: data.data_payload.cmd
+  :field gnss_timestamp: data.data_payload.payload.gnss_timestamp
+  :field gnss_x: data.data_payload.payload.gnss_x
+  :field gnss_y: data.data_payload.payload.gnss_y
+  :field gnss_z: data.data_payload.payload.gnss_z
+  :field gnss_v_x: data.data_payload.payload.gnss_v_x
+  :field gnss_v_y: data.data_payload.payload.gnss_v_y
+  :field gnss_v_z: data.data_payload.payload.gnss_v_z
+  :field gnss_value_1: data.data_payload.payload.gnss_value_1
+  :field gnss_value_2: data.data_payload.payload.gnss_value_2
+  :field gnss_value_3: data.data_payload.payload.gnss_value_3
+  :field gnss_value_4: data.data_payload.payload.gnss_value_4
+  :field gnss_value_5: data.data_payload.payload.gnss_value_5
+  :field gnss_value_6: data.data_payload.payload.gnss_value_6
+  :field gnss_value_7: data.data_payload.payload.gnss_value_7
+  :field gnss_value_8: data.data_payload.payload.gnss_value_8
+  :field gnss_value_9: data.data_payload.payload.gnss_value_9
+  :field gnss_value_10: data.data_payload.payload.gnss_value_10
+  :field gnss_value_11: data.data_payload.payload.gnss_value_11
+  :field gnss_value_12: data.data_payload.payload.gnss_value_12
+  :field len: len
+  :field type: type
 
 seq:
-  - id: ax25_frame
-    type: ax25_frame
-    doc-ref: 'https://www.tapr.org/pdf/AX25.2.2.pdf'
+  - id: data
+    type:
+      switch-on: type
+      cases:
+        0x848a: ax25_frame
+        _: data_frame
+
+instances:
+  len:
+    value: _io.size
+  type:
+    type: u2be
+    pos: 0
 types:
+  data_frame:
+    seq:
+      - id: data_header
+        type: data_header
+      - id: data_payload
+        type: data_tlm
+
+  data_header:
+    seq:
+      - id: packet_id
+        type: u2
+      - id: packet_size
+        type: u1
+      - id: packet_info
+        type: u1
+
+  data_tlm:
+    seq:
+      - id: cmd
+        type: u2
+      - id: payload
+        type:
+          switch-on: cmd
+          cases:
+            0x42BD: gnss_tlm_1
+            0x43BD: gnss_tlm_2
+
+  gnss_tlm_1:
+    seq:
+      - id: gnss_timestamp
+        type: u8
+        doc: |
+          Time (POSIX timestamp, ms)
+      - id: gnss_x
+        type: f4
+      - id: gnss_y
+        type: f4
+      - id: gnss_z
+        type: f4
+      - id: gnss_v_x
+        type: f4
+      - id: gnss_v_y
+        type: f4
+      - id: gnss_v_z
+        type: f4
+      - id: gnss_value_1
+        type: f4
+      - id: gnss_value_2
+        type: f4
+      - id: gnss_value_3
+        type: f4
+      - id: gnss_value_4
+        type: f4
+      - id: gnss_value_5
+        type: u1
+      - id: gnss_value_6
+        type: u1
+      - id: gnss_value_7
+        type: u1
+      - id: gnss_value_8
+        type: u1
+      - id: gnss_value_9
+        type: u2
+      - id: gnss_value_10
+        type: f4
+      - id: gnss_value_11
+        type: f4
+      - id: gnss_value_12
+        type: f4
+
+  gnss_tlm_2:
+    seq:
+      - id: gnss_timestamp
+        type: u4
+        doc: |
+          Time (POSIX timestamp, ms)
+      - id: gnss_x
+        type: f4
+      - id: gnss_y
+        type: f4
+      - id: gnss_z
+        type: f4
+      - id: gnss_v_x
+        type: f4
+      - id: gnss_v_y
+        type: f4
+      - id: gnss_v_z
+        type: f4
+      - id: gnss_value_1
+        type: f4
+      - id: gnss_value_2
+        type: f4
+      - id: gnss_value_3
+        type: f4
+      - id: gnss_value_4
+        type: f4
+      - id: gnss_value_5
+        type: f4
+      - id: gnss_value_6
+        type: f4
+      - id: gnss_value_7
+        type: f4
+      - id: gnss_value_8
+        type: u2
+      - id: gnss_value_9
+        type: u8
+
   ax25_frame:
     seq:
       - id: ax25_header

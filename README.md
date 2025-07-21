@@ -250,6 +250,7 @@ Fetched 45 frames.
 - ENSO by deckbsd
 - Entrysat by DL4PD
 - FO-29 by DL7NDR
+- GEOSCAN by R1NAV
 - GRBAlpha by DL7NDR (bugfixed and extended)
 - GRBBeta by DL7NDR
 - GreenCube by K8DP
