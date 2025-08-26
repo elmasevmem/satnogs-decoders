@@ -4,7 +4,8 @@ meta:
   title: RSP-03 GMSK decoder
   endian: le
 doc-ref: "https://rsp03.rymansat.com/assets/pdfs/RSP-03_HK_Beacon_Format(JP)_Rev1R0.pdf"
-  # 2025-08-03, <czh00361 or JS1YOY>
+# 2025-08-03, <czh00361 or JS1YOY>
+
 doc: |
   :field dest_callsign: ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign
   :field src_callsign: ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign
@@ -13,6 +14,7 @@ doc: |
   :field ctl: ax25_frame.ax25_header.ctl
   :field pid: ax25_frame.ax25_header.pid
   :field no001_header: ax25_frame.payload.no001_header
+  #:field no001_header_1: ax25_frame.payload.no001_header_1
   :field no002_time: ax25_frame.payload.no002_time
   :field no003_time: ax25_frame.payload.no003_time
   :field packet_type: ax25_frame.payload.no004_packet_type.packet_type
@@ -31,7 +33,6 @@ doc: |
   :field no011_flag_5: ax25_frame.payload.no004_packet_type.type_check.no011_flag_5
   :field no011_flag_6: ax25_frame.payload.no004_packet_type.type_check.no011_flag_6
   :field no011_flag_7: ax25_frame.payload.no004_packet_type.type_check.no011_flag_7
-
 
   :field no012_uplink_command_reception_count: ax25_frame.payload.no004_packet_type.type_check.no012_uplink_command_reception_count
   :field no013_cobc_temperature_upper_limit_exceed_count: ax25_frame.payload.no004_packet_type.type_check.no013_cobc_temperature_upper_limit_exceed_count
@@ -176,6 +177,7 @@ doc: |
   :field no107_sub_radio_pa_temperature: ax25_frame.payload.no004_packet_type.type_check.no107_sub_radio_pa_temperature
   :field no108_sub_radio_pa_current: ax25_frame.payload.no004_packet_type.type_check.no108_sub_radio_pa_current
   :field no109_sub_radio_mcu_temperature: ax25_frame.payload.no004_packet_type.type_check.no109_sub_radio_mcu_temperature
+
   :field no005_telemetry_id: ax25_frame.payload.no004_packet_type.type_check.no005_telemetry_id
   :field no006_cobc_uptime_: ax25_frame.payload.no004_packet_type.type_check.no006_cobc_uptime_
   :field no007_satellite_system_time: ax25_frame.payload.no004_packet_type.type_check.no007_satellite_system_time
@@ -200,6 +202,7 @@ doc: |
   :field no026_most_recent_command_id_3: ax25_frame.payload.no004_packet_type.type_check.no026_most_recent_command_id_3
   :field no027_most_recent_command_result_3: ax25_frame.payload.no004_packet_type.type_check.no027_most_recent_command_result_3
   :field no028_most_recent_command_result_detail_3: ax25_frame.payload.no004_packet_type.type_check.no028_most_recent_command_result_detail_3
+
   :field no005_telemetry_id: ax25_frame.payload.no004_packet_type.type_check.no005_telemetry_id
   :field no006_cobc_uptime: ax25_frame.payload.no004_packet_type.type_check.no006_cobc_uptime
   :field no007_satellite_system_time: ax25_frame.payload.no004_packet_type.type_check.no007_satellite_system_time
@@ -269,7 +272,83 @@ doc: |
   :field no071_bdot_control_voltage: ax25_frame.payload.no004_packet_type.type_check.no071_bdot_control_voltage
   :field no072_bdot_reference_magnetic_field: ax25_frame.payload.no004_packet_type.type_check.no072_bdot_reference_magnetic_field
 
+
+  # ---------- CW 'G' (ASCII beacon) ----------
+  :field cw_g_no001_Message_Identifier: ax25_frame.no001_message_identifier
+  :field cw_g_no002_Telemetry_Type: ax25_frame.no002_telemetry_type_value
+  :field cw_g_no003_COBC_Boot_Count: ax25_frame.no003_cobc_boot_count_value
+  :field cw_g_no004_COBC_Uptime_seconds: ax25_frame.no004_cobc_uptime_seconds_value
+  :field cw_g_no005_COBC_Temperature_c: ax25_frame.no005_cobc_temperature_degc_value
+  :field cw_g_no006_Satellite_Operation_Mode: ax25_frame.no006_satellite_operation_mode_value
+  :field cw_g_no007_Antenna_Deployment_Status: ax25_frame.no007_antenna_deployment_status_value
+  :field cw_g_no007_AntDep_plusX: ax25_frame.no007_antdep_bit_pos_x
+  :field cw_g_no007_AntDep_minusX: ax25_frame.no007_antdep_bit_neg_x
+  :field cw_g_no007_AntDep_plusY: ax25_frame.no007_antdep_bit_pos_y
+  :field cw_g_no007_AntDep_minusY: ax25_frame.no007_antdep_bit_neg_y
+  :field cw_g_no008_Uplink_Reception_Count: ax25_frame.no008_uplink_reception_count_value
+  :field cw_g_no009_Battery1_V_mV: ax25_frame.no009_battery_1_voltage_mv_value
+  :field cw_g_no010_Battery1_Charging_Current_First_mA: ax25_frame.no010_battery_1_charging_current_first_half_ma_value
+
+  # ---------- CW 'H' (ASCII beacon) ----------
+  :field cw_h_no001_Message_Identifier: ax25_frame.no001_message_identifier
+  :field cw_h_no002_Batt1_Charging_mA_second: ax25_frame.no002_battery_1_charging_current_second_half_ma_value
+  :field cw_h_no003_Batt1_Discharging_mA: ax25_frame.no003_battery_1_discharging_current_ma_value
+  :field cw_h_no004_Batt1_Temp_c: ax25_frame.no004_battery_1_temperature_degc_value
+  :field cw_h_no005_Batt2_V_mV: ax25_frame.no005_battery_2_voltage_mv_value
+  :field cw_h_no006_Batt2_Charging_mA: ax25_frame.no006_battery_2_charging_current_ma_value
+  :field cw_h_no007_Batt2_Discharging_mA: ax25_frame.no007_battery_2_discharging_current_ma_value
+  :field cw_h_no008_Batt2_Temp_c: ax25_frame.no008_battery_2_temperature_degc_value
+  :field cw_h_no009_Subsys_PowerFault_bitmap: ax25_frame.no009_subsystem_power_fault_status_value
+  :field cw_h_no009_NoFault_MOBC: ax25_frame.no009_fault_ok_mobc
+  :field cw_h_no009_NoFault_TOBC_SUB: ax25_frame.no009_fault_ok_tobc_sub
+  :field cw_h_no009_NoFault_RW: ax25_frame.no009_fault_ok_rw
+  :field cw_h_no009_NoFault_ANTH: ax25_frame.no009_fault_ok_anth
+  :field cw_h_no009_NoFault_TOBC_MAIN: ax25_frame.no009_fault_ok_tobc_main
+  :field cw_h_no009_NoFault_MTQ: ax25_frame.no009_fault_ok_mtq
+  :field cw_h_no009_NoFault_AOBC: ax25_frame.no009_fault_ok_aobc
+  :field cw_h_no010_Subsys_OnOff_bitmap: ax25_frame.no010_subsystem_power_onoff_status_value
+  :field cw_h_no010_On_MOBC: ax25_frame.no010_on_mobc
+  :field cw_h_no010_On_AOBC: ax25_frame.no010_on_aobc
+  :field cw_h_no010_On_TOBC_MAIN: ax25_frame.no010_on_tobc_main
+  :field cw_h_no010_On_ANTDEP: ax25_frame.no010_on_antdep
+  :field cw_h_no010_On_RW: ax25_frame.no010_on_rw
+  :field cw_h_no010_On_TOBC_SUB: ax25_frame.no010_on_tobc_sub
+  :field cw_h_no010_On_MTQ: ax25_frame.no010_on_mtq
+  :field cw_h_no011_TOBC_Main_Boot_Count: ax25_frame.no011_tobc_main_boot_count_value
+
+  # ---------- CW 'I' (ASCII beacon) ----------
+  :field cw_i_no001_Message_Identifier: ax25_frame.no001_message_identifier
+  :field cw_i_no002_Main_TOBC_Operating_h: ax25_frame.no002_main_tobc_operating_time_hour_value
+  :field cw_i_no003_Main_TOBC_Reception_Count: ax25_frame.no003_main_tobc_reception_count_value
+  :field cw_i_no004_Sub_TOBC_Boot_Count: ax25_frame.no004_sub_tobc_boot_count_value
+  :field cw_i_no005_Sub_TOBC_Operating_h: ax25_frame.no005_sub_tobc_operating_time_hour_value
+  :field cw_i_no006_Sub_TOBC_Reception_Count: ax25_frame.no006_sub_tobc_reception_count_value
+  :field cw_i_no007_AOBC_Operation_Mode: ax25_frame.no007_aobc_operation_mode_value
+  :field cw_i_no008_ACS_Power_bitmap: ax25_frame.no008_attctrl_power_status_value
+  :field cw_i_no008_On_RW1: ax25_frame.no008_on_rw1
+  :field cw_i_no008_On_RW2: ax25_frame.no008_on_rw2
+  :field cw_i_no008_On_RW3: ax25_frame.no008_on_rw3
+  :field cw_i_no008_On_MTQ1: ax25_frame.no008_on_mtq1
+  :field cw_i_no008_On_MTQ2: ax25_frame.no008_on_mtq2
+  :field cw_i_no008_On_MTQ3: ax25_frame.no008_on_mtq3
+  :field cw_i_no009_X_gyro_mdeg_s: ax25_frame.no009_x_axis_angular_velocity_mdeg_s_s16
+  :field cw_i_no010_Y_gyro_mdeg_s: ax25_frame.no010_y_axis_angular_velocity_mdeg_s_s16
+  :field cw_i_no011_Z_gyro_mdeg_s: ax25_frame.no011_z_axis_angular_velocity_mdeg_s_s16
+  :field cw_i_no012_MOBC_Composition: ax25_frame.no012_composition_status
+  :field cw_i_no012_MOBC_STT: ax25_frame.no012_stt_status
 enums:
+  aobc_operation_mode:       # CW I No.7
+    1: standby
+    2: stabilizing
+    3: pointing
+    4: unloading
+    5: commissioning
+
+  stt_status_cw_i:           # CW I No.12
+    0: stopped
+    1: standby
+    2: calculating
+
   mission_cmd_result:        # Packet2 No.8
     0x00: success
     0xF1: crc_error
@@ -315,10 +394,20 @@ enums:
 
 seq:
   - id: ax25_frame
-    type: ax25_frame
+    type:
+      switch-on: first_tag
+      cases:
+        0x47: cw_g   # 'G'
+        0x48: cw_h   # 'H'
+        0x49: cw_i   # 'I'
+        _: ax25_frame_body
 
+instances:
+  first_tag:
+    pos: 0
+    type: u1
 types:
-  ax25_frame:
+  ax25_frame_body:
     seq:
       - id: ax25_header
         type: ax25_header
@@ -676,67 +765,110 @@ types:
 
     instances:
       # Beacon type:
-      beacon_type: { value: '1' }
-
+      beacon_type:
+        value: '1'
       # --- No.011 flags ---
-      no011_flag_0: { value: ( no011_antenna_deployment_status        & 1) != 0 }
-      no011_flag_1: { value: ((no011_antenna_deployment_status >> 1) & 1) != 0 }
-      no011_flag_2: { value: ((no011_antenna_deployment_status >> 2) & 1) != 0 }
-      no011_flag_3: { value: ((no011_antenna_deployment_status >> 3) & 1) != 0 }
-      no011_flag_4: { value: ((no011_antenna_deployment_status >> 4) & 1) != 0 }
-      no011_flag_5: { value: ((no011_antenna_deployment_status >> 5) & 1) != 0 }
-      no011_flag_6: { value: ((no011_antenna_deployment_status >> 6) & 1) != 0 }
-      no011_flag_7: { value: ((no011_antenna_deployment_status >> 7) & 1) != 0 }
-
+      no011_flag_0:
+        value: ( no011_antenna_deployment_status        & 1) != 0
+      no011_flag_1:
+        value: ((no011_antenna_deployment_status >> 1) & 1) != 0
+      no011_flag_2:
+        value: ((no011_antenna_deployment_status >> 2) & 1) != 0
+      no011_flag_3:
+        value: ((no011_antenna_deployment_status >> 3) & 1) != 0
+      no011_flag_4:
+        value: ((no011_antenna_deployment_status >> 4) & 1) != 0
+      no011_flag_5:
+        value: ((no011_antenna_deployment_status >> 5) & 1) != 0
+      no011_flag_6:
+        value: ((no011_antenna_deployment_status >> 6) & 1) != 0
+      no011_flag_7:
+        value: ((no011_antenna_deployment_status >> 7) & 1) != 0
       # --- No.081 flags ---
-      no081_flag_0: { value: ( no081_equipment_power_anomaly_status        & 1) != 0 }
-      no081_flag_1: { value: ((no081_equipment_power_anomaly_status >> 1) & 1) != 0 }
-      no081_flag_2: { value: ((no081_equipment_power_anomaly_status >> 2) & 1) != 0 }
-      no081_flag_3: { value: ((no081_equipment_power_anomaly_status >> 3) & 1) != 0 }
-      no081_flag_4: { value: ((no081_equipment_power_anomaly_status >> 4) & 1) != 0 }
-      no081_flag_5: { value: ((no081_equipment_power_anomaly_status >> 5) & 1) != 0 }
-      no081_flag_6: { value: ((no081_equipment_power_anomaly_status >> 6) & 1) != 0 }
-      no081_flag_7: { value: ((no081_equipment_power_anomaly_status >> 7) & 1) != 0 }
-
+      no081_flag_0:
+        value: ( no081_equipment_power_anomaly_status        & 1) != 0
+      no081_flag_1:
+        value: ((no081_equipment_power_anomaly_status >> 1) & 1) != 0
+      no081_flag_2:
+        value: ((no081_equipment_power_anomaly_status >> 2) & 1) != 0
+      no081_flag_3:
+        value: ((no081_equipment_power_anomaly_status >> 3) & 1) != 0
+      no081_flag_4:
+        value: ((no081_equipment_power_anomaly_status >> 4) & 1) != 0
+      no081_flag_5:
+        value: ((no081_equipment_power_anomaly_status >> 5) & 1) != 0
+      no081_flag_6:
+        value: ((no081_equipment_power_anomaly_status >> 6) & 1) != 0
+      no081_flag_7:
+        value: ((no081_equipment_power_anomaly_status >> 7) & 1) != 0
       # --- No.082 flags ---
-      no082_flag_0: { value: ( no082_equipment_power_status        & 1) != 0 }
-      no082_flag_1: { value: ((no082_equipment_power_status >> 1) & 1) != 0 }
-      no082_flag_2: { value: ((no082_equipment_power_status >> 2) & 1) != 0 }
-      no082_flag_3: { value: ((no082_equipment_power_status >> 3) & 1) != 0 }
-      no082_flag_4: { value: ((no082_equipment_power_status >> 4) & 1) != 0 }
-      no082_flag_5: { value: ((no082_equipment_power_status >> 5) & 1) != 0 }
-      no082_flag_6: { value: ((no082_equipment_power_status >> 6) & 1) != 0 }
-      no082_flag_7: { value: ((no082_equipment_power_status >> 7) & 1) != 0 }
-
+      no082_flag_0:
+        value: ( no082_equipment_power_status        & 1) != 0
+      no082_flag_1:
+        value: ((no082_equipment_power_status >> 1) & 1) != 0
+      no082_flag_2:
+        value: ((no082_equipment_power_status >> 2) & 1) != 0
+      no082_flag_3:
+        value: ((no082_equipment_power_status >> 3) & 1) != 0
+      no082_flag_4:
+        value: ((no082_equipment_power_status >> 4) & 1) != 0
+      no082_flag_5:
+        value: ((no082_equipment_power_status >> 5) & 1) != 0
+      no082_flag_6:
+        value: ((no082_equipment_power_status >> 6) & 1) != 0
+      no082_flag_7:
+        value: ((no082_equipment_power_status >> 7) & 1) != 0
       # --- No.083 flags ---
-      no083_flag_0: { value: ( no083_mppt_status        & 1) != 0 }
-      no083_flag_1: { value: ((no083_mppt_status >> 1) & 1) != 0 }
-      no083_flag_2: { value: ((no083_mppt_status >> 2) & 1) != 0 }
-      no083_flag_3: { value: ((no083_mppt_status >> 3) & 1) != 0 }
-      no083_flag_4: { value: ((no083_mppt_status >> 4) & 1) != 0 }
-      no083_flag_5: { value: ((no083_mppt_status >> 5) & 1) != 0 }
-      no083_flag_6: { value: ((no083_mppt_status >> 6) & 1) != 0 }
-      no083_flag_7: { value: ((no083_mppt_status >> 7) & 1) != 0 }
-
+      no083_flag_0:
+        value: ( no083_mppt_status        & 1) != 0
+      no083_flag_1:
+        value: ((no083_mppt_status >> 1) & 1) != 0
+      no083_flag_2:
+        value: ((no083_mppt_status >> 2) & 1) != 0
+      no083_flag_3:
+        value: ((no083_mppt_status >> 3) & 1) != 0
+      no083_flag_4:
+        value: ((no083_mppt_status >> 4) & 1) != 0
+      no083_flag_5:
+        value: ((no083_mppt_status >> 5) & 1) != 0
+      no083_flag_6:
+        value: ((no083_mppt_status >> 6) & 1) != 0
+      no083_flag_7:
+        value: ((no083_mppt_status >> 7) & 1) != 0
       # --- No.084 flags ---
-      no084_flag_0: { value: ( no084_battery_chargedischarge_controller_status        & 1) != 0 }
-      no084_flag_1: { value: ((no084_battery_chargedischarge_controller_status >> 1) & 1) != 0 }
-      no084_flag_2: { value: ((no084_battery_chargedischarge_controller_status >> 2) & 1) != 0 }
-      no084_flag_3: { value: ((no084_battery_chargedischarge_controller_status >> 3) & 1) != 0 }
-      no084_flag_4: { value: ((no084_battery_chargedischarge_controller_status >> 4) & 1) != 0 }
-      no084_flag_5: { value: ((no084_battery_chargedischarge_controller_status >> 5) & 1) != 0 }
-      no084_flag_6: { value: ((no084_battery_chargedischarge_controller_status >> 6) & 1) != 0 }
-      no084_flag_7: { value: ((no084_battery_chargedischarge_controller_status >> 7) & 1) != 0 }
-
+      no084_flag_0:
+        value: ( no084_battery_chargedischarge_controller_status        & 1) != 0
+      no084_flag_1:
+        value: ((no084_battery_chargedischarge_controller_status >> 1) & 1) != 0
+      no084_flag_2:
+        value: ((no084_battery_chargedischarge_controller_status >> 2) & 1) != 0
+      no084_flag_3:
+        value: ((no084_battery_chargedischarge_controller_status >> 3) & 1) != 0
+      no084_flag_4:
+        value: ((no084_battery_chargedischarge_controller_status >> 4) & 1) != 0
+      no084_flag_5:
+        value: ((no084_battery_chargedischarge_controller_status >> 5) & 1) != 0
+      no084_flag_6:
+        value: ((no084_battery_chargedischarge_controller_status >> 6) & 1) != 0
+      no084_flag_7:
+        value: ((no084_battery_chargedischarge_controller_status >> 7) & 1) != 0
       # --- No.085 flags ---
-      no085_flag_0: { value: ( no085_internal_equipment_communication_error_status        & 1) != 0 }
-      no085_flag_1: { value: ((no085_internal_equipment_communication_error_status >> 1) & 1) != 0 }
-      no085_flag_2: { value: ((no085_internal_equipment_communication_error_status >> 2) & 1) != 0 }
-      no085_flag_3: { value: ((no085_internal_equipment_communication_error_status >> 3) & 1) != 0 }
-      no085_flag_4: { value: ((no085_internal_equipment_communication_error_status >> 4) & 1) != 0 }
-      no085_flag_5: { value: ((no085_internal_equipment_communication_error_status >> 5) & 1) != 0 }
-      no085_flag_6: { value: ((no085_internal_equipment_communication_error_status >> 6) & 1) != 0 }
-      no085_flag_7: { value: ((no085_internal_equipment_communication_error_status >> 7) & 1) != 0 }    
+      no085_flag_0:
+        value: ( no085_internal_equipment_communication_error_status        & 1) != 0
+      no085_flag_1:
+        value: ((no085_internal_equipment_communication_error_status >> 1) & 1) != 0
+      no085_flag_2:
+        value: ((no085_internal_equipment_communication_error_status >> 2) & 1) != 0
+      no085_flag_3:
+        value: ((no085_internal_equipment_communication_error_status >> 3) & 1) != 0
+      no085_flag_4:
+        value: ((no085_internal_equipment_communication_error_status >> 4) & 1) != 0
+      no085_flag_5:
+        value: ((no085_internal_equipment_communication_error_status >> 5) & 1) != 0
+      no085_flag_6:
+        value: ((no085_internal_equipment_communication_error_status >> 6) & 1) != 0
+      no085_flag_7:
+        value: ((no085_internal_equipment_communication_error_status >> 7) & 1) != 0
 
   packet2:
     seq:
@@ -750,7 +882,7 @@ types:
       type: u8
     - id: no008_mission_command_execution_result
       type: u1
-      enum: mission_cmd_result
+      doc: enum mission_cmd_result
     - id: no009_mission_command_execution_result_details
       type: u2
       enum: mission_cmd_detail
@@ -771,13 +903,13 @@ types:
       enum: stt_status
     - id: no015_right_ascension_last_acquired_by_stt
       doc: deg
-      type: u4
+      type: f4
     - id: no016_declination_last_acquired_by_stt
       doc: deg
-      type: u4
+      type: f4
     - id: no017_roll_angle_last_acquired_by_stt
       doc: deg_s
-      type: u4
+      type: f4
     - id: no018_validity_of_acquired_coordinates
       type: u1
     - id: no019_image_capture_time
@@ -899,7 +1031,7 @@ types:
       doc: ut
       type: f4
     - id: no037_imu1_z_axis_magnetic_field
-      doc: ft
+      doc: ut
       type: f4
     - id: no038_imu1_temperature
       doc: mc
@@ -996,3 +1128,280 @@ types:
     - id: no072_bdot_reference_magnetic_field
       doc: ut
       type: f4
+
+  cw_g:
+    seq:
+      - id: no001_message_identifier
+        type: str
+        size: 1
+        encoding: ASCII
+        valid: '"G"'
+      - id: no002_telemetry_type_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no003_cobc_boot_count_hex
+        type: str
+        size: 4
+        encoding: ASCII
+      - id: no004_cobc_uptime_seconds_hex
+        type: str
+        size: 8
+        encoding: ASCII
+      - id: no005_cobc_temperature_degc_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no006_satellite_operation_mode_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no007_antenna_deployment_status_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no008_uplink_reception_count_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no009_battery_1_voltage_mv_hex
+        type: str
+        size: 4
+        encoding: ASCII
+      - id: no010_battery_1_charging_current_first_half_ma_hex
+        type: str
+        size: 2
+        encoding: ASCII
+
+    instances:
+      no002_telemetry_type_value:
+        value: no002_telemetry_type_hex.to_i(16)
+      no003_cobc_boot_count_value:
+        value: no003_cobc_boot_count_hex.to_i(16)
+      no004_cobc_uptime_seconds_value:
+        value: no004_cobc_uptime_seconds_hex.to_i(16)
+      no005_cobc_temperature_degc_value:
+        value: no005_cobc_temperature_degc_hex.to_i(16)
+      no006_satellite_operation_mode_value:
+        value: no006_satellite_operation_mode_hex.to_i(16)
+      no007_antenna_deployment_status_value:
+        value: no007_antenna_deployment_status_hex.to_i(16)
+      no008_uplink_reception_count_value:
+        value: no008_uplink_reception_count_hex.to_i(16)
+      no009_battery_1_voltage_mv_value:
+        value: no009_battery_1_voltage_mv_hex.to_i(16)
+      no010_battery_1_charging_current_first_half_ma_value:
+        value: no010_battery_1_charging_current_first_half_ma_hex.to_i(16)
+      no007_antdep_bit_pos_x:
+
+        value: (no007_antenna_deployment_status_value & 0x01) != 0
+      no007_antdep_bit_neg_x:
+        value: (no007_antenna_deployment_status_value & 0x02) != 0
+      no007_antdep_bit_pos_y:
+        value: (no007_antenna_deployment_status_value & 0x04) != 0
+      no007_antdep_bit_neg_y:
+        value: (no007_antenna_deployment_status_value & 0x08) != 0
+  cw_h:
+    seq:
+      - id: no001_message_identifier
+        type: str
+        size: 1
+        encoding: ASCII
+        valid: '"H"'
+      - id: no002_battery_1_charging_current_second_half_ma_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no003_battery_1_discharging_current_ma_hex
+        type: str
+        size: 4
+        encoding: ASCII
+      - id: no004_battery_1_temperature_degc_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no005_battery_2_voltage_mv_hex
+        type: str
+        size: 4
+        encoding: ASCII
+      - id: no006_battery_2_charging_current_ma_hex
+        type: str
+        size: 4
+        encoding: ASCII
+      - id: no007_battery_2_discharging_current_ma_hex
+        type: str
+        size: 4
+        encoding: ASCII
+      - id: no008_battery_2_temperature_degc_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no009_subsystem_power_fault_status_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no010_subsystem_power_onoff_status_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no011_tobc_main_boot_count_hex
+        type: str
+        size: 2
+        encoding: ASCII
+
+    instances:
+      no002_battery_1_charging_current_second_half_ma_value:
+        value: no002_battery_1_charging_current_second_half_ma_hex.to_i(16)
+      no003_battery_1_discharging_current_ma_value:
+        value: no003_battery_1_discharging_current_ma_hex.to_i(16)
+      no004_battery_1_temperature_degc_value:
+        value: no004_battery_1_temperature_degc_hex.to_i(16)
+      no005_battery_2_voltage_mv_value:
+        value: no005_battery_2_voltage_mv_hex.to_i(16)
+      no006_battery_2_charging_current_ma_value:
+        value: no006_battery_2_charging_current_ma_hex.to_i(16)
+      no007_battery_2_discharging_current_ma_value:
+        value: no007_battery_2_discharging_current_ma_hex.to_i(16)
+      no008_battery_2_temperature_degc_value:
+        value: no008_battery_2_temperature_degc_hex.to_i(16)
+      no009_subsystem_power_fault_status_value:
+        value: no009_subsystem_power_fault_status_hex.to_i(16)
+      no010_subsystem_power_onoff_status_value:
+        value: no010_subsystem_power_onoff_status_hex.to_i(16)
+      no011_tobc_main_boot_count_value:
+        value: no011_tobc_main_boot_count_hex.to_i(16)
+      no009_fault_ok_mobc:
+
+        value: (no009_subsystem_power_fault_status_value & 0x01) != 0
+      no009_fault_ok_tobc_sub:
+        value: (no009_subsystem_power_fault_status_value & 0x02) != 0
+      no009_fault_ok_rw:
+        value: (no009_subsystem_power_fault_status_value & 0x04) != 0
+      no009_fault_ok_anth:
+        value: (no009_subsystem_power_fault_status_value & 0x08) != 0
+      no009_fault_ok_tobc_main:
+        value: (no009_subsystem_power_fault_status_value & 0x10) != 0
+      no009_fault_ok_mtq:
+        value: (no009_subsystem_power_fault_status_value & 0x20) != 0
+      no009_fault_ok_aobc:
+        value: (no009_subsystem_power_fault_status_value & 0x40) != 0
+      no010_on_mobc:
+
+        value: (no010_subsystem_power_onoff_status_value & 0x40) != 0
+      no010_on_aobc:
+        value: (no010_subsystem_power_onoff_status_value & 0x20) != 0
+      no010_on_tobc_main:
+        value: (no010_subsystem_power_onoff_status_value & 0x10) != 0
+      no010_on_antdep:
+        value: (no010_subsystem_power_onoff_status_value & 0x08) != 0
+      no010_on_rw:
+        value: (no010_subsystem_power_onoff_status_value & 0x04) != 0
+      no010_on_tobc_sub:
+        value: (no010_subsystem_power_onoff_status_value & 0x02) != 0
+      no010_on_mtq:
+        value: (no010_subsystem_power_onoff_status_value & 0x01) != 0
+  cw_i:
+    seq:
+      - id: no001_message_identifier
+        type: str
+        size: 1
+        encoding: ASCII
+        valid: '"I"'
+      - id: no002_main_tobc_operating_time_hour_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no003_main_tobc_reception_count_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no004_sub_tobc_boot_count_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no005_sub_tobc_operating_time_hour_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no006_sub_tobc_reception_count_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no007_aobc_operation_mode_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no008_attctrl_power_status_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no009_x_axis_angular_velocity_mdeg_s_hex
+        type: str
+        size: 4
+        encoding: ASCII
+      - id: no010_y_axis_angular_velocity_mdeg_s_hex
+        type: str
+        size: 4
+        encoding: ASCII
+      - id: no011_z_axis_angular_velocity_mdeg_s_hex
+        type: str
+        size: 4
+        encoding: ASCII
+      - id: no012_mobc_operation_mode_hex
+        type: str
+        size: 2
+        encoding: ASCII
+
+    instances:
+      no002_main_tobc_operating_time_hour_value:
+        value: no002_main_tobc_operating_time_hour_hex.to_i(16)
+      no003_main_tobc_reception_count_value:
+        value: no003_main_tobc_reception_count_hex.to_i(16)
+      no004_sub_tobc_boot_count_value:
+        value: no004_sub_tobc_boot_count_hex.to_i(16)
+      no005_sub_tobc_operating_time_hour_value:
+        value: no005_sub_tobc_operating_time_hour_hex.to_i(16)
+      no006_sub_tobc_reception_count_value:
+        value: no006_sub_tobc_reception_count_hex.to_i(16)
+      no007_aobc_operation_mode_value:
+        value: no007_aobc_operation_mode_hex.to_i(16)
+        enum: aobc_operation_mode
+      no008_attctrl_power_status_value:
+        value: no008_attctrl_power_status_hex.to_i(16)
+      no009_x_axis_angular_velocity_mdeg_s_u16:
+        value: no009_x_axis_angular_velocity_mdeg_s_hex.to_i(16)
+      no010_y_axis_angular_velocity_mdeg_s_u16:
+        value: no010_y_axis_angular_velocity_mdeg_s_hex.to_i(16)
+      no011_z_axis_angular_velocity_mdeg_s_u16:
+        value: no011_z_axis_angular_velocity_mdeg_s_hex.to_i(16)
+      no009_x_axis_angular_velocity_mdeg_s_s16:
+        value: no009_x_axis_angular_velocity_mdeg_s_u16 - ((no009_x_axis_angular_velocity_mdeg_s_u16 & 0x8000) << 1)
+      no010_y_axis_angular_velocity_mdeg_s_s16:
+        value: no010_y_axis_angular_velocity_mdeg_s_u16 - ((no010_y_axis_angular_velocity_mdeg_s_u16 & 0x8000) << 1)
+      no011_z_axis_angular_velocity_mdeg_s_s16:
+        value: no011_z_axis_angular_velocity_mdeg_s_u16 - ((no011_z_axis_angular_velocity_mdeg_s_u16 & 0x8000) << 1)
+      no012_mobc_operation_mode_value:
+        value: no012_mobc_operation_mode_hex.to_i(16)
+      no008_on_rw1:
+        value: (no008_attctrl_power_status_value & 0x01) != 0
+      no008_on_rw2:
+        value: (no008_attctrl_power_status_value & 0x02) != 0
+      no008_on_rw3:
+        value: (no008_attctrl_power_status_value & 0x04) != 0
+      no008_on_mtq1:
+        value: (no008_attctrl_power_status_value & 0x08) != 0
+      no008_on_mtq2:
+        value: (no008_attctrl_power_status_value & 0x10) != 0
+      no008_on_mtq3:
+        value: (no008_attctrl_power_status_value & 0x20) != 0
+      no012_mobc_composition_high_nibble:
+
+        value: (no012_mobc_operation_mode_value >> 4) & 0x0F
+      no012_mobc_stt_low_nibble:
+        value: (no012_mobc_operation_mode_value     ) & 0x0F
+      no012_composition_status:
+        value: no012_mobc_composition_high_nibble
+        enum: composition_status
+      no012_stt_status:
+        value: no012_mobc_stt_low_nibble
+        enum: stt_status_cw_i
