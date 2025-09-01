@@ -179,7 +179,6 @@ doc: |
   :field no108_sub_radio_pa_current: ax25_frame.payload.no004_packet_type.type_check.no108_sub_radio_pa_current
   :field no109_sub_radio_mcu_temperature: ax25_frame.payload.no004_packet_type.type_check.no109_sub_radio_mcu_temperature
 
-
   # :field no005_telemetry_id: ax25_frame.payload.no004_packet_type.type_check.no005_telemetry_id
   :field no006_cobc_uptime_: ax25_frame.payload.no004_packet_type.type_check.no006_cobc_uptime_
   :field no007_satellite_system_time: ax25_frame.payload.no004_packet_type.type_check.no007_satellite_system_time
@@ -204,7 +203,6 @@ doc: |
   :field no026_most_recent_command_id_3: ax25_frame.payload.no004_packet_type.type_check.no026_most_recent_command_id_3
   :field no027_most_recent_command_result_3: ax25_frame.payload.no004_packet_type.type_check.no027_most_recent_command_result_3
   :field no028_most_recent_command_result_detail_3: ax25_frame.payload.no004_packet_type.type_check.no028_most_recent_command_result_detail_3
-
   # :field no005_telemetry_id: ax25_frame.payload.no004_packet_type.type_check.no005_telemetry_id
   :field no006_cobc_uptime: ax25_frame.payload.no004_packet_type.type_check.no006_cobc_uptime
   :field no007_satellite_system_time: ax25_frame.payload.no004_packet_type.type_check.no007_satellite_system_time
@@ -1205,11 +1203,11 @@ types:
         value: (no007_antenna_deployment_status_value & 0x04) != 0
       no007_antdep_bit_neg_y:
         value: (no007_antenna_deployment_status_value & 0x08) != 0
+
       cw_type:
         value: no001_message_identifier
       cw_beacon:
         value: no001_message_identifier+no002_telemetry_type_hex+no003_cobc_boot_count_hex+no004_cobc_uptime_seconds_hex+no005_cobc_temperature_degc_hex+no006_satellite_operation_mode_hex+no007_antenna_deployment_status_hex+no008_uplink_reception_count_hex+no009_battery_1_voltage_mv_hex+no010_battery_1_charging_current_first_half_ma_hex
-
   cw_h:
     seq:
       - id: no001_message_identifier
@@ -1311,7 +1309,6 @@ types:
         value: no001_message_identifier
       cw_beacon:
         value: no001_message_identifier+no002_battery_1_charging_current_second_half_ma_hex+no003_battery_1_discharging_current_ma_hex+no004_battery_1_temperature_degc_hex+no005_battery_2_voltage_mv_hex+no006_battery_2_charging_current_ma_hex+no007_battery_2_discharging_current_ma_hex+no008_battery_2_temperature_degc_hex+no009_subsystem_power_fault_status_hex+no010_subsystem_power_onoff_status_hex+no011_tobc_main_boot_count_hex
-
   cw_i:
     seq:
       - id: no001_message_identifier
@@ -1420,5 +1417,4 @@ types:
         value: no001_message_identifier
       cw_beacon:
         value: no001_message_identifier+no002_main_tobc_operating_time_hour_hex+no003_main_tobc_reception_count_hex+no004_sub_tobc_boot_count_hex+no005_sub_tobc_operating_time_hour_hex+no006_sub_tobc_reception_count_hex+no007_aobc_operation_mode_hex+no008_attctrl_power_status_hex+no009_x_axis_angular_velocity_mdeg_s_hex+no010_y_axis_angular_velocity_mdeg_s_hex+no011_z_axis_angular_velocity_mdeg_s_hex+no012_mobc_operation_mode_hex
-
 
