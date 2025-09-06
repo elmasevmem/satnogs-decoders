@@ -1143,13 +1143,29 @@ types:
         type: str
         size: 2
         encoding: ASCII
-      - id: no003_cobc_boot_count_hex
+      - id: no003_cobc_boot_count_lo_hex
         type: str
-        size: 4
+        size: 2
         encoding: ASCII
-      - id: no004_cobc_uptime_seconds_hex
+      - id: no003_cobc_boot_count_hi_hex
         type: str
-        size: 8
+        size: 2
+        encoding: ASCII
+      - id: no004_cobc_uptime_b0_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no004_cobc_uptime_b1_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no004_cobc_uptime_b2_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no004_cobc_uptime_b3_hex
+        type: str
+        size: 2
         encoding: ASCII
       - id: no005_cobc_temperature_degc_hex
         type: str
@@ -1167,9 +1183,13 @@ types:
         type: str
         size: 2
         encoding: ASCII
-      - id: no009_battery_1_voltage_mv_hex
+      - id: no009_batt1_voltage_lo_hex
         type: str
-        size: 4
+        size: 2
+        encoding: ASCII
+      - id: no009_batt1_voltage_hi_hex
+        type: str
+        size: 2
         encoding: ASCII
       - id: no010_battery_1_charging_current_first_half_ma_hex
         type: str
@@ -1179,10 +1199,12 @@ types:
     instances:
       no002_telemetry_type_value:
         value: no002_telemetry_type_hex.to_i(16)
+      # 16bit: lo + (hi<<8)
       no003_cobc_boot_count_value:
-        value: no003_cobc_boot_count_hex.to_i(16)
+        value: no003_cobc_boot_count_lo_hex.to_i(16) + (no003_cobc_boot_count_hi_hex.to_i(16) << 8)
+      # 32bit: b0 + (b1<<8) + (b2<<16) + (b3<<24)
       no004_cobc_uptime_seconds_value:
-        value: no004_cobc_uptime_seconds_hex.to_i(16)
+        value: no004_cobc_uptime_b0_hex.to_i(16) + (no004_cobc_uptime_b1_hex.to_i(16) << 8) + (no004_cobc_uptime_b2_hex.to_i(16) << 16) + (no004_cobc_uptime_b3_hex.to_i(16) << 24)
       no005_cobc_temperature_degc_value:
         value: no005_cobc_temperature_degc_hex.to_i(16)
       no006_satellite_operation_mode_value:
@@ -1191,23 +1213,25 @@ types:
         value: no007_antenna_deployment_status_hex.to_i(16)
       no008_uplink_reception_count_value:
         value: no008_uplink_reception_count_hex.to_i(16)
+      # 16bit: lo + (hi<<8)
       no009_battery_1_voltage_mv_value:
-        value: no009_battery_1_voltage_mv_hex.to_i(16)
+        value: no009_batt1_voltage_lo_hex.to_i(16) + (no009_batt1_voltage_hi_hex.to_i(16) << 8)
       no010_battery_1_charging_current_first_half_ma_value:
         value: no010_battery_1_charging_current_first_half_ma_hex.to_i(16)
-      no007_antdep_bit_pos_x:
+      no007_antdep_bit_pos_x: 
         value: (no007_antenna_deployment_status_value & 0x01) != 0
-      no007_antdep_bit_neg_x:
+      no007_antdep_bit_neg_x: 
         value: (no007_antenna_deployment_status_value & 0x02) != 0
-      no007_antdep_bit_pos_y:
+      no007_antdep_bit_pos_y: 
         value: (no007_antenna_deployment_status_value & 0x04) != 0
-      no007_antdep_bit_neg_y:
+      no007_antdep_bit_neg_y: 
         value: (no007_antenna_deployment_status_value & 0x08) != 0
 
       cw_type:
         value: no001_message_identifier
       cw_beacon:
-        value: no001_message_identifier+no002_telemetry_type_hex+no003_cobc_boot_count_hex+no004_cobc_uptime_seconds_hex+no005_cobc_temperature_degc_hex+no006_satellite_operation_mode_hex+no007_antenna_deployment_status_hex+no008_uplink_reception_count_hex+no009_battery_1_voltage_mv_hex+no010_battery_1_charging_current_first_half_ma_hex
+        value: no001_message_identifier + no002_telemetry_type_hex + (no003_cobc_boot_count_lo_hex + no003_cobc_boot_count_hi_hex) + (no004_cobc_uptime_b0_hex + no004_cobc_uptime_b1_hex + no004_cobc_uptime_b2_hex + no004_cobc_uptime_b3_hex) + no005_cobc_temperature_degc_hex + no006_satellite_operation_mode_hex + no007_antenna_deployment_status_hex + no008_uplink_reception_count_hex + no009_batt1_voltage_lo_hex + no009_batt1_voltage_hi_hex + no010_battery_1_charging_current_first_half_ma_hex
+
   cw_h:
     seq:
       - id: no001_message_identifier
@@ -1219,26 +1243,51 @@ types:
         type: str
         size: 2
         encoding: ASCII
-      - id: no003_battery_1_discharging_current_ma_hex
+      # 4桁 → lo/hi
+      - id: no003_batt1_discharging_lo_hex
         type: str
-        size: 4
+        size: 2
         encoding: ASCII
+      - id: no003_batt1_discharging_hi_hex
+        type: str
+        size: 2
+        encoding: ASCII
+        
       - id: no004_battery_1_temperature_degc_hex
         type: str
         size: 2
         encoding: ASCII
-      - id: no005_battery_2_voltage_mv_hex
+
+      # 4桁 → lo/hi
+      - id: no005_batt2_voltage_lo_hex
         type: str
-        size: 4
+        size: 2
         encoding: ASCII
-      - id: no006_battery_2_charging_current_ma_hex
+      - id: no005_batt2_voltage_hi_hex
         type: str
-        size: 4
+        size: 2
         encoding: ASCII
-      - id: no007_battery_2_discharging_current_ma_hex
+
+      # 4桁 → lo/hi
+      - id: no006_batt2_charging_lo_hex
         type: str
-        size: 4
+        size: 2
         encoding: ASCII
+      - id: no006_batt2_charging_hi_hex
+        type: str
+        size: 2
+        encoding: ASCII
+
+      # 4桁 → lo/hi
+      - id: no007_batt2_discharging_lo_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no007_batt2_discharging_hi_hex
+        type: str
+        size: 2
+        encoding: ASCII
+
       - id: no008_battery_2_temperature_degc_hex
         type: str
         size: 2
@@ -1260,15 +1309,15 @@ types:
       no002_battery_1_charging_current_second_half_ma_value:
         value: no002_battery_1_charging_current_second_half_ma_hex.to_i(16)
       no003_battery_1_discharging_current_ma_value:
-        value: no003_battery_1_discharging_current_ma_hex.to_i(16)
+        value: no003_batt1_discharging_lo_hex.to_i(16) + (no003_batt1_discharging_hi_hex.to_i(16) << 8)
       no004_battery_1_temperature_degc_value:
         value: no004_battery_1_temperature_degc_hex.to_i(16)
       no005_battery_2_voltage_mv_value:
-        value: no005_battery_2_voltage_mv_hex.to_i(16)
+        value: no005_batt2_voltage_lo_hex.to_i(16) + (no005_batt2_voltage_hi_hex.to_i(16) << 8)
       no006_battery_2_charging_current_ma_value:
-        value: no006_battery_2_charging_current_ma_hex.to_i(16)
+        value: no006_batt2_charging_lo_hex.to_i(16) + (no006_batt2_charging_hi_hex.to_i(16) << 8)
       no007_battery_2_discharging_current_ma_value:
-        value: no007_battery_2_discharging_current_ma_hex.to_i(16)
+        value: no007_batt2_discharging_lo_hex.to_i(16) + (no007_batt2_discharging_hi_hex.to_i(16) << 8)
       no008_battery_2_temperature_degc_value:
         value: no008_battery_2_temperature_degc_hex.to_i(16)
       no009_subsystem_power_fault_status_value:
@@ -1277,38 +1326,41 @@ types:
         value: no010_subsystem_power_onoff_status_hex.to_i(16)
       no011_tobc_main_boot_count_value:
         value: no011_tobc_main_boot_count_hex.to_i(16)
-      no009_fault_ok_mobc:
+
+      no009_fault_ok_mobc: 
         value: (no009_subsystem_power_fault_status_value & 0x01) != 0
-      no009_fault_ok_tobc_sub:
+      no009_fault_ok_tobc_sub: 
         value: (no009_subsystem_power_fault_status_value & 0x02) != 0
-      no009_fault_ok_rw:
+      no009_fault_ok_rw: 
         value: (no009_subsystem_power_fault_status_value & 0x04) != 0
-      no009_fault_ok_anth:
+      no009_fault_ok_anth: 
         value: (no009_subsystem_power_fault_status_value & 0x08) != 0
-      no009_fault_ok_tobc_main:
+      no009_fault_ok_tobc_main: 
         value: (no009_subsystem_power_fault_status_value & 0x10) != 0
-      no009_fault_ok_mtq:
+      no009_fault_ok_mtq: 
         value: (no009_subsystem_power_fault_status_value & 0x20) != 0
-      no009_fault_ok_aobc:
+      no009_fault_ok_aobc: 
         value: (no009_subsystem_power_fault_status_value & 0x40) != 0
-      no010_on_mobc:
+
+      no010_on_mobc: 
         value: (no010_subsystem_power_onoff_status_value & 0x40) != 0
       no010_on_aobc:
         value: (no010_subsystem_power_onoff_status_value & 0x20) != 0
-      no010_on_tobc_main:
+      no010_on_tobc_main: 
         value: (no010_subsystem_power_onoff_status_value & 0x10) != 0
-      no010_on_antdep:
+      no010_on_antdep: 
         value: (no010_subsystem_power_onoff_status_value & 0x08) != 0
-      no010_on_rw:
+      no010_on_rw: 
         value: (no010_subsystem_power_onoff_status_value & 0x04) != 0
-      no010_on_tobc_sub:
+      no010_on_tobc_sub: 
         value: (no010_subsystem_power_onoff_status_value & 0x02) != 0
-      no010_on_mtq:
+      no010_on_mtq: 
         value: (no010_subsystem_power_onoff_status_value & 0x01) != 0
+
       cw_type:
         value: no001_message_identifier
       cw_beacon:
-        value: no001_message_identifier+no002_battery_1_charging_current_second_half_ma_hex+no003_battery_1_discharging_current_ma_hex+no004_battery_1_temperature_degc_hex+no005_battery_2_voltage_mv_hex+no006_battery_2_charging_current_ma_hex+no007_battery_2_discharging_current_ma_hex+no008_battery_2_temperature_degc_hex+no009_subsystem_power_fault_status_hex+no010_subsystem_power_onoff_status_hex+no011_tobc_main_boot_count_hex
+        value: no001_message_identifier+no002_battery_1_charging_current_second_half_ma_hex + (no003_batt1_discharging_lo_hex + no003_batt1_discharging_hi_hex) + no004_battery_1_temperature_degc_hex + (no005_batt2_voltage_lo_hex + no005_batt2_voltage_hi_hex) + (no006_batt2_charging_lo_hex + no006_batt2_charging_hi_hex) +(no007_batt2_discharging_lo_hex + no007_batt2_discharging_hi_hex) + no008_battery_2_temperature_degc_hex + no009_subsystem_power_fault_status_hex + no010_subsystem_power_onoff_status_hex + no011_tobc_main_boot_count_hex
   cw_i:
     seq:
       - id: no001_message_identifier
@@ -1344,18 +1396,35 @@ types:
         type: str
         size: 2
         encoding: ASCII
-      - id: no009_x_axis_angular_velocity_mdeg_s_hex
+
+      # 角速度（各4桁）→ lo/hi
+      - id: no009_x_gyro_lo_hex
         type: str
-        size: 4
+        size: 2
         encoding: ASCII
-      - id: no010_y_axis_angular_velocity_mdeg_s_hex
+      - id: no009_x_gyro_hi_hex
         type: str
-        size: 4
+        size: 2
         encoding: ASCII
-      - id: no011_z_axis_angular_velocity_mdeg_s_hex
+
+      - id: no010_y_gyro_lo_hex
         type: str
-        size: 4
+        size: 2
         encoding: ASCII
+      - id: no010_y_gyro_hi_hex
+        type: str
+        size: 2
+        encoding: ASCII
+
+      - id: no011_z_gyro_lo_hex
+        type: str
+        size: 2
+        encoding: ASCII
+      - id: no011_z_gyro_hi_hex
+        type: str
+        size: 2
+        encoding: ASCII
+
       - id: no012_mobc_operation_mode_hex
         type: str
         size: 2
@@ -1377,18 +1446,20 @@ types:
         enum: aobc_operation_mode
       no008_attctrl_power_status_value:
         value: no008_attctrl_power_status_hex.to_i(16)
+
+    # 16bit → 符号付き化（2の補数）
       no009_x_axis_angular_velocity_mdeg_s_u16:
-        value: no009_x_axis_angular_velocity_mdeg_s_hex.to_i(16)
-      no010_y_axis_angular_velocity_mdeg_s_u16:
-        value: no010_y_axis_angular_velocity_mdeg_s_hex.to_i(16)
-      no011_z_axis_angular_velocity_mdeg_s_u16:
-        value: no011_z_axis_angular_velocity_mdeg_s_hex.to_i(16)
+        value: no009_x_gyro_lo_hex.to_i(16) + (no009_x_gyro_hi_hex.to_i(16) << 8)
       no009_x_axis_angular_velocity_mdeg_s_s16:
-        value: no009_x_axis_angular_velocity_mdeg_s_u16 - ((no009_x_axis_angular_velocity_mdeg_s_u16 & 0x8000) << 1)
+        value: '(no009_x_axis_angular_velocity_mdeg_s_u16 > 0x7FFF) ? (no009_x_axis_angular_velocity_mdeg_s_u16 - 0x10000) : no009_x_axis_angular_velocity_mdeg_s_u16'
+      no010_y_axis_angular_velocity_mdeg_s_u16:
+        value: no010_y_gyro_lo_hex.to_i(16) + (no010_y_gyro_hi_hex.to_i(16) << 8)
       no010_y_axis_angular_velocity_mdeg_s_s16:
-        value: no010_y_axis_angular_velocity_mdeg_s_u16 - ((no010_y_axis_angular_velocity_mdeg_s_u16 & 0x8000) << 1)
+        value: '(no010_y_axis_angular_velocity_mdeg_s_u16 > 0x7FFF) ? (no010_y_axis_angular_velocity_mdeg_s_u16 - 0x10000) : no010_y_axis_angular_velocity_mdeg_s_u16'
+      no011_z_axis_angular_velocity_mdeg_s_u16:
+        value: no011_z_gyro_lo_hex.to_i(16) + (no011_z_gyro_hi_hex.to_i(16) << 8)
       no011_z_axis_angular_velocity_mdeg_s_s16:
-        value: no011_z_axis_angular_velocity_mdeg_s_u16 - ((no011_z_axis_angular_velocity_mdeg_s_u16 & 0x8000) << 1)
+        value: '(no011_z_axis_angular_velocity_mdeg_s_u16 > 0x7FFF) ? (no011_z_axis_angular_velocity_mdeg_s_u16 - 0x10000) : no011_z_axis_angular_velocity_mdeg_s_u16'
       no012_mobc_operation_mode_value:
         value: no012_mobc_operation_mode_hex.to_i(16)
       no008_on_rw1:
@@ -1416,5 +1487,4 @@ types:
       cw_type:
         value: no001_message_identifier
       cw_beacon:
-        value: no001_message_identifier+no002_main_tobc_operating_time_hour_hex+no003_main_tobc_reception_count_hex+no004_sub_tobc_boot_count_hex+no005_sub_tobc_operating_time_hour_hex+no006_sub_tobc_reception_count_hex+no007_aobc_operation_mode_hex+no008_attctrl_power_status_hex+no009_x_axis_angular_velocity_mdeg_s_hex+no010_y_axis_angular_velocity_mdeg_s_hex+no011_z_axis_angular_velocity_mdeg_s_hex+no012_mobc_operation_mode_hex
-
+        value: no001_message_identifier + no002_main_tobc_operating_time_hour_hex + no003_main_tobc_reception_count_hex + no004_sub_tobc_boot_count_hex +no005_sub_tobc_operating_time_hour_hex + no006_sub_tobc_reception_count_hex + no007_aobc_operation_mode_hex + no008_attctrl_power_status_hex + no009_x_gyro_lo_hex+no009_x_gyro_hi_hex + no010_y_gyro_lo_hex+no010_y_gyro_hi_hex + no011_z_gyro_lo_hex+no011_z_gyro_hi_hex + no012_mobc_operation_mode_hex
