@@ -15,7 +15,7 @@ doc: |
   :field ctl: ax25_frame.ax25_header.ctl
   :field pid: ax25_frame.ax25_header.pid
   :field no001_header: ax25_frame.payload.no001_header
-  #:field no001_header_1: ax25_frame.payload.no001_header_1
+
   :field no002_time: ax25_frame.payload.no002_time
   :field no003_time: ax25_frame.payload.no003_time
   :field packet_type: ax25_frame.payload.no004_packet_type.packet_type
@@ -179,7 +179,6 @@ doc: |
   :field no108_sub_radio_pa_current: ax25_frame.payload.no004_packet_type.type_check.no108_sub_radio_pa_current
   :field no109_sub_radio_mcu_temperature: ax25_frame.payload.no004_packet_type.type_check.no109_sub_radio_mcu_temperature
 
-  # :field no005_telemetry_id: ax25_frame.payload.no004_packet_type.type_check.no005_telemetry_id
   :field no006_cobc_uptime_: ax25_frame.payload.no004_packet_type.type_check.no006_cobc_uptime_
   :field no007_satellite_system_time: ax25_frame.payload.no004_packet_type.type_check.no007_satellite_system_time
   :field no008_mission_command_execution_result: ax25_frame.payload.no004_packet_type.type_check.no008_mission_command_execution_result
@@ -203,7 +202,7 @@ doc: |
   :field no026_most_recent_command_id_3: ax25_frame.payload.no004_packet_type.type_check.no026_most_recent_command_id_3
   :field no027_most_recent_command_result_3: ax25_frame.payload.no004_packet_type.type_check.no027_most_recent_command_result_3
   :field no028_most_recent_command_result_detail_3: ax25_frame.payload.no004_packet_type.type_check.no028_most_recent_command_result_detail_3
-  # :field no005_telemetry_id: ax25_frame.payload.no004_packet_type.type_check.no005_telemetry_id
+
   :field no006_cobc_uptime: ax25_frame.payload.no004_packet_type.type_check.no006_cobc_uptime
   :field no007_satellite_system_time: ax25_frame.payload.no004_packet_type.type_check.no007_satellite_system_time
   :field no008_telemetry_type: ax25_frame.payload.no004_packet_type.type_check.no008_telemetry_type
@@ -275,9 +274,10 @@ doc: |
   # CW-related fields for Grafana/InfluxDB export
   :field cw_beacon: ax25_frame.cw_beacon
   :field cw_type: ax25_frame.cw_type
+  :field cw_no001_Message_Identifier: ax25_frame.no001_message_identifier
 
   # ---------- CW 'G' (ASCII beacon) ----------
-  :field cw_g_no001_Message_Identifier: ax25_frame.no001_message_identifier
+
   :field cw_g_no002_Telemetry_Type: ax25_frame.no002_telemetry_type_value
   :field cw_g_no003_COBC_Boot_Count: ax25_frame.no003_cobc_boot_count_value
   :field cw_g_no004_COBC_Uptime_seconds: ax25_frame.no004_cobc_uptime_seconds_value
@@ -293,7 +293,7 @@ doc: |
   :field cw_g_no010_Battery1_Charging_Current_First_mA: ax25_frame.no010_battery_1_charging_current_first_half_ma_value
 
   # ---------- CW 'H' (ASCII beacon) ----------
-  :field cw_h_no001_Message_Identifier: ax25_frame.no001_message_identifier
+
   :field cw_h_no002_Batt1_Charging_mA_second: ax25_frame.no002_battery_1_charging_current_second_half_ma_value
   :field cw_h_no003_Batt1_Discharging_mA: ax25_frame.no003_battery_1_discharging_current_ma_value
   :field cw_h_no004_Batt1_Temp_c: ax25_frame.no004_battery_1_temperature_degc_value
@@ -320,7 +320,7 @@ doc: |
   :field cw_h_no011_TOBC_Main_Boot_Count: ax25_frame.no011_tobc_main_boot_count_value
 
   # ---------- CW 'I' (ASCII beacon) ----------
-  :field cw_i_no001_Message_Identifier: ax25_frame.no001_message_identifier
+
   :field cw_i_no002_Main_TOBC_Operating_h: ax25_frame.no002_main_tobc_operating_time_hour_value
   :field cw_i_no003_Main_TOBC_Reception_Count: ax25_frame.no003_main_tobc_reception_count_value
   :field cw_i_no004_Sub_TOBC_Boot_Count: ax25_frame.no004_sub_tobc_boot_count_value
@@ -789,7 +789,7 @@ types:
         value: ((no011_antenna_deployment_status >> 7) & 1) != 0
       # --- No.081 flags ---
       no081_flag_0:
-        value: ( no081_equipment_power_anomaly_status        & 1) != 0
+        value: ( no081_equipment_power_anomaly_status & 1) != 0
       no081_flag_1:
         value: ((no081_equipment_power_anomaly_status >> 1) & 1) != 0
       no081_flag_2:
@@ -806,7 +806,7 @@ types:
         value: ((no081_equipment_power_anomaly_status >> 7) & 1) != 0
       # --- No.082 flags ---
       no082_flag_0:
-        value: ( no082_equipment_power_status        & 1) != 0
+        value: ( no082_equipment_power_status & 1) != 0
       no082_flag_1:
         value: ((no082_equipment_power_status >> 1) & 1) != 0
       no082_flag_2:
@@ -823,7 +823,7 @@ types:
         value: ((no082_equipment_power_status >> 7) & 1) != 0
       # --- No.083 flags ---
       no083_flag_0:
-        value: ( no083_mppt_status        & 1) != 0
+        value: ( no083_mppt_status & 1) != 0
       no083_flag_1:
         value: ((no083_mppt_status >> 1) & 1) != 0
       no083_flag_2:
@@ -840,7 +840,7 @@ types:
         value: ((no083_mppt_status >> 7) & 1) != 0
       # --- No.084 flags ---
       no084_flag_0:
-        value: ( no084_battery_chargedischarge_controller_status        & 1) != 0
+        value: ( no084_battery_chargedischarge_controller_status & 1) != 0
       no084_flag_1:
         value: ((no084_battery_chargedischarge_controller_status >> 1) & 1) != 0
       no084_flag_2:
@@ -857,7 +857,7 @@ types:
         value: ((no084_battery_chargedischarge_controller_status >> 7) & 1) != 0
       # --- No.085 flags ---
       no085_flag_0:
-        value: ( no085_internal_equipment_communication_error_status        & 1) != 0
+        value: ( no085_internal_equipment_communication_error_status & 1) != 0
       no085_flag_1:
         value: ((no085_internal_equipment_communication_error_status >> 1) & 1) != 0
       no085_flag_2:
@@ -1230,7 +1230,7 @@ types:
       cw_type:
         value: no001_message_identifier
       cw_beacon:
-        value: no001_message_identifier + no002_telemetry_type_hex + (no003_cobc_boot_count_lo_hex + no003_cobc_boot_count_hi_hex) + (no004_cobc_uptime_b0_hex + no004_cobc_uptime_b1_hex + no004_cobc_uptime_b2_hex + no004_cobc_uptime_b3_hex) + no005_cobc_temperature_degc_hex + no006_satellite_operation_mode_hex + no007_antenna_deployment_status_hex + no008_uplink_reception_count_hex + no009_batt1_voltage_lo_hex + no009_batt1_voltage_hi_hex + no010_battery_1_charging_current_first_half_ma_hex
+        value: no001_message_identifier + no002_telemetry_type_hex + no003_cobc_boot_count_lo_hex + no003_cobc_boot_count_hi_hex + no004_cobc_uptime_b0_hex + no004_cobc_uptime_b1_hex + no004_cobc_uptime_b2_hex + no004_cobc_uptime_b3_hex + no005_cobc_temperature_degc_hex + no006_satellite_operation_mode_hex + no007_antenna_deployment_status_hex + no008_uplink_reception_count_hex + no009_batt1_voltage_lo_hex + no009_batt1_voltage_hi_hex + no010_battery_1_charging_current_first_half_ma_hex
 
   cw_h:
     seq:
@@ -1243,7 +1243,7 @@ types:
         type: str
         size: 2
         encoding: ASCII
-      # 4桁 → lo/hi
+      # 2bytes->lo/hi
       - id: no003_batt1_discharging_lo_hex
         type: str
         size: 2
@@ -1258,7 +1258,7 @@ types:
         size: 2
         encoding: ASCII
 
-      # 4桁 → lo/hi
+      # 2bytes->lo/hi
       - id: no005_batt2_voltage_lo_hex
         type: str
         size: 2
@@ -1268,7 +1268,7 @@ types:
         size: 2
         encoding: ASCII
 
-      # 4桁 → lo/hi
+      # 2bytes->lo/hi
       - id: no006_batt2_charging_lo_hex
         type: str
         size: 2
@@ -1278,7 +1278,7 @@ types:
         size: 2
         encoding: ASCII
 
-      # 4桁 → lo/hi
+      # 2bytes->lo/hi
       - id: no007_batt2_discharging_lo_hex
         type: str
         size: 2
@@ -1360,7 +1360,7 @@ types:
       cw_type:
         value: no001_message_identifier
       cw_beacon:
-        value: no001_message_identifier+no002_battery_1_charging_current_second_half_ma_hex + (no003_batt1_discharging_lo_hex + no003_batt1_discharging_hi_hex) + no004_battery_1_temperature_degc_hex + (no005_batt2_voltage_lo_hex + no005_batt2_voltage_hi_hex) + (no006_batt2_charging_lo_hex + no006_batt2_charging_hi_hex) +(no007_batt2_discharging_lo_hex + no007_batt2_discharging_hi_hex) + no008_battery_2_temperature_degc_hex + no009_subsystem_power_fault_status_hex + no010_subsystem_power_onoff_status_hex + no011_tobc_main_boot_count_hex
+        value: no001_message_identifier+no002_battery_1_charging_current_second_half_ma_hex + no003_batt1_discharging_lo_hex + no003_batt1_discharging_hi_hex + no004_battery_1_temperature_degc_hex + no005_batt2_voltage_lo_hex + no005_batt2_voltage_hi_hex + no006_batt2_charging_lo_hex + no006_batt2_charging_hi_hex + no007_batt2_discharging_lo_hex + no007_batt2_discharging_hi_hex + no008_battery_2_temperature_degc_hex + no009_subsystem_power_fault_status_hex + no010_subsystem_power_onoff_status_hex + no011_tobc_main_boot_count_hex
   cw_i:
     seq:
       - id: no001_message_identifier
@@ -1397,7 +1397,7 @@ types:
         size: 2
         encoding: ASCII
 
-      # 角速度（各4桁）→ lo/hi
+      # deg/s->lo/hi
       - id: no009_x_gyro_lo_hex
         type: str
         size: 2
@@ -1447,7 +1447,7 @@ types:
       no008_attctrl_power_status_value:
         value: no008_attctrl_power_status_hex.to_i(16)
 
-    # 16bit → 符号付き化（2の補数）
+    # 16bitu16->s16
       no009_x_axis_angular_velocity_mdeg_s_u16:
         value: no009_x_gyro_lo_hex.to_i(16) + (no009_x_gyro_hi_hex.to_i(16) << 8)
       no009_x_axis_angular_velocity_mdeg_s_s16:
@@ -1487,4 +1487,4 @@ types:
       cw_type:
         value: no001_message_identifier
       cw_beacon:
-        value: no001_message_identifier + no002_main_tobc_operating_time_hour_hex + no003_main_tobc_reception_count_hex + no004_sub_tobc_boot_count_hex +no005_sub_tobc_operating_time_hour_hex + no006_sub_tobc_reception_count_hex + no007_aobc_operation_mode_hex + no008_attctrl_power_status_hex + no009_x_gyro_lo_hex+no009_x_gyro_hi_hex + no010_y_gyro_lo_hex+no010_y_gyro_hi_hex + no011_z_gyro_lo_hex+no011_z_gyro_hi_hex + no012_mobc_operation_mode_hex
+        value: no001_message_identifier + no002_main_tobc_operating_time_hour_hex + no003_main_tobc_reception_count_hex + no004_sub_tobc_boot_count_hex + no005_sub_tobc_operating_time_hour_hex + no006_sub_tobc_reception_count_hex + no007_aobc_operation_mode_hex + no008_attctrl_power_status_hex + no009_x_gyro_lo_hex+no009_x_gyro_hi_hex + no010_y_gyro_lo_hex+no010_y_gyro_hi_hex + no011_z_gyro_lo_hex+no011_z_gyro_hi_hex + no012_mobc_operation_mode_hex
