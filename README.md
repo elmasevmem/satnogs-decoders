@@ -251,6 +251,7 @@ Fetched 45 frames.
 - Entrysat by DL4PD
 - FO-29 by DL7NDR
 - GEOSCAN by R1NAV
+- GHS-01 (CW) by DL7NDR
 - GRBAlpha by DL7NDR (bugfixed and extended)
 - GRBBeta by DL7NDR
 - GreenCube by K8DP
