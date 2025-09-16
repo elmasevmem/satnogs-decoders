@@ -246,6 +246,7 @@ Fetched 45 frames.
 - CubeBel-1 by DL4PD
 - CubeBel-2 by mixaill
 - Delfi N3xt by pierros
+- Dragonfly (BIRDS-X) by DL7NDR
 - Elfin-A & -B by DL4PD
 - ENSO by deckbsd
 - Entrysat by DL4PD
