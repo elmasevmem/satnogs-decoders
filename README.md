@@ -234,6 +234,7 @@ Fetched 45 frames.
 - ASU PHOENIX by DL4PD & deckbsd
 - AMSAT FOX DUV by DL4PD
 - AX.25 frame decoder by DL4PD
+- BOTAN decoder by DL7NDR
 - CAS-4A & CAS-4B by cshields
 - CASAA-Sat decoder by DL7NDR
 - CHOMPTT by DL4PD
