@@ -4,7 +4,7 @@ meta:
   title: RSP-03 GMSK decoder
   endian: le
 doc-ref: "https://rsp03.rymansat.com/assets/pdfs/RSP-03_HK_Beacon_Format(JP)_Rev1R0.pdf"
-# 2025-08-03, <czh00361 or JS1YOY>
+# 2025-08-03, <czh00361 or JS1YOY>, 2025-10-13 DL7NDR Update for type: f4 problem
 
 doc: |
   ## GMSK AX.25(w/G3RUH SatNOGS Default set)
@@ -904,13 +904,13 @@ types:
     - id: no014_stt_status
       type: u1
       enum: stt_status
-    - id: no015_right_ascension_last_acquired_by_stt
+    - id: no015_right_ascension_last_acquired_by_stt_f4check
       doc: deg
       type: f4
-    - id: no016_declination_last_acquired_by_stt
+    - id: no016_declination_last_acquired_by_stt_f4check
       doc: deg
       type: f4
-    - id: no017_roll_angle_last_acquired_by_stt
+    - id: no017_roll_angle_last_acquired_by_stt_f4check
       doc: deg_s
       type: f4
     - id: no018_validity_of_acquired_coordinates
@@ -942,6 +942,19 @@ types:
     - id: no028_most_recent_command_result_detail_3
       type: u2
       enum: mission_cmd_detail
+
+    instances:
+       no015_right_ascension_last_acquired_by_stt:
+         if: no015_right_ascension_last_acquired_by_stt_f4check != 0xffffffff
+         value: no015_right_ascension_last_acquired_by_stt_f4check
+
+       no016_declination_last_acquired_by_stt:
+         if: no016_declination_last_acquired_by_stt_f4check != 0xffffffff
+         value: no016_declination_last_acquired_by_stt_f4check
+
+       no017_roll_angle_last_acquired_by_stt:
+         if: no017_roll_angle_last_acquired_by_stt_f4check != 0xffffffff
+         value: no017_roll_angle_last_acquired_by_stt_f4check
 
   packet3:
     seq:
@@ -1009,118 +1022,118 @@ types:
       type: s4
     - id: no028_z_axis_mtq_status
       type: u1
-    - id: no029_imu1_x_axis_acceleration
+    - id: no029_imu1_x_axis_acceleration_f4check
       doc: g
       type: f4
-    - id: no030_imu1_y_axis_acceleration
+    - id: no030_imu1_y_axis_acceleration_f4check
       doc: g
       type: f4
-    - id: no031_imu1_z_axis_acceleration
+    - id: no031_imu1_z_axis_acceleration_f4check
       doc: g
       type: f4
-    - id: no032_imu1_x_axis_angular_velocity
+    - id: no032_imu1_x_axis_angular_velocity_f4check
       doc: mdeg/s
       type: f4
-    - id: no033_imu1_y_axis_angular_velocity
+    - id: no033_imu1_y_axis_angular_velocity_f4check
       doc: mdeg/s
       type: f4
-    - id: no034_imu1_z_axis_angular_velocity
+    - id: no034_imu1_z_axis_angular_velocity_f4check
       doc: mdeg/s
       type: f4
-    - id: no035_imu1_x_axis_magnetic_field
+    - id: no035_imu1_x_axis_magnetic_field_f4check
       doc: ut
       type: f4
-    - id: no036_imu1_y_axis_magnetic_field
+    - id: no036_imu1_y_axis_magnetic_field_f4check
       doc: ut
       type: f4
-    - id: no037_imu1_z_axis_magnetic_field
+    - id: no037_imu1_z_axis_magnetic_field_f4check
       doc: ut
       type: f4
-    - id: no038_imu1_temperature
+    - id: no038_imu1_temperature_f4check
       doc: mc
       type: f4
     - id: no039_imu1_status
       type: u1
-    - id: no040_imu2_x_axis_acceleration
+    - id: no040_imu2_x_axis_acceleration_f4check
       doc: g
       type: f4
-    - id: no041_imu2_y_axis_acceleration
+    - id: no041_imu2_y_axis_acceleration_f4check
       doc: g
       type: f4
-    - id: no042_imu2_z_axis_acceleration
+    - id: no042_imu2_z_axis_acceleration_f4check
       doc: g
       type: f4
-    - id: no043_imu2_x_axis_angular_velocity
+    - id: no043_imu2_x_axis_angular_velocity_f4check
       doc: mdeg/s
       type: f4
-    - id: no044_imu2_y_axis_angular_velocity
+    - id: no044_imu2_y_axis_angular_velocity_f4check
       doc: mdeg/s
       type: f4
-    - id: no045_imu2_z_axis_angular_velocity
+    - id: no045_imu2_z_axis_angular_velocity_f4check
       doc: mdeg/s
       type: f4
-    - id: no046_imu2_x_axis_magnetic_field
+    - id: no046_imu2_x_axis_magnetic_field_f4check
       doc: ut
       type: f4
-    - id: no047_imu2_y_axis_magnetic_field
+    - id: no047_imu2_y_axis_magnetic_field_f4check
       doc: ut
       type: f4
-    - id: no048_imu2_z_axis_magnetic_field
+    - id: no048_imu2_z_axis_magnetic_field_f4check
       doc: ut
       type: f4
-    - id: no049_imu2_temperature
+    - id: no049_imu2_temperature_f4check
       doc: mc
       type: f4
     - id: no050_imu2_status
       type: u1
-    - id: no051_imu3_x_axis_acceleration
+    - id: no051_imu3_x_axis_acceleration_f4check
       doc: g
       type: f4
-    - id: no052_imu3_y_axis_acceleration
+    - id: no052_imu3_y_axis_acceleration_f4check
       doc: g
       type: f4
-    - id: no053_imu3_z_axis_acceleration
+    - id: no053_imu3_z_axis_acceleration_f4check
       doc: g
       type: f4
-    - id: no054_imu3_x_axis_angular_velocity
+    - id: no054_imu3_x_axis_angular_velocity_f4check
       doc: mdeg/s
       type: f4
-    - id: no055_imu3_y_axis_angular_velocity
+    - id: no055_imu3_y_axis_angular_velocity_f4check
       doc: mdeg/s
       type: f4
-    - id: no056_imu3_z_axis_angular_velocity
+    - id: no056_imu3_z_axis_angular_velocity_f4check
       doc: mdeg/s
       type: f4
-    - id: no057_imu3_x_axis_magnetic_field
+    - id: no057_imu3_x_axis_magnetic_field_f4check
       doc: ut
       type: f4
-    - id: no058_imu3_y_axis_magnetic_field
+    - id: no058_imu3_y_axis_magnetic_field_f4check
       doc: ut
       type: f4
-    - id: no059_imu3_z_axis_magnetic_field
+    - id: no059_imu3_z_axis_magnetic_field_f4check
       doc: ut
       type: f4
-    - id: no060_imu3_temperature
+    - id: no060_imu3_temperature_f4check
       doc: mc
       type: f4
     - id: no061_imu3_status
       type: u1
-    - id: no062_x_axis_rw_proportional_gain
+    - id: no062_x_axis_rw_proportional_gain_f4check
       type: f4
-    - id: no063_x_axis_rw_derivative_gain
+    - id: no063_x_axis_rw_derivative_gain_f4check
       type: f4
-    - id: no064_y_axis_rw_proportional_gain
+    - id: no064_y_axis_rw_proportional_gain_f4check
       type: f4
-    - id: no065_y_axis_rw_derivative_gain
+    - id: no065_y_axis_rw_derivative_gain_f4check
       type: f4
-    - id: no066_z_axis_rw_proportional_gain
+    - id: no066_z_axis_rw_proportional_gain_f4check
       type: f4
-    - id: no067_z_axis_rw_derivative_gain
+    - id: no067_z_axis_rw_derivative_gain_f4check
       type: f4
     - id: no068_commissioning_runtime_
       doc: s
       type: u4
-    - id: no069_imu_fault_detection_threshold
+    - id: no069_imu_fault_detection_threshold_f4check
       type: f4
     - id: no070_active_imu
       type: u1
@@ -1128,9 +1141,165 @@ types:
     - id: no071_bdot_control_voltage
       doc: mv
       type: u4
-    - id: no072_bdot_reference_magnetic_field
+    - id: no072_bdot_reference_magnetic_field_f4check
       doc: ut
       type: f4
+
+    instances:
+       no029_imu1_x_axis_acceleration:
+         if: no029_imu1_x_axis_acceleration_f4check != 0xffffffff
+         value: no029_imu1_x_axis_acceleration_f4check
+
+       no030_imu1_y_axis_acceleration:
+         if: no030_imu1_y_axis_acceleration_f4check != 0xffffffff
+         value: no030_imu1_y_axis_acceleration_f4check
+
+       no031_imu1_z_axis_acceleration:
+         if: no031_imu1_z_axis_acceleration_f4check != 0xffffffff
+         value: no031_imu1_z_axis_acceleration_f4check
+
+       no032_imu1_x_axis_angular_velocity:
+         if: no032_imu1_x_axis_angular_velocity_f4check != 0xffffffff
+         value: no032_imu1_x_axis_angular_velocity_f4check
+
+       no033_imu1_y_axis_angular_velocity:
+         if: no033_imu1_y_axis_angular_velocity_f4check != 0xffffffff
+         value: no033_imu1_y_axis_angular_velocity_f4check
+
+       no034_imu1_z_axis_angular_velocity:
+         if: no034_imu1_z_axis_angular_velocity_f4check != 0xffffffff
+         value: no034_imu1_z_axis_angular_velocity_f4check
+
+       no035_imu1_x_axis_magnetic_field:
+         if: no035_imu1_x_axis_magnetic_field_f4check != 0xffffffff
+         value: no035_imu1_x_axis_magnetic_field_f4check
+
+       no036_imu1_y_axis_magnetic_field:
+         if: no036_imu1_y_axis_magnetic_field_f4check != 0xffffffff
+         value: no036_imu1_y_axis_magnetic_field_f4check
+
+       no037_imu1_z_axis_magnetic_field:
+         if: no037_imu1_z_axis_magnetic_field_f4check != 0xffffffff
+         value: no037_imu1_z_axis_magnetic_field_f4check
+
+       no038_imu1_temperature:
+         if: no038_imu1_temperature_f4check != 0xffffffff
+         value: no038_imu1_temperature_f4check
+
+       no040_imu2_x_axis_acceleration:
+         if: no040_imu2_x_axis_acceleration_f4check != 0xffffffff
+         value: no040_imu2_x_axis_acceleration_f4check
+
+       no041_imu2_y_axis_acceleration:
+         if: no041_imu2_y_axis_acceleration_f4check != 0xffffffff
+         value: no041_imu2_y_axis_acceleration_f4check
+
+       no042_imu2_z_axis_acceleration:
+         if: no042_imu2_z_axis_acceleration_f4check != 0xffffffff
+         value: no042_imu2_z_axis_acceleration_f4check
+
+       no043_imu2_x_axis_angular_velocity:
+         if: no043_imu2_x_axis_angular_velocity_f4check != 0xffffffff
+         value: no043_imu2_x_axis_angular_velocity_f4check
+
+       no044_imu2_y_axis_angular_velocity:
+         if: no044_imu2_y_axis_angular_velocity_f4check != 0xffffffff
+         value: no044_imu2_y_axis_angular_velocity_f4check
+
+       no045_imu2_z_axis_angular_velocity:
+         if: no045_imu2_z_axis_angular_velocity_f4check != 0xffffffff
+         value: no045_imu2_z_axis_angular_velocity_f4check
+
+       no046_imu2_x_axis_magnetic_field:
+         if: no046_imu2_x_axis_magnetic_field_f4check != 0xffffffff
+         value: no046_imu2_x_axis_magnetic_field_f4check
+
+       no047_imu2_y_axis_magnetic_field:
+         if: no047_imu2_y_axis_magnetic_field_f4check != 0xffffffff
+         value: no047_imu2_y_axis_magnetic_field_f4check
+
+       no048_imu2_z_axis_magnetic_field:
+         if: no048_imu2_z_axis_magnetic_field_f4check != 0xffffffff
+         value: no048_imu2_z_axis_magnetic_field_f4check
+
+       no049_imu2_temperature:
+         if: no049_imu2_temperature_f4check != 0xffffffff
+         value: no049_imu2_temperature_f4check
+
+       no051_imu3_x_axis_acceleration:
+         if: no051_imu3_x_axis_acceleration_f4check != 0xffffffff
+         value: no051_imu3_x_axis_acceleration_f4check
+
+       no052_imu3_y_axis_acceleration:
+         if: no052_imu3_y_axis_acceleration_f4check != 0xffffffff
+         value: no052_imu3_y_axis_acceleration_f4check
+
+       no053_imu3_z_axis_acceleration:
+         if: no053_imu3_z_axis_acceleration_f4check != 0xffffffff
+         value: no053_imu3_z_axis_acceleration_f4check
+
+       no054_imu3_x_axis_angular_velocity:
+         if: no054_imu3_x_axis_angular_velocity_f4check != 0xffffffff
+         value: no054_imu3_x_axis_angular_velocity_f4check
+
+       no055_imu3_y_axis_angular_velocity:
+         if: no055_imu3_y_axis_angular_velocity_f4check != 0xffffffff
+         value: no055_imu3_y_axis_angular_velocity_f4check
+
+       no056_imu3_z_axis_angular_velocity:
+         if: no056_imu3_z_axis_angular_velocity_f4check != 0xffffffff
+         value: no056_imu3_z_axis_angular_velocity_f4check
+
+       no057_imu3_x_axis_magnetic_field:
+         if: no057_imu3_x_axis_magnetic_field_f4check != 0xffffffff
+         value: no057_imu3_x_axis_magnetic_field_f4check
+
+       no058_imu3_y_axis_magnetic_field:
+         if: no058_imu3_y_axis_magnetic_field_f4check != 0xffffffff
+         value: no058_imu3_y_axis_magnetic_field_f4check
+
+       no059_imu3_z_axis_magnetic_field:
+         if: no059_imu3_z_axis_magnetic_field_f4check != 0xffffffff
+         value: no059_imu3_z_axis_magnetic_field_f4check
+
+       no060_imu3_temperature:
+         if: no060_imu3_temperature_f4check != 0xffffffff
+         value: no060_imu3_temperature_f4check
+
+       no062_x_axis_rw_proportional_gain:
+         if: no062_x_axis_rw_proportional_gain_f4check != 0xffffffff
+         value: no062_x_axis_rw_proportional_gain_f4check
+
+       no063_x_axis_rw_derivative_gain:
+         if: no063_x_axis_rw_derivative_gain_f4check != 0xffffffff
+         value: no063_x_axis_rw_derivative_gain_f4check
+
+       no064_y_axis_rw_proportional_gain:
+         if: no064_y_axis_rw_proportional_gain_f4check != 0xffffffff
+         value: no064_y_axis_rw_proportional_gain_f4check
+
+       no065_y_axis_rw_derivative_gain:
+         if: no065_y_axis_rw_derivative_gain_f4check != 0xffffffff
+         value: no065_y_axis_rw_derivative_gain_f4check
+
+       no066_z_axis_rw_proportional_gain:
+         if: no066_z_axis_rw_proportional_gain_f4check != 0xffffffff
+         value: no066_z_axis_rw_proportional_gain_f4check
+
+       no067_z_axis_rw_derivative_gain:
+         if: no067_z_axis_rw_derivative_gain_f4check != 0xffffffff
+         value: no067_z_axis_rw_derivative_gain_f4check
+
+       no069_imu_fault_detection_threshold:
+         if: no069_imu_fault_detection_threshold_f4check != 0xffffffff
+         value: no069_imu_fault_detection_threshold_f4check
+
+       no072_bdot_reference_magnetic_field:
+         if: no072_bdot_reference_magnetic_field_f4check != 0xffffffff
+         value: no072_bdot_reference_magnetic_field_f4check
+
+
+
 
   cw_g:
     seq:
