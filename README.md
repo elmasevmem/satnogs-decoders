@@ -273,6 +273,7 @@ Fetched 45 frames.
 - PEGASUS by FHWNGroundStation (OE3XFH)
 - Polyitan-1 by deckbsd
 - QBEE by Ansgar Schmidt
+- REAL by SSEL at Montana State University
 - RHOK-SAT by Rhodes College
 - Sakura by DL7NDR & 徳永 大輝 (TOKUNAGA Daiki)
 - SanoSat-1 (extended version for gr_satellites uploads, RTTY and CW beacon and Digipeater messages) by DL7NDR
