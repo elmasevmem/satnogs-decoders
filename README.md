@@ -237,6 +237,7 @@ Fetched 45 frames.
 - BOTAN decoder by DL7NDR
 - CAS-4A & CAS-4B by cshields
 - CASAA-Sat decoder by DL7NDR
+- CEVROSAT-1 decoder by DL7NDR
 - CHOMPTT by DL4PD
 - CO-57 (CW) by DL7NDR
 - CO-58 (CW) by DL7NDR
