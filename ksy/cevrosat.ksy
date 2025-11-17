@@ -36,6 +36,7 @@ doc: |
   :field csp_mcu_received: id_one.type_check.csp_mcu_received
   :field csp_mcu_transmitted: id_one.type_check.csp_mcu_transmitted
   :field a: id_one.type_check.a
+  :field tx1_telemetry: id_one.type_check.tx1_telemetry
   :field src_callsign: id_one.type_check.ax25_frame.ax25_header.dnxd_src_callsign_raw.callsign_ror.callsign
   :field src_ssid: id_one.type_check.ax25_frame.ax25_header.dnxd_src_ssid_raw.ssid
   :field dest_callsign: id_one.type_check.ax25_frame.ax25_header.dnxd_dest_callsign_raw.callsign_ror.callsign
@@ -342,6 +343,9 @@ types:
         value: csp_mcu_transmitted_raw.to_i
       a:
         value: a_raw.to_i
+
+      tx1_telemetry:
+        value: '",TX-1,U,"+uptime_total_raw+","+uptime_since_last_raw+",R,"+reset_count_raw+",V,"+mcu_10mv_raw+",Ve,"+batt_raw+",T,"+temp_cpu_raw+","+temp_pa_ntc_raw+",Sig,"+sig_rx_immediate_raw+","+sig_rx_avg_raw+","+sig_rx_max_raw+","+sig_background_immediate_raw+","+sig_background_avg_raw+","+sig_background_max_raw+",RX,"+rf_packets_received_raw+","+rf_packets_transmitted_raw+",Ax,"+ax25_packets_received_raw+","+ax25_packets_transmitted_raw+",Digi,"+digipeater_rx_count_raw+","+digipeater_tx_count_raw+",CSP,"+csp_received_raw+","+csp_transmitted_raw+",I2C1,"+i2c1_received_raw+","+i2c1_transmitted_raw+",I2C2,"+i2c2_received_raw+","+i2c2_received_raw+",RS485,"+rs485_received_raw+","+rs485_transmitted_raw+",MCU,"+csp_mcu_received_raw+","+csp_mcu_transmitted_raw+",A,"+a_raw'
 
 
   dnxd:
