@@ -6,3 +6,6 @@
 /build/
 /dist/
 /satnogsdecoders/decoder/
+js/
+*.tgz
+node_modules/
