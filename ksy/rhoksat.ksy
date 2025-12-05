@@ -3,11 +3,11 @@ meta:
   title: RHOKSAT Beacon Telemetry 
 
 doc: |
-  :field callsign: ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign
-  :field ssid_mask: ax25_frame.ax25_header.dest_ssid_raw.ssid_mask
-  :field ssid: ax25_frame.ax25_header.dest_ssid_raw.ssid
-  :field value: ax25_frame.ax25_header.dest_ssid_raw.value
-  :field src_callsign_raw_callsign: ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign
+  :field dest_callsign_raw_callsign: ax25_frame.ax25_header.dest_callsign_raw.dest_callsign_ror.dest_callsign
+  :field dest_ssid_raw_mask: ax25_frame.ax25_header.dest_ssid_raw.ssid_mask
+  :field dest_ssid_raw_ssid: ax25_frame.ax25_header.dest_ssid_raw.ssid
+  :field dest_ssid_raw_value: ax25_frame.ax25_header.dest_ssid_raw.value
+  :field src_callsign_raw_callsign: ax25_frame.ax25_header.src_callsign_raw.src_callsign_ror.src_callsign
   :field src_ssid_raw_ssid_mask: ax25_frame.ax25_header.src_ssid_raw.ssid_mask
   :field src_ssid_raw_ssid: ax25_frame.ax25_header.src_ssid_raw.ssid
   :field src_ssid_raw_value: ax25_frame.ax25_header.src_ssid_raw.value
@@ -70,30 +70,48 @@ types:
       endian: be
     seq:
       - id: dest_callsign_raw
-        type: callsign_raw
+        type: dest_callsign_raw
       - id: dest_ssid_raw
         type: ssid_mask
       - id: src_callsign_raw
-        type: callsign_raw
+        type: src_callsign_raw
       - id: src_ssid_raw
         type: ssid_mask
       - id: ctl
         type: u1
 
-  callsign_raw:
+  dest_callsign_raw:
     meta:
       endian: be
     seq:
-      - id: callsign_ror
+      - id: dest_callsign_ror
         process: ror(1)
         size: 6
-        type: callsign
+        type: dest_callsign
 
-  callsign:
+  dest_callsign:
     meta:
       endian: be
     seq:
-      - id: callsign
+      - id: dest_callsign
+        type: str
+        encoding: ASCII
+        size: 6
+
+  src_callsign_raw:
+    meta:
+      endian: be
+    seq:
+      - id: src_callsign_ror
+        process: ror(1)
+        size: 6
+        type: src_callsign
+
+  src_callsign:
+    meta:
+      endian: be
+    seq:
+      - id: src_callsign
         type: str
         encoding: ASCII
         size: 6
@@ -135,7 +153,7 @@ types:
       - id: rate_x 
         type: u2
         doc: "Magnetorquer angular rate along the x-axis"
-      - id: rte_y 
+      - id: rate_y 
         type: u2
         doc: "Magnetorquer angular rate along the y-axis"     
       - id: rate_z 
