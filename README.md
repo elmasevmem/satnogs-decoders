@@ -280,6 +280,7 @@ Fetched 45 frames.
 - Siriussat-1 & -2 by kerel
 - skCUBE by borispilka & kerel
 - SNUGLITE by DL7NDR
+- SNUGLITE-III by DL7NDR
 - SR-0 DemoSat by DL7NDR
 - STARS (CW) by DL7NDR
 - STARS-Me2 (CW) by DL7NDR
