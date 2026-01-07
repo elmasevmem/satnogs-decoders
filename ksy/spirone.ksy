@@ -30,12 +30,12 @@ doc: |
   :field power_switch_cameras: beacon_types.type_check.power_switch_cameras
   :field power_switch_s_band: beacon_types.type_check.power_switch_s_band
   :field power_switch_rp: beacon_types.type_check.power_switch_rp
-  :field power_supply_current_boom: beacon_types.type_check.power_supply_current_boom
-  :field power_supply_current_uhf: beacon_types.type_check.power_supply_current_uhf
-  :field power_supply_current_gps_up: beacon_types.type_check.power_supply_current_gps_up
-  :field power_supply_current_sd_card: beacon_types.type_check.power_supply_current_sd_card
-  :field power_supply_current_magnetometer: beacon_types.type_check.power_supply_current_magnetometer
-  :field power_supply_current_gps_side: beacon_types.type_check.power_supply_current_gps_side
+  :field power_switch_current_uhf_transceiver: beacon_types.type_check.power_switch_current_uhf_transceiver
+  :field power_switch_current_leo_nav: beacon_types.type_check.power_switch_current_leo_nav
+  :field power_switch_current_gps_receiver: beacon_types.type_check.power_switch_current_gps_receiver
+  :field power_switch_current_cameras: beacon_types.type_check.power_switch_current_cameras
+  :field power_switch_current_s_band: beacon_types.type_check.power_switch_current_s_band
+  :field power_switch_current_rp: beacon_types.type_check.power_switch_current_rp
   :field solar_cell_input_voltage_x: beacon_types.type_check.solar_cell_input_voltage_x
   :field solar_cell_input_voltage_y: beacon_types.type_check.solar_cell_input_voltage_y
   :field solar_cell_input_voltage_z: beacon_types.type_check.solar_cell_input_voltage_z
