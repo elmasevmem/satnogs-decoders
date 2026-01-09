@@ -5,6 +5,7 @@ meta:
   endian: be 
 doc-ref: Sejong University
 # 2026-01-06, DL7NDR
+# 2026-01-09, DL7NDR; corrected version
 doc: |
   :field csp_header_priority: beacon_types.type_check.csp_header_priority
   :field csp_header_source: beacon_types.type_check.csp_header_source
@@ -24,17 +25,17 @@ doc: |
   :field battery_mode: beacon_types.type_check.battery_mode
   :field battery_voltage: beacon_types.type_check.battery_voltage
   :field battery_current: beacon_types.type_check.battery_current
-  :field power_switch_uhf_transceiver: beacon_types.type_check.power_switch_uhf_transceiver
-  :field power_switch_leo_nav: beacon_types.type_check.power_switch_leo_nav
-  :field power_switch_gps_receiver: beacon_types.type_check.power_switch_gps_receiver
-  :field power_switch_cameras: beacon_types.type_check.power_switch_cameras
-  :field power_switch_s_band: beacon_types.type_check.power_switch_s_band
   :field power_switch_rp: beacon_types.type_check.power_switch_rp
+  :field power_switch_cameras: beacon_types.type_check.power_switch_cameras
+  :field power_switch_leo_nav: beacon_types.type_check.power_switch_leo_nav
+  :field power_switch_s_band: beacon_types.type_check.power_switch_s_band
+  :field power_switch_gps_receiver: beacon_types.type_check.power_switch_gps_receiver
+  :field power_switch_uhf_transceiver: beacon_types.type_check.power_switch_uhf_transceiver
   :field power_switch_current_uhf_transceiver: beacon_types.type_check.power_switch_current_uhf_transceiver
-  :field power_switch_current_leo_nav: beacon_types.type_check.power_switch_current_leo_nav
   :field power_switch_current_gps_receiver: beacon_types.type_check.power_switch_current_gps_receiver
-  :field power_switch_current_cameras: beacon_types.type_check.power_switch_current_cameras
   :field power_switch_current_s_band: beacon_types.type_check.power_switch_current_s_band
+  :field power_switch_current_leo_nav: beacon_types.type_check.power_switch_current_leo_nav
+  :field power_switch_current_cameras: beacon_types.type_check.power_switch_current_cameras
   :field power_switch_current_rp: beacon_types.type_check.power_switch_current_rp
   :field solar_cell_input_voltage_x: beacon_types.type_check.solar_cell_input_voltage_x
   :field solar_cell_input_voltage_y: beacon_types.type_check.solar_cell_input_voltage_y
@@ -186,37 +187,37 @@ types:
      - id: not_used
        type: b2
 
-     - id: power_switch_uhf_transceiver
-       type: b1
-
-     - id: power_switch_leo_nav
-       type: b1
-
-     - id: power_switch_gps_receiver
+     - id: power_switch_rp
        type: b1
 
      - id: power_switch_cameras
        type: b1
 
+     - id: power_switch_leo_nav
+       type: b1
+
      - id: power_switch_s_band
        type: b1
 
-     - id: power_switch_rp
+     - id: power_switch_gps_receiver
+       type: b1
+
+     - id: power_switch_uhf_transceiver
        type: b1
 
      - id: power_switch_current_uhf_transceiver
        type: u2
 
-     - id: power_switch_current_leo_nav
-       type: u2
-
      - id: power_switch_current_gps_receiver
        type: u2
 
-     - id: power_switch_current_cameras
+     - id: power_switch_current_s_band
        type: u2
 
-     - id: power_switch_current_s_band
+     - id: power_switch_current_leo_nav
+       type: u2
+
+     - id: power_switch_current_cameras
        type: u2
 
      - id: power_switch_current_rp
@@ -280,7 +281,7 @@ types:
        type: f4
 
      - id: not_used_1
-       type: b6
+       type: b7
 
      - id: sun_eclipse
        type: b1
