@@ -277,6 +277,7 @@ Fetched 45 frames.
 - RHOK-SAT by Rhodes College
 - Sakura by DL7NDR & 徳永 大輝 (TOKUNAGA Daiki)
 - SanoSat-1 (extended version for gr_satellites uploads, RTTY and CW beacon and Digipeater messages) by DL7NDR
+- SilverSat by DL7NDR
 - Siriussat-1 & -2 by kerel
 - skCUBE by borispilka & kerel
 - SNUGLITE by DL7NDR
