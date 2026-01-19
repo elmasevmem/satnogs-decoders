@@ -128,7 +128,7 @@ def get_fields(struct: KaitaiStruct, empty=False):
                             0] == dynamic_fields[first_dynamic_field_key][1]:
                         break
 
-        except AttributeError:
+        except (AttributeError, IndexError):
             if empty:
                 fields[key] = None
 
