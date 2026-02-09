@@ -264,6 +264,7 @@ Fetched 45 frames.
 - HYPE by DL7NDR
 - IO-86 by DL7NDR
 - Kashiwa by DL7NDR
+- KNACKSAT-2 by EmOne
 - KOSEN-1 by DL7NDR
 - Lightsail-2 by DL4PD
 - Lucky-7 by DL7NDR
