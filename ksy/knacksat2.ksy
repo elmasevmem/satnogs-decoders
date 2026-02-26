@@ -3,8 +3,8 @@
 # Create: Anol P. <anol.p@emone.space>
 # Author: Anol P. <anol.p@emone.space>
 # Created Date: 2026-02-08 09:00AM ICT
-# Modified Date: 2026-02-25 09:53PM ICT
-# version: v0.1.1
+# Modified Date: 2026-02-26 09:20PM ICT
+# version: v0.1.2-rc1
 #
 # License: MIT
 #
@@ -44,9 +44,27 @@ doc: |
   :field mppt_r1: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.res.res_1
   :field mppt_r2: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.res.res_2
   :field mppt_r3: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.res.res_3
-  :field mppt_power: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.power
-  :field mppt_vbus: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.vbus
-  :field mppt_isens: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.isens
+  :field mppt_power_0: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.power_0
+  :field mppt_power_1: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.power_1
+  :field mppt_power_2: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.power_2
+  :field mppt_power_3: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.power_3
+  :field mppt_power_4: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.power_4
+  :field mppt_power_5: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.power_5
+  :field mppt_power_6: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.power_6
+  :field mppt_vbus_0: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.vbus_0
+  :field mppt_vbus_1: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.vbus_1
+  :field mppt_vbus_2: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.vbus_2
+  :field mppt_vbus_3: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.vbus_3
+  :field mppt_vbus_4: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.vbus_4
+  :field mppt_vbus_5: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.vbus_5
+  :field mppt_vbus_6: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.vbus_6
+  :field mppt_isens_0: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.isens_0
+  :field mppt_isens_1: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.isens_1
+  :field mppt_isens_2: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.isens_2
+  :field mppt_isens_3: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.isens_3
+  :field mppt_isens_4: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.isens_4
+  :field mppt_isens_5: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.isens_5
+  :field mppt_isens_6: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.solar.mppt.isens_6  
   :field batt_r1: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.battery.res.res_1
   :field batt_r2: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.battery.res.res_2
   :field batt_r3: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.battery.res.res_3
@@ -55,9 +73,12 @@ doc: |
   :field batt_iout: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.battery.iout
   :field batt_vin: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.battery.vin
   :field batt_iin: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.battery.iin
-  :field batt_temp: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.battery.temperature
-  :field status_1: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.antenna.isis_ant
-  :field status_2: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.antenna.lora_ant
+  :field batt_temp_0: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.battery.temperature_0
+  :field batt_temp_1: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.battery.temperature_1
+  :field batt_temp_2: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.battery.temperature_2
+  :field batt_temp_3: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.battery.temperature_3
+  :field ant_status_1: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.antenna.isis_ant
+  :field ant_status_2: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.antenna.lora_ant
   :field obc_r1: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.obc.res.res_1
   :field obc_r2: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.obc.res.res_2
   :field obc_r3: id1.id2.ax25_frame.ax25_payload.csp_data.tm_data.obc.res.res_3
@@ -92,7 +113,7 @@ types:
       message_type1:
         type: u4
         pos: 0
-        valid: 0x90A66082
+        valid: '2426822786'
         doc: |
           KNACKSAT-2 Telemetry validation
 
@@ -295,6 +316,51 @@ types:
             type: f4le
             repeat: expr
             repeat-expr: 7
+        instances:
+          isens_0:
+            value: isens[0]
+          isens_1:
+            value: isens[1]
+          isens_2:
+            value: isens[2]
+          isens_3:
+            value: isens[3]
+          isens_4:
+            value: isens[4]
+          isens_5:
+            value: isens[5]
+          isens_6:
+            value: isens[6]
+          
+          power_0:
+            value: power[0]
+          power_1:
+            value: power[1]
+          power_2:
+            value: power[2]
+          power_3:
+            value: power[3]
+          power_4:
+            value: power[4]
+          power_5:
+            value: power[5]
+          power_6:
+            value: power[6]
+            
+          vbus_0:
+            value: vbus[0]
+          vbus_1:
+            value: vbus[1]
+          vbus_2:
+            value: vbus[2]
+          vbus_3:
+            value: vbus[3]
+          vbus_4:
+            value: vbus[4]
+          vbus_5:
+            value: vbus[5]
+          vbus_6:
+            value: vbus[6]
 
       battery_t:
         seq:
@@ -314,7 +380,15 @@ types:
             type: f4le
           - id: iin
             type: f4le
-
+        instances:
+          temperature_0:
+            value: temperature[0]
+          temperature_1:
+            value: temperature[1]
+          temperature_2:
+            value: temperature[2]
+          temperature_3:
+            value: temperature[3]
       antenna_t:
         seq:
           - id: antenna_status
