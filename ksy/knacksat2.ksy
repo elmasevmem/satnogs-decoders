@@ -3,8 +3,8 @@
 # Create: Anol P. <anol.p@emone.space>
 # Author: Anol P. <anol.p@emone.space>
 # Created Date: 2026-02-08 09:00AM ICT
-# Modified Date: 2026-02-26 09:20PM ICT
-# version: v0.1.2-rc1
+# Modified Date: 2026-04-15 12:20PM ICT
+# version: v0.1.2-rc3
 #
 # License: MIT
 #
@@ -113,10 +113,6 @@ types:
       message_type1:
         type: u4
         pos: 0
-        valid: '2426822786'
-        doc: |
-          KNACKSAT-2 Telemetry validation
-
 
   telemetry:
     seq:
@@ -152,12 +148,14 @@ types:
             process: ror(1)
             size: 6
             type: callsign
+
       callsign:
         seq:
           - id: callsign
             type: str
             encoding: ASCII
             size: 6
+
       ssid_mask:
          seq:
            - id: ssid_mask
@@ -174,7 +172,46 @@ types:
       csp_data_t:
         seq:
           - id: tm_data
-            type: tm_data_t
+            type:
+              switch-on: tm_sign
+              cases:
+                'tm_type::beacon': tm_data_t
+                'tm_type::filename': filename_t
+                _: unknown_t
+
+        instances:
+          tm_sign:
+            pos: 0x10
+            type: u2
+            enum: tm_type
+
+        enums:
+            tm_type:
+              0x0000: beacon
+              0x4054: unknown1
+              0x405a: filename #Filename had been requested
+              0x8054: unknown2 #ACK?
+              0xffff: other #unpredictable
+            
+      filename_t:
+        seq:
+          - id: header
+            type: u1
+            repeat: expr
+            repeat-expr: 8
+          - id: filename
+            type: str
+            encoding: ASCII
+            terminator: 0
+          - id: unknown
+            type: unknown_t
+
+      unknown_t:
+        seq:
+          - id: data
+            type: str
+            encoding: ASCII
+            size-eos: true
 
       tm_data_t:
         seq:
@@ -389,6 +426,7 @@ types:
             value: temperature[2]
           temperature_3:
             value: temperature[3]
+
       antenna_t:
         seq:
           - id: antenna_status
@@ -468,12 +506,14 @@ types:
           - id: callsign
             type: str
             encoding: ASCII
+
             size: 6
 
       ssid_mask:
         seq:
           - id: ssid_mask
             type: u1
+
         instances:
           ssid:
             value: (ssid_mask & 0x1f) >> 1
