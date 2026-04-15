@@ -658,20 +658,20 @@ types:
         doc: |
           UHF Power Status
           Enumeration values: 0/DIS 1/ENA
-      - id: bcn_temp_digital
-        type: b12
+      - id: bcn_temp_digital_raw
+        type: u2
         doc: |
           Temperature of Payload Digital Board
-      - id: bcn_temp_ana
-        type: b12
+      - id: bcn_temp_ana_raw
+        type: u2
         doc: |
           Temperature of Payload Analog Board
-      - id: bcn_temp_cdh
-        type: b12
+      - id: bcn_temp_cdh_raw
+        type: u2
         doc: |
           Temperature of CDH Board
-      - id: bcn_temp_backplane
-        type: b12
+      - id: bcn_temp_backplane_raw
+        type: u2
         doc: |
           Temperature of Backplane Board
       - id: bcn_pld_digital_3p3_i
@@ -813,10 +813,17 @@ types:
         type: s2
         doc: |
           Wheel 1 Temperature
-      - id: padding2
-        type: u2
       - id: checksum
         type: u4
+    instances:
+      bcn_temp_digital:
+        value: '(bcn_temp_digital_raw & 0xFFF) >= 2048 ? (bcn_temp_digital_raw & 0xFFF) - 4096 : (bcn_temp_digital_raw & 0xFFF)'
+      bcn_temp_ana:
+        value: '(bcn_temp_ana_raw & 0xFFF) >= 2048 ? (bcn_temp_ana_raw & 0xFFF) - 4096 : (bcn_temp_ana_raw & 0xFFF)'
+      bcn_temp_cdh:
+        value: '(bcn_temp_cdh_raw & 0xFFF) >= 2048 ? (bcn_temp_cdh_raw & 0xFFF) - 4096 : (bcn_temp_cdh_raw & 0xFFF)'
+      bcn_temp_backplane:
+        value: '(bcn_temp_backplane_raw & 0xFFF) >= 2048 ? (bcn_temp_backplane_raw & 0xFFF) - 4096 : (bcn_temp_backplane_raw & 0xFFF)'
 
   canvas_beacon_t:
     seq:
