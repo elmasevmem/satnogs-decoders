@@ -436,6 +436,7 @@ types:
        type: str
        size: 7
        encoding: UTF-8
+       valid: '"arica-2"'
 
      - id: beacon_type # added by uploader form
        type: u1
@@ -553,6 +554,7 @@ types:
        type: str
        size: 7
        encoding: UTF-8
+       valid: '"arica-2"'
 
      - id: beacon_type # added by uploader form
        type: u1
@@ -636,6 +638,7 @@ types:
        type: str
        size: 7
        encoding: UTF-8
+       valid: '"arica-2"'
 
      - id: beacon_type # added by uploader form
        type: u1
