@@ -229,6 +229,7 @@ Fetched 45 frames.
 - ACRUX-1 by DL4PD
 - Aisat by DL7NDR
 - AMICALSAT by deckbsd
+- ARICA-2 by DL7NDR
 - ARMADILLO by DL4PD
 - Astrocast 0.1 & 0.2 by DL7NDR
 - ASU PHOENIX by DL4PD & deckbsd
