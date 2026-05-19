@@ -747,21 +747,21 @@ types:
         doc: |
           Attitude Quaternion 4
       - id: bcn_body_rate1
-        type: u4
+        type: s4
         doc: |
           Body Frame Rate 1
           Rad/s Conversion: c0 = 0.0 c1 = 5.000000e-09
           Deg/s Conversion: c0 = 0.0 c1 = 2.864788975654116e-07
           RPM   Conversion: c0 = 0.0 c1 = 4.77464829275686e-08
       - id: bcn_body_rate2
-        type: u4
+        type: s4
         doc: |
           Body Frame Rate 2
           Rad/s Conversion: c0 = 0.0 c1 = 5.000000e-09
           Deg/s Conversion: c0 = 0.0 c1 = 2.864788975654116e-07
           RPM   Conversion: c0 = 0.0 c1 = 4.77464829275686e-08
       - id: bcn_body_rate3
-        type: u4
+        type: s4
         doc: |
           Body Frame Rate 3
           Rad/s Conversion: c0 = 0.0 c1 = 5.000000e-09
@@ -817,13 +817,13 @@ types:
         type: u4
     instances:
       bcn_temp_digital:
-        value: '(bcn_temp_digital_raw & 0xFFF) >= 2048 ? (bcn_temp_digital_raw & 0xFFF) - 4096 : (bcn_temp_digital_raw & 0xFFF)'
+        value: '(bcn_temp_digital_raw >> 4) >= 2048 ? (bcn_temp_digital_raw >> 4) - 4096 : (bcn_temp_digital_raw >> 4)'
       bcn_temp_ana:
-        value: '(bcn_temp_ana_raw & 0xFFF) >= 2048 ? (bcn_temp_ana_raw & 0xFFF) - 4096 : (bcn_temp_ana_raw & 0xFFF)'
+        value: '(bcn_temp_ana_raw >> 4) >= 2048 ? (bcn_temp_ana_raw >> 4) - 4096 : (bcn_temp_ana_raw >> 4)'
       bcn_temp_cdh:
-        value: '(bcn_temp_cdh_raw & 0xFFF) >= 2048 ? (bcn_temp_cdh_raw & 0xFFF) - 4096 : (bcn_temp_cdh_raw & 0xFFF)'
+        value: '(bcn_temp_cdh_raw >> 4) >= 2048 ? (bcn_temp_cdh_raw >> 4) - 4096 : (bcn_temp_cdh_raw >> 4)'
       bcn_temp_backplane:
-        value: '(bcn_temp_backplane_raw & 0xFFF) >= 2048 ? (bcn_temp_backplane_raw & 0xFFF) - 4096 : (bcn_temp_backplane_raw & 0xFFF)'
+        value: '(bcn_temp_backplane_raw >> 4) >= 2048 ? (bcn_temp_backplane_raw >> 4) - 4096 : (bcn_temp_backplane_raw >> 4)'
 
   canvas_beacon_t:
     seq:
