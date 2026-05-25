@@ -1,5 +1,5 @@
 {
-  "name": "@satnogs/decoders",
+  "name": "@librespace/satnogs-decoders",
   "version": "1.0.0",
   "description": "SatNOGS decoders compiled to JavaScript",
   "main": "index.js",
