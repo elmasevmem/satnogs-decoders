@@ -24,9 +24,9 @@ doc:  |
   :field obc_uptime_tot: ax25_frame.data.ax25_info.body.obc_uptime_tot
   :field obc_unix_time: ax25_frame.data.ax25_info.body.obc_unix_time
   :field obc_last_err: ax25_frame.data.ax25_info.body.obc_last_err
-  :field obc_temp_mcu: ax25_frame.data.ax25_info.body.obc_temp_mcu_str
-  :field obc_temp_ext: ax25_frame.data.ax25_info.body.obc_temp_ext_str
- 
+  :field obc_temp_mcu_f: ax25_frame.data.ax25_info.body.obc_temp_mcu_f
+  :field obc_temp_ext_f: ax25_frame.data.ax25_info.body.obc_temp_ext_f
+
   :field mrg_uptime: ax25_frame.data.ax25_info.body.mrg_uptime
   :field mrg_uptime_tot: ax25_frame.data.ax25_info.body.mrg_uptime_tot
   :field mrg_reset_cnt: ax25_frame.data.ax25_info.body.mrg_reset_cnt
@@ -41,16 +41,16 @@ doc:  |
   :field mrg_act_rssi_raw: ax25_frame.data.ax25_info.body.mrg_act_rssi_raw
   :field mrg_dcd_rssi_raw: ax25_frame.data.ax25_info.body.mrg_dcd_rssi_raw
 
-  :field sol_temp_xp: ax25_frame.data.ax25_info.body.sol_temp_xp_str
-  :field sol_temp_xn: ax25_frame.data.ax25_info.body.sol_temp_xn_str
-  :field sol_temp_yp: ax25_frame.data.ax25_info.body.sol_temp_yp_str
-  :field sol_temp_yn: ax25_frame.data.ax25_info.body.sol_temp_yn_str
-  :field sol_temp_zp: ax25_frame.data.ax25_info.body.sol_temp_zp_str
-  :field sol_volt_xp: ax25_frame.data.ax25_info.body.sol_volt_xp_str
-  :field sol_volt_xn: ax25_frame.data.ax25_info.body.sol_volt_xn_str
-  :field sol_volt_yp: ax25_frame.data.ax25_info.body.sol_volt_yp_str
-  :field sol_volt_yn: ax25_frame.data.ax25_info.body.sol_volt_yn_str
-  :field sol_volt_zp: ax25_frame.data.ax25_info.body.sol_volt_zp_str
+  :field sol_temp_xp_f: ax25_frame.data.ax25_info.body.sol_temp_xp_f
+  :field sol_temp_xn_f: ax25_frame.data.ax25_info.body.sol_temp_xn_f
+  :field sol_temp_yp_f: ax25_frame.data.ax25_info.body.sol_temp_yp_f
+  :field sol_temp_yn_f: ax25_frame.data.ax25_info.body.sol_temp_yn_f
+  :field sol_temp_zp_f: ax25_frame.data.ax25_info.body.sol_temp_zp_f
+  :field sol_volt_xp_f: ax25_frame.data.ax25_info.body.sol_volt_xp_f
+  :field sol_volt_xn_f: ax25_frame.data.ax25_info.body.sol_volt_xn_f
+  :field sol_volt_yp_f: ax25_frame.data.ax25_info.body.sol_volt_yp_f
+  :field sol_volt_yn_f: ax25_frame.data.ax25_info.body.sol_volt_yn_f
+  :field sol_volt_zp_f: ax25_frame.data.ax25_info.body.sol_volt_zp_f
 
   :field eps_uptime: ax25_frame.data.ax25_info.body.eps_uptime
   :field eps_uptime_tot: ax25_frame.data.ax25_info.body.eps_uptime_tot
@@ -107,7 +107,7 @@ types:
         doc: "Repeater flag is set!"
       - id: ctl
         type: u1
-      
+
   repeater:
     seq:
       - id: rpt_instance
@@ -158,7 +158,7 @@ types:
       - id: ax25_info
         type: tlm
         size-eos: true
- 
+
  #----------------------------------------------------------
 
   tlm:
@@ -178,7 +178,7 @@ types:
             15: eps
 
 # ---------------------------------------------------------
-        
+
   item_counter_t:
     seq:
       - id: fields
@@ -230,16 +230,26 @@ types:
         terminator: 0x2C
         encoding: UTF-8
         doc: "obc_last_err"
-      - id: obc_temp_mcu_str
+      - id: obc_temp_mcu_int_str
+        type: str
+        terminator: 0x2E
+        encoding: ASCII
+        doc: "obc_temp_mcu integer part"
+      - id: obc_temp_mcu_frac_str
         type: str
         terminator: 0x2C
-        encoding: UTF-8
-        doc: "obc_temp_mcu"
-      - id: obc_temp_ext_str
+        encoding: ASCII
+        doc: "obc_temp_mcu fractional part"
+      - id: obc_temp_ext_int_str
+        type: str
+        terminator: 0x2E
+        encoding: ASCII
+        doc: "obc_temp_ext integer part"
+      - id: obc_temp_ext_frac_str
         type: str
         size-eos: true
-        encoding: UTF-8
-        doc: "obc_temp_ext"
+        encoding: ASCII
+        doc: "obc_temp_ext fractional part"
 
     instances:
       obc_sys_stat:
@@ -256,6 +266,10 @@ types:
         value: obc_unix_time_str.to_i
       obc_last_err:
         value: obc_last_err_str.to_i
+      obc_temp_mcu_f:
+        value: 'obc_temp_mcu_int_str.to_i >= 0 ? (obc_temp_mcu_int_str.to_i + obc_temp_mcu_frac_str.to_i / 100.0) : (obc_temp_mcu_int_str.to_i - obc_temp_mcu_frac_str.to_i / 100.0)'
+      obc_temp_ext_f:
+        value: 'obc_temp_ext_int_str.to_i >= 0 ? (obc_temp_ext_int_str.to_i + obc_temp_ext_frac_str.to_i / 100.0) : (obc_temp_ext_int_str.to_i - obc_temp_ext_frac_str.to_i / 100.0)'
 
   mrg:
     seq:
@@ -341,7 +355,7 @@ types:
         value: mrg_rf_reset_cnt_str.to_i
       mrg_temp_mcu:
         value: mrg_temp_mcu_str.to_i
-      mrg_temp_rf: 
+      mrg_temp_rf:
         value: mrg_temp_rf_str.to_i
       mrg_temp_pa:
         value: mrg_temp_pa_str.to_i
@@ -360,56 +374,128 @@ types:
 
   sol:
     seq:
-      - id: sol_temp_xp_str
+      - id: sol_temp_xp_int_str
+        type: str
+        terminator: 0x2E
+        encoding: ASCII
+        doc: "sol_temp_xp integer part"
+      - id: sol_temp_xp_frac_str
         type: str
         terminator: 0x2C
-        encoding: UTF-8
-        doc: "sol_temp_xp"
-      - id: sol_temp_xn_str
+        encoding: ASCII
+        doc: "sol_temp_xp fractional part"
+      - id: sol_temp_xn_int_str
+        type: str
+        terminator: 0x2E
+        encoding: ASCII
+        doc: "sol_temp_xn integer part"
+      - id: sol_temp_xn_frac_str
         type: str
         terminator: 0x2C
-        encoding: UTF-8
-        doc: "sol_temp_nx"
-      - id: sol_temp_yp_str
+        encoding: ASCII
+        doc: "sol_temp_xn fractional part"
+      - id: sol_temp_yp_int_str
+        type: str
+        terminator: 0x2E
+        encoding: ASCII
+        doc: "sol_temp_yp integer part"
+      - id: sol_temp_yp_frac_str
         type: str
         terminator: 0x2C
-        encoding: UTF-8
-        doc: "sol_temp_yp"
-      - id: sol_temp_yn_str
+        encoding: ASCII
+        doc: "sol_temp_yp fractional part"
+      - id: sol_temp_yn_int_str
+        type: str
+        terminator: 0x2E
+        encoding: ASCII
+        doc: "sol_temp_yn integer part"
+      - id: sol_temp_yn_frac_str
         type: str
         terminator: 0x2C
-        encoding: UTF-8
-        doc: "sol_temp_yn"
-      - id: sol_temp_zp_str
+        encoding: ASCII
+        doc: "sol_temp_yn fractional part"
+      - id: sol_temp_zp_int_str
+        type: str
+        terminator: 0x2E
+        encoding: ASCII
+        doc: "sol_temp_zp integer part"
+      - id: sol_temp_zp_frac_str
         type: str
         terminator: 0x2C
-        encoding: UTF-8
-        doc: "sol_temp_zp"
-      - id: sol_volt_xp_str
+        encoding: ASCII
+        doc: "sol_temp_zp fractional part"
+      - id: sol_volt_xp_int_str
+        type: str
+        terminator: 0x2E
+        encoding: ASCII
+        doc: "sol_volt_xp integer part"
+      - id: sol_volt_xp_frac_str
         type: str
         terminator: 0x2C
-        encoding: UTF-8
-        doc: "sol_volt_xp"
-      - id: sol_volt_xn_str
+        encoding: ASCII
+        doc: "sol_volt_xp fractional part"
+      - id: sol_volt_xn_int_str
+        type: str
+        terminator: 0x2E
+        encoding: ASCII
+        doc: "sol_volt_xn integer part"
+      - id: sol_volt_xn_frac_str
         type: str
         terminator: 0x2C
-        encoding: UTF-8
-        doc: "sol_volt_xn"
-      - id: sol_volt_yp_str
+        encoding: ASCII
+        doc: "sol_volt_xn fractional part"
+      - id: sol_volt_yp_int_str
+        type: str
+        terminator: 0x2E
+        encoding: ASCII
+        doc: "sol_volt_yp integer part"
+      - id: sol_volt_yp_frac_str
         type: str
         terminator: 0x2C
-        encoding: UTF-8
-        doc: "sol_volt_yp"
-      - id: sol_volt_yn_str
+        encoding: ASCII
+        doc: "sol_volt_yp fractional part"
+      - id: sol_volt_yn_int_str
+        type: str
+        terminator: 0x2E
+        encoding: ASCII
+        doc: "sol_volt_yn integer part"
+      - id: sol_volt_yn_frac_str
         type: str
         terminator: 0x2C
-        encoding: UTF-8
-        doc: "sol_volt_yn"
-      - id: sol_volt_zp_str
+        encoding: ASCII
+        doc: "sol_volt_yn fractional part"
+      - id: sol_volt_zp_int_str
+        type: str
+        terminator: 0x2E
+        encoding: ASCII
+        doc: "sol_volt_zp integer part"
+      - id: sol_volt_zp_frac_str
         type: str
         size-eos: true
-        encoding: UTF-8
-        doc: "sol_volt_zp"
+        encoding: ASCII
+        doc: "sol_volt_zp fractional part"
+
+    instances:
+      sol_temp_xp_f:
+        value: 'sol_temp_xp_int_str.to_i >= 0 ? (sol_temp_xp_int_str.to_i + sol_temp_xp_frac_str.to_i / 100.0) : (sol_temp_xp_int_str.to_i - sol_temp_xp_frac_str.to_i / 100.0)'
+      sol_temp_xn_f:
+        value: 'sol_temp_xn_int_str.to_i >= 0 ? (sol_temp_xn_int_str.to_i + sol_temp_xn_frac_str.to_i / 100.0) : (sol_temp_xn_int_str.to_i - sol_temp_xn_frac_str.to_i / 100.0)'
+      sol_temp_yp_f:
+        value: 'sol_temp_yp_int_str.to_i >= 0 ? (sol_temp_yp_int_str.to_i + sol_temp_yp_frac_str.to_i / 100.0) : (sol_temp_yp_int_str.to_i - sol_temp_yp_frac_str.to_i / 100.0)'
+      sol_temp_yn_f:
+        value: 'sol_temp_yn_int_str.to_i >= 0 ? (sol_temp_yn_int_str.to_i + sol_temp_yn_frac_str.to_i / 100.0) : (sol_temp_yn_int_str.to_i - sol_temp_yn_frac_str.to_i / 100.0)'
+      sol_temp_zp_f:
+        value: 'sol_temp_zp_int_str.to_i >= 0 ? (sol_temp_zp_int_str.to_i + sol_temp_zp_frac_str.to_i / 100.0) : (sol_temp_zp_int_str.to_i - sol_temp_zp_frac_str.to_i / 100.0)'
+      sol_volt_xp_f:
+        value: 'sol_volt_xp_int_str.to_i >= 0 ? (sol_volt_xp_int_str.to_i + sol_volt_xp_frac_str.to_i / 100.0) : (sol_volt_xp_int_str.to_i - sol_volt_xp_frac_str.to_i / 100.0)'
+      sol_volt_xn_f:
+        value: 'sol_volt_xn_int_str.to_i >= 0 ? (sol_volt_xn_int_str.to_i + sol_volt_xn_frac_str.to_i / 100.0) : (sol_volt_xn_int_str.to_i - sol_volt_xn_frac_str.to_i / 100.0)'
+      sol_volt_yp_f:
+        value: 'sol_volt_yp_int_str.to_i >= 0 ? (sol_volt_yp_int_str.to_i + sol_volt_yp_frac_str.to_i / 100.0) : (sol_volt_yp_int_str.to_i - sol_volt_yp_frac_str.to_i / 100.0)'
+      sol_volt_yn_f:
+        value: 'sol_volt_yn_int_str.to_i >= 0 ? (sol_volt_yn_int_str.to_i + sol_volt_yn_frac_str.to_i / 100.0) : (sol_volt_yn_int_str.to_i - sol_volt_yn_frac_str.to_i / 100.0)'
+      sol_volt_zp_f:
+        value: 'sol_volt_zp_int_str.to_i >= 0 ? (sol_volt_zp_int_str.to_i + sol_volt_zp_frac_str.to_i / 100.0) : (sol_volt_zp_int_str.to_i - sol_volt_zp_frac_str.to_i / 100.0)'
 
 
   eps:
@@ -489,7 +575,7 @@ types:
         size-eos: true
         encoding: UTF-8
         doc: "eps_ch6"
-  
+
     instances:
       eps_uptime:
         value: eps_uptime_str.to_i
