@@ -5,77 +5,259 @@ meta:
   endian: be
 doc:  |
 
-  :field dest_callsign: ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign
-  :field src_callsign: ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign
-  :field src_ssid: ax25_frame.ax25_header.src_ssid_raw.ssid
-  :field dest_ssid: ax25_frame.ax25_header.dest_ssid_raw.ssid
-  :field rpt_callsign: ax25_frame.ax25_header.repeater.rpt_instance[0].rpt_callsign_raw.callsign_ror.callsign
-  :field ctl: ax25_frame.ax25_header.ctl
-  :field pid: ax25_frame.data.pid
-  :field monitor: ax25_frame.data.ax25_info.monitor
-  :field packet_type_q: ax25_frame.data.ax25_info.packet_type_q
-  :field item_count: ax25_frame.data.ax25_info.item_count
-  :field message: ax25_frame.data.ax25_info.body.message
+  :field cw_uptime_total: id1.id2.uptime_total
+  :field cw_reset_number: id1.id2.reset_number
+  :field cw_temp_mcu: id1.id2.temp_mcu
+  :field cw_temp_pa: id1.id2.temp_pa
+  :field cw_beacon: id1.id2.cw_beacon
 
-  :field obc_sys_stat: ax25_frame.data.ax25_info.body.obc_sys_stat
-  :field obc_sat_opmode: ax25_frame.data.ax25_info.body.obc_sat_opmode
-  :field obc_cpu_load_perc: ax25_frame.data.ax25_info.body.obc_cpu_load_perc
-  :field obc_uptime: ax25_frame.data.ax25_info.body.obc_uptime
-  :field obc_uptime_tot: ax25_frame.data.ax25_info.body.obc_uptime_tot
-  :field obc_unix_time: ax25_frame.data.ax25_info.body.obc_unix_time
-  :field obc_last_err: ax25_frame.data.ax25_info.body.obc_last_err
-  :field obc_temp_mcu_f: ax25_frame.data.ax25_info.body.obc_temp_mcu_f
-  :field obc_temp_ext_f: ax25_frame.data.ax25_info.body.obc_temp_ext_f
+  :field digi_dest_callsign: id1.id2.id3.ax25_frame.ax25_header.dest_callsign_raw.callsign_ror.callsign
+  :field digi_src_callsign: id1.id2.id3.ax25_frame.ax25_header.src_callsign_raw.callsign_ror.callsign
+  :field digi_src_ssid: id1.id2.id3.ax25_frame.ax25_header.src_ssid_raw.ssid
+  :field digi_dest_ssid: id1.id2.id3.ax25_frame.ax25_header.dest_ssid_raw.ssid
+  :field rpt_instance___callsign: id1.id2.id3.ax25_frame.ax25_header.repeater.rpt_instance.___.rpt_callsign_raw.callsign_ror.callsign
+  :field rpt_instance___ssid: id1.id2.id3.ax25_frame.ax25_header.repeater.rpt_instance.___.rpt_ssid_raw.ssid
+  :field rpt_instance___hbit: id1.id2.id3.ax25_frame.ax25_header.repeater.rpt_instance.___.rpt_ssid_raw.hbit
+  :field digi_ctl: id1.id2.id3.ax25_frame.ax25_header.ctl
+  :field digi_pid: id1.id2.id3.ax25_frame.ax25_header.pid
+  :field digi_message: id1.id2.id3.ax25_frame.ax25_info.digi_message
 
-  :field mrg_uptime: ax25_frame.data.ax25_info.body.mrg_uptime
-  :field mrg_uptime_tot: ax25_frame.data.ax25_info.body.mrg_uptime_tot
-  :field mrg_reset_cnt: ax25_frame.data.ax25_info.body.mrg_reset_cnt
-  :field mrg_rf_reset_cnt: ax25_frame.data.ax25_info.body.mrg_rf_reset_cnt
-  :field mrg_temp_mcu: ax25_frame.data.ax25_info.body.mrg_temp_mcu
-  :field mrg_temp_rf: ax25_frame.data.ax25_info.body.mrg_temp_rf
-  :field mrg_temp_pa: ax25_frame.data.ax25_info.body.mrg_temp_pa
-  :field mrg_digipeater_cnt: ax25_frame.data.ax25_info.body.mrg_digipeater_cnt
-  :field mrg_last_digipeater: ax25_frame.data.ax25_info.body.mrg_last_digipeater
-  :field mrg_rx_packet_cnt: ax25_frame.data.ax25_info.body.mrg_rx_packet_cnt
-  :field mrg_tx_packet_cnt: ax25_frame.data.ax25_info.body.mrg_tx_packet_cnt
-  :field mrg_act_rssi_raw: ax25_frame.data.ax25_info.body.mrg_act_rssi_raw
-  :field mrg_dcd_rssi_raw: ax25_frame.data.ax25_info.body.mrg_dcd_rssi_raw
+  :field dest_callsign: id1.id2.id3.id4.ax25_header.dest_callsign_raw.callsign_ror.callsign
+  :field src_callsign: id1.id2.id3.id4.ax25_header.src_callsign_raw.callsign_ror.callsign
+  :field src_ssid: id1.id2.id3.id4.ax25_header.src_ssid_raw.ssid
+  :field dest_ssid: id1.id2.id3.id4.ax25_header.dest_ssid_raw.ssid
+  :field rpt_callsign: id1.id2.id3.id4.ax25_header.repeater.rpt_instance[0].rpt_callsign_raw.callsign_ror.callsign
+  :field ctl: id1.id2.id3.id4.ax25_header.ctl
+  :field pid: id1.id2.id3.id4.data.pid
+  :field monitor: id1.id2.id3.id4.data.ax25_info.monitor
+  :field packet_type_q: id1.id2.id3.id4.data.ax25_info.packet_type_q
+  :field item_count: id1.id2.id3.id4.data.ax25_info.item_count
+  :field message: id1.id2.id3.id4.data.ax25_info.body.message
 
-  :field sol_temp_xp_f: ax25_frame.data.ax25_info.body.sol_temp_xp_f
-  :field sol_temp_xn_f: ax25_frame.data.ax25_info.body.sol_temp_xn_f
-  :field sol_temp_yp_f: ax25_frame.data.ax25_info.body.sol_temp_yp_f
-  :field sol_temp_yn_f: ax25_frame.data.ax25_info.body.sol_temp_yn_f
-  :field sol_temp_zp_f: ax25_frame.data.ax25_info.body.sol_temp_zp_f
-  :field sol_volt_xp_f: ax25_frame.data.ax25_info.body.sol_volt_xp_f
-  :field sol_volt_xn_f: ax25_frame.data.ax25_info.body.sol_volt_xn_f
-  :field sol_volt_yp_f: ax25_frame.data.ax25_info.body.sol_volt_yp_f
-  :field sol_volt_yn_f: ax25_frame.data.ax25_info.body.sol_volt_yn_f
-  :field sol_volt_zp_f: ax25_frame.data.ax25_info.body.sol_volt_zp_f
+  :field obc_sys_stat: id1.id2.id3.id4.data.ax25_info.body.obc_sys_stat
+  :field obc_sat_opmode: id1.id2.id3.id4.data.ax25_info.body.obc_sat_opmode
+  :field obc_cpu_load_perc: id1.id2.id3.id4.data.ax25_info.body.obc_cpu_load_perc
+  :field obc_uptime: id1.id2.id3.id4.data.ax25_info.body.obc_uptime
+  :field obc_uptime_tot: id1.id2.id3.id4.data.ax25_info.body.obc_uptime_tot
+  :field obc_unix_time: id1.id2.id3.id4.data.ax25_info.body.obc_unix_time
+  :field obc_last_err: id1.id2.id3.id4.data.ax25_info.body.obc_last_err
+  :field obc_temp_mcu_f: id1.id2.id3.id4.data.ax25_info.body.obc_temp_mcu_f
+  :field obc_temp_ext_f: id1.id2.id3.id4.data.ax25_info.body.obc_temp_ext_f
+  :field obc_beacon_raw: id1.id2.id3.id4.data.ax25_info.body.obc_beacon_raw
 
-  :field eps_uptime: ax25_frame.data.ax25_info.body.eps_uptime
-  :field eps_uptime_tot: ax25_frame.data.ax25_info.body.eps_uptime_tot
-  :field eps_reset_cnt: ax25_frame.data.ax25_info.body.eps_reset_cnt
-  :field eps_temp_board: ax25_frame.data.ax25_info.body.eps_temp_board
-  :field eps_temp_bat: ax25_frame.data.ax25_info.body.eps_temp_bat
-  :field eps_bat_charge: ax25_frame.data.ax25_info.body.eps_bat_charge
-  :field eps_bat_in: ax25_frame.data.ax25_info.body.eps_bat_in
-  :field eps_bat_out: ax25_frame.data.ax25_info.body.eps_bat_out
-  :field eps_unreg: ax25_frame.data.ax25_info.body.eps_unreg
-  :field eps_ch1: ax25_frame.data.ax25_info.body.eps_ch1
-  :field eps_ch2: ax25_frame.data.ax25_info.body.eps_ch2
-  :field eps_ch3: ax25_frame.data.ax25_info.body.eps_ch3
-  :field eps_ch4: ax25_frame.data.ax25_info.body.eps_ch4
-  :field eps_ch5: ax25_frame.data.ax25_info.body.eps_ch5
-  :field eps_ch6: ax25_frame.data.ax25_info.body.eps_ch6
+  :field mrg_uptime: id1.id2.id3.id4.data.ax25_info.body.mrg_uptime
+  :field mrg_uptime_tot: id1.id2.id3.id4.data.ax25_info.body.mrg_uptime_tot
+  :field mrg_reset_cnt: id1.id2.id3.id4.data.ax25_info.body.mrg_reset_cnt
+  :field mrg_rf_reset_cnt: id1.id2.id3.id4.data.ax25_info.body.mrg_rf_reset_cnt
+  :field mrg_temp_mcu: id1.id2.id3.id4.data.ax25_info.body.mrg_temp_mcu
+  :field mrg_temp_rf: id1.id2.id3.id4.data.ax25_info.body.mrg_temp_rf
+  :field mrg_temp_pa: id1.id2.id3.id4.data.ax25_info.body.mrg_temp_pa
+  :field mrg_digipeater_cnt: id1.id2.id3.id4.data.ax25_info.body.mrg_digipeater_cnt
+  :field mrg_last_digipeater: id1.id2.id3.id4.data.ax25_info.body.mrg_last_digipeater
+  :field mrg_rx_packet_cnt: id1.id2.id3.id4.data.ax25_info.body.mrg_rx_packet_cnt
+  :field mrg_tx_packet_cnt: id1.id2.id3.id4.data.ax25_info.body.mrg_tx_packet_cnt
+  :field mrg_act_rssi_raw: id1.id2.id3.id4.data.ax25_info.body.mrg_act_rssi_raw
+  :field mrg_dcd_rssi_raw: id1.id2.id3.id4.data.ax25_info.body.mrg_dcd_rssi_raw
+  :field mrg_beacon_raw: id1.id2.id3.id4.data.ax25_info.body.mrg_beacon_raw
+
+  :field sol_temp_xp_f: id1.id2.id3.id4.data.ax25_info.body.sol_temp_xp_f
+  :field sol_temp_xn_f: id1.id2.id3.id4.data.ax25_info.body.sol_temp_xn_f
+  :field sol_temp_yp_f: id1.id2.id3.id4.data.ax25_info.body.sol_temp_yp_f
+  :field sol_temp_yn_f: id1.id2.id3.id4.data.ax25_info.body.sol_temp_yn_f
+  :field sol_temp_zp_f: id1.id2.id3.id4.data.ax25_info.body.sol_temp_zp_f
+  :field sol_volt_xp_f: id1.id2.id3.id4.data.ax25_info.body.sol_volt_xp_f
+  :field sol_volt_xn_f: id1.id2.id3.id4.data.ax25_info.body.sol_volt_xn_f
+  :field sol_volt_yp_f: id1.id2.id3.id4.data.ax25_info.body.sol_volt_yp_f
+  :field sol_volt_yn_f: id1.id2.id3.id4.data.ax25_info.body.sol_volt_yn_f
+  :field sol_volt_zp_f: id1.id2.id3.id4.data.ax25_info.body.sol_volt_zp_f
+  :field sol_beacon_raw: id1.id2.id3.id4.data.ax25_info.body.sol_beacon_raw
+
+  :field eps_uptime: id1.id2.id3.id4.data.ax25_info.body.eps_uptime
+  :field eps_uptime_tot: id1.id2.id3.id4.data.ax25_info.body.eps_uptime_tot
+  :field eps_reset_cnt: id1.id2.id3.id4.data.ax25_info.body.eps_reset_cnt
+  :field eps_temp_board: id1.id2.id3.id4.data.ax25_info.body.eps_temp_board
+  :field eps_temp_bat: id1.id2.id3.id4.data.ax25_info.body.eps_temp_bat
+  :field eps_bat_charge: id1.id2.id3.id4.data.ax25_info.body.eps_bat_charge
+  :field eps_bat_in: id1.id2.id3.id4.data.ax25_info.body.eps_bat_in
+  :field eps_bat_out: id1.id2.id3.id4.data.ax25_info.body.eps_bat_out
+  :field eps_unreg: id1.id2.id3.id4.data.ax25_info.body.eps_unreg
+  :field eps_ch1: id1.id2.id3.id4.data.ax25_info.body.eps_ch1
+  :field eps_ch2: id1.id2.id3.id4.data.ax25_info.body.eps_ch2
+  :field eps_ch3: id1.id2.id3.id4.data.ax25_info.body.eps_ch3
+  :field eps_ch4: id1.id2.id3.id4.data.ax25_info.body.eps_ch4
+  :field eps_ch5: id1.id2.id3.id4.data.ax25_info.body.eps_ch5
+  :field eps_ch6: id1.id2.id3.id4.data.ax25_info.body.eps_ch6
+  :field eps_beacon_raw: id1.id2.id3.id4.data.ax25_info.body.eps_beacon_raw
 
 #-------------------------------------------------------------
 
 seq:
-  - id: ax25_frame
-    type: ax25_frame
-    doc-ref: "https://www.tapr.org/pub_ax25.html"
+  - id: id1
+    type: type1
 
 types:
+  type1:
+# checking for CW
+    seq:
+      - id: id2
+        type:
+          switch-on: message_type1
+          cases:
+            0x6465206F6B306B73: cw_message # de ok0kst
+            _: not_cw_message
+
+    instances:
+      message_type1:
+        type: u8
+        pos: 0
+
+  cw_message:
+    seq:
+      - id: de_ok0kst
+        type: str
+        size: 13
+        encoding: ASCII
+        valid: '"de ok0kst = u"' # 64 65 20 6F 6B 30 6B 73 74 20 3D 20 75
+
+      - id: uptime_total_raw
+        type: str
+        terminator: 0x72  # r
+        encoding: UTF-8
+
+      - id: reset_number_raw
+        type: str
+        terminator: 0x74  # t
+        encoding: UTF-8
+
+      - id: temp_mcu_raw
+        type: str
+        terminator: 0x70  # p
+        encoding: UTF-8
+
+      - id: temp_pa_raw
+        type: str
+        encoding: UTF-8
+        terminator: 0x20 #  "space"
+
+      - id: ar
+        type: str
+        encoding: UTF-8
+        size: 2
+        valid: '"ar"' # 61 72
+
+    instances:
+      uptime_total:
+        value: uptime_total_raw.to_i
+      reset_number:
+        value: reset_number_raw.to_i
+      temp_mcu:
+        value: temp_mcu_raw.to_i
+      temp_pa:
+        value: temp_pa_raw.to_i
+      cw_beacon:
+        value: '"de ok0kst = u"+uptime_total_raw+"r"+reset_number_raw+"t"+temp_mcu_raw+"p"+temp_pa_raw'
+
+# checking for Digi
+  not_cw_message:
+    seq:
+      - id: id3
+        type:
+          switch-on: message_type2
+          cases:
+            0x9E966096: digi # OK0K
+            _: not_digi # going to telemetry beacons
+
+    instances:
+      message_type2:
+        type: u4
+        pos: 14 # beginning of digi callsign
+
+  digi:
+    seq:
+      - id: ax25_frame
+        type: ax25_frame
+
+    types:
+      ax25_frame:
+        seq:
+          - id: ax25_header
+            type: ax25_header
+          - id: ax25_info
+            type: ax25_info_data
+            size-eos: true
+
+      ax25_info_data:
+        seq:
+          - id: digi_message
+            type: str
+            encoding: utf-8
+            size-eos: true
+
+      ax25_header:
+        seq:
+          - id: dest_callsign_raw
+            type: callsign_raw
+          - id: dest_ssid_raw
+            type: ssid_mask
+          - id: src_callsign_raw
+            type: callsign_raw
+          - id: src_ssid_raw
+            type: ssid_mask
+          - id: repeater
+            type: repeater
+            if: (src_ssid_raw.ssid_mask & 0x01) == 0
+            doc: 'Repeater flag is set!'
+          - id: ctl
+            type: u1
+          - id: pid
+            type: u1
+
+      repeater:
+        seq:
+          - id: rpt_instance
+            type: repeaters
+            repeat: until
+            repeat-until: ((_.rpt_ssid_raw.ssid_mask & 0x1) == 0x1)
+            doc: 'Repeat until no repeater flag is set!'
+
+      repeaters:
+        seq:
+          - id: rpt_callsign_raw
+            type: callsign_raw
+          - id: rpt_ssid_raw
+            type: ssid_mask
+
+      callsign_raw:
+        seq:
+          - id: callsign_ror
+            process: ror(1)
+            size: 6
+            type: callsign
+
+      callsign:
+        seq:
+          - id: callsign
+            type: str
+            encoding: ASCII
+            size: 6
+
+      ssid_mask:
+        seq:
+          - id: ssid_mask
+            type: u1
+        instances:
+          ssid:
+            value: (ssid_mask & 0x1f) >> 1
+          hbit:
+            value: (ssid_mask & 0x80) >> 7
+
+# checking for AX.25 telemetry beacons
+  not_digi:
+    seq:
+      - id: id4
+        type: ax25_frame
+        doc-ref: "https://www.tapr.org/pub_ax25.html"
+
   ax25_frame:
     seq:
       - id: ax25_header
@@ -176,8 +358,16 @@ types:
             14: mrg
             10: sol
             15: eps
+            _: message
 
 # ---------------------------------------------------------
+
+  message:
+    seq:
+      - id: message
+        type: str
+        encoding: UTF-8
+        size-eos: true
 
   item_counter_t:
     seq:
@@ -270,6 +460,8 @@ types:
         value: 'obc_temp_mcu_int_str.to_i >= 0 ? (obc_temp_mcu_int_str.to_i + obc_temp_mcu_frac_str.to_i / 100.0) : (obc_temp_mcu_int_str.to_i - obc_temp_mcu_frac_str.to_i / 100.0)'
       obc_temp_ext_f:
         value: 'obc_temp_ext_int_str.to_i >= 0 ? (obc_temp_ext_int_str.to_i + obc_temp_ext_frac_str.to_i / 100.0) : (obc_temp_ext_int_str.to_i - obc_temp_ext_frac_str.to_i / 100.0)'
+      obc_beacon_raw:
+        value: 'obc_sys_stat_str+","+obc_sat_opmode_str+","+obc_cpu_load_perc_str+","+obc_uptime_str+","+obc_uptime_tot_str+","+obc_unix_time_str+","+obc_last_err_str+","+obc_temp_mcu_int_str+"."+obc_temp_mcu_frac_str+","+obc_temp_ext_int_str+"."+obc_temp_ext_frac_str'
 
   mrg:
     seq:
@@ -371,6 +563,8 @@ types:
         value: ((mrg_act_rssi_raw_str.to_i /2) - 134)
       mrg_dcd_rssi_raw:
         value: ((mrg_dcd_rssi_raw_str.to_i /2) - 134)
+      mrg_beacon_raw:
+        value: '"U,"+mrg_uptime_str+","+mrg_uptime_tot_str+","+mrg_reset_cnt_str+","+mrg_rf_reset_cnt_str+","+mrg_temp_mcu_str+","+mrg_temp_rf_str+","+mrg_temp_pa_str+","+mrg_digipeater_cnt_str+","+mrg_last_digipeater_str+","+mrg_rx_packet_cnt_str+","+mrg_tx_packet_cnt_str+","+mrg_act_rssi_raw_str+","+mrg_dcd_rssi_raw_str'
 
   sol:
     seq:
@@ -496,6 +690,8 @@ types:
         value: 'sol_volt_yn_int_str.to_i >= 0 ? (sol_volt_yn_int_str.to_i + sol_volt_yn_frac_str.to_i / 100.0) : (sol_volt_yn_int_str.to_i - sol_volt_yn_frac_str.to_i / 100.0)'
       sol_volt_zp_f:
         value: 'sol_volt_zp_int_str.to_i >= 0 ? (sol_volt_zp_int_str.to_i + sol_volt_zp_frac_str.to_i / 100.0) : (sol_volt_zp_int_str.to_i - sol_volt_zp_frac_str.to_i / 100.0)'
+      sol_beacon_raw:
+        value: 'sol_temp_xp_int_str+"."+sol_temp_xp_frac_str+","+sol_temp_xn_int_str+"."+sol_temp_xn_frac_str+","+sol_temp_yp_int_str+"."+sol_temp_yp_frac_str+","+sol_temp_yn_int_str+"."+sol_temp_yn_frac_str+","+sol_temp_zp_int_str+"."+sol_temp_zp_frac_str+","+sol_volt_xp_int_str+"."+sol_volt_xp_frac_str+","+sol_volt_xn_int_str+"."+sol_volt_xn_frac_str+","+sol_volt_yp_int_str+"."+sol_volt_yp_frac_str+","+sol_volt_yn_int_str+"."+sol_volt_yn_frac_str+","+sol_volt_zp_int_str+"."+sol_volt_zp_frac_str'
 
 
   eps:
@@ -607,3 +803,5 @@ types:
         value: eps_ch5_str.to_i
       eps_ch6:
         value: eps_ch6_str.to_i
+      eps_beacon_raw:
+        value: 'eps_uptime_str+","+eps_uptime_tot_str+","+eps_reset_cnt_str+","+eps_temp_board_str+","+eps_temp_bat_str+","+eps_bat_charge_str+","+eps_bat_in_str+","+eps_bat_out_str+","+eps_unreg_str+","+eps_ch1_str+","+eps_ch2_str+","+eps_ch3_str+","+eps_ch4_str+","+eps_ch5_str+","+eps_ch6_str'

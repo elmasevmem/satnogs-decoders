@@ -267,7 +267,7 @@ Fetched 45 frames.
 - Kashiwa by DL7NDR
 - KNACKSAT-2 by EmOne
 - KOSEN-1 by DL7NDR
-- KOSTKA by OK2HAS
+- KOSTKA by OK2FIS & OK2HAS
 - Lightsail-2 by DL4PD
 - Lucky-7 by DL7NDR
 - MARINA by DL7NDR
