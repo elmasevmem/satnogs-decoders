@@ -271,6 +271,7 @@ Fetched 45 frames.
 - Lightsail-2 by DL4PD
 - Lucky-7 by DL7NDR
 - MARINA by DL7NDR
+- MIR-SAT1 extended by DL7NDR
 - NO-44 (PCSat) by DL7NDR
 - Ops-sat by deckbsd
 - Painani by DL4PD
