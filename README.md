@@ -258,7 +258,7 @@ Fetched 45 frames.
 - GHS-01 (CW) by DL7NDR
 - GRBAlpha by DL7NDR (bugfixed and extended)
 - GRBBeta by DL7NDR
-- GreenCube by K8DP
+- GreenCube by K8DP, extended by DL7NDR
 - GT-1 by dillan1
 - HADES-R by K8DP
 - HADES-ICM by K8DP
