@@ -1010,7 +1010,7 @@ types:
         type: ax25_header
       - id: payload
         type: str
-        encoding: ASCII
+        encoding: UTF-8
         size: _io.size - _io.pos - 2
       - id: fcs
         type: u2
