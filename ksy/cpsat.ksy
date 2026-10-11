@@ -17,27 +17,27 @@ doc: |
   :field m01_beacon_frame: beacon.mode_01.beacon_frame
   :field m01_cpsat_cmd_counter: beacon.mode_01.cpsat_cmd_counter
   :field m01_cpsat_err_counter: beacon.mode_01.cpsat_err_counter
-  :field m01_ant_deploy_status_packed: beacon.mode_01.ant_deploy_status_packed
+  :field m01_ant_deploy_status_packed: beacon.mode_01.ant_deploy_status_packed_present.value
   :field m01_initial_flags_packed: beacon.mode_01.initial_flags_packed
   :field m01_solar_deploy_flags: beacon.mode_01.solar_deploy_flags
   :field m01_elev_band_state: beacon.mode_01.elev_band_state
   :field m01_rs_encode_frames: beacon.mode_01.rs_encode_frames
   :field m01_leop_next_phase_idx: beacon.mode_01.leop_next_phase_idx
-  :field m01_gs_elev_x100: beacon.mode_01.gs_elev_x100_converted
+  :field m01_gs_elev_x100: beacon.mode_01.gs_elev_x100_present.value
   :field m01_build_mode: beacon.mode_01.build_mode
   :field m01_ant_verify_packed: beacon.mode_01.ant_verify_packed
-  :field m01_ant_deploy_count_0: beacon.mode_01.ant_deploy_count.0
-  :field m01_ant_deploy_count_1: beacon.mode_01.ant_deploy_count.1
-  :field m01_ant_deploy_count_2: beacon.mode_01.ant_deploy_count.2
-  :field m01_ant_deploy_count_3: beacon.mode_01.ant_deploy_count.3
-  :field m01_ant_deploy_count_b_0: beacon.mode_01.ant_deploy_count_b.0
-  :field m01_ant_deploy_count_b_1: beacon.mode_01.ant_deploy_count_b.1
-  :field m01_ant_deploy_count_b_2: beacon.mode_01.ant_deploy_count_b.2
-  :field m01_ant_deploy_count_b_3: beacon.mode_01.ant_deploy_count_b.3
-  :field m01_ant_burn_budget_pct_0: beacon.mode_01.ant_burn_budget_pct.0
-  :field m01_ant_burn_budget_pct_1: beacon.mode_01.ant_burn_budget_pct.1
-  :field m01_ant_burn_budget_pct_2: beacon.mode_01.ant_burn_budget_pct.2
-  :field m01_ant_burn_budget_pct_3: beacon.mode_01.ant_burn_budget_pct.3
+  :field m01_ant_deploy_count_0: beacon.mode_01.ant_deploy_count_0_present.value
+  :field m01_ant_deploy_count_1: beacon.mode_01.ant_deploy_count_1_present.value
+  :field m01_ant_deploy_count_2: beacon.mode_01.ant_deploy_count_2_present.value
+  :field m01_ant_deploy_count_3: beacon.mode_01.ant_deploy_count_3_present.value
+  :field m01_ant_deploy_count_b_0: beacon.mode_01.ant_deploy_count_b_0_present.value
+  :field m01_ant_deploy_count_b_1: beacon.mode_01.ant_deploy_count_b_1_present.value
+  :field m01_ant_deploy_count_b_2: beacon.mode_01.ant_deploy_count_b_2_present.value
+  :field m01_ant_deploy_count_b_3: beacon.mode_01.ant_deploy_count_b_3_present.value
+  :field m01_ant_burn_budget_pct_0: beacon.mode_01.ant_burn_budget_pct_0_present.value
+  :field m01_ant_burn_budget_pct_1: beacon.mode_01.ant_burn_budget_pct_1_present.value
+  :field m01_ant_burn_budget_pct_2: beacon.mode_01.ant_burn_budget_pct_2_present.value
+  :field m01_ant_burn_budget_pct_3: beacon.mode_01.ant_burn_budget_pct_3_present.value
   :field m01_ant_last_deploy_result_0: beacon.mode_01.ant_last_deploy_result.0
   :field m01_ant_last_deploy_result_1: beacon.mode_01.ant_last_deploy_result.1
   :field m01_ant_last_deploy_result_2: beacon.mode_01.ant_last_deploy_result.2
@@ -66,18 +66,18 @@ doc: |
   :field m01_pdm_mon_state: beacon.mode_01.pdm_mon_state
   :field m01_v_battery_voltage: beacon.mode_01.v_battery_voltage_converted
   :field m01_v_battery_current: beacon.mode_01.v_battery_current_converted
-  :field m01_ant_temperature: beacon.mode_01.ant_temperature_converted
-  :field m01_ant_temperature_b: beacon.mode_01.ant_temperature_b_converted
-  :field m01_ant_deploy_status_a_raw: beacon.mode_01.ant_deploy_status_a_raw
-  :field m01_ant_deploy_status_b_raw: beacon.mode_01.ant_deploy_status_b_raw
-  :field m01_ant_deploy_time_0: beacon.mode_01.ant_deploy_time.0
-  :field m01_ant_deploy_time_1: beacon.mode_01.ant_deploy_time.1
-  :field m01_ant_deploy_time_2: beacon.mode_01.ant_deploy_time.2
-  :field m01_ant_deploy_time_3: beacon.mode_01.ant_deploy_time.3
-  :field m01_ant_deploy_time_b_0: beacon.mode_01.ant_deploy_time_b.0
-  :field m01_ant_deploy_time_b_1: beacon.mode_01.ant_deploy_time_b.1
-  :field m01_ant_deploy_time_b_2: beacon.mode_01.ant_deploy_time_b.2
-  :field m01_ant_deploy_time_b_3: beacon.mode_01.ant_deploy_time_b.3
+  :field m01_ant_temperature: beacon.mode_01.ant_temperature_present.value
+  :field m01_ant_temperature_b: beacon.mode_01.ant_temperature_b_present.value
+  :field m01_ant_deploy_status_a_raw: beacon.mode_01.ant_deploy_status_a_raw_present.value
+  :field m01_ant_deploy_status_b_raw: beacon.mode_01.ant_deploy_status_b_raw_present.value
+  :field m01_ant_deploy_time_0: beacon.mode_01.ant_deploy_time_0_present.value
+  :field m01_ant_deploy_time_1: beacon.mode_01.ant_deploy_time_1_present.value
+  :field m01_ant_deploy_time_2: beacon.mode_01.ant_deploy_time_2_present.value
+  :field m01_ant_deploy_time_3: beacon.mode_01.ant_deploy_time_3_present.value
+  :field m01_ant_deploy_time_b_0: beacon.mode_01.ant_deploy_time_b_0_present.value
+  :field m01_ant_deploy_time_b_1: beacon.mode_01.ant_deploy_time_b_1_present.value
+  :field m01_ant_deploy_time_b_2: beacon.mode_01.ant_deploy_time_b_2_present.value
+  :field m01_ant_deploy_time_b_3: beacon.mode_01.ant_deploy_time_b_3_present.value
   :field m01_ant_command_counter: beacon.mode_01.ant_command_counter
   :field m01_ant_cmd_err_counter: beacon.mode_01.ant_cmd_err_counter
   :field m01_leop_recurring_count: beacon.mode_01.leop_recurring_count
@@ -94,13 +94,13 @@ doc: |
   :field m01_orb_tle_age_min: beacon.mode_01.orb_tle_age_min
   :field m01_orb_sat_lat_x100: beacon.mode_01.orb_sat_lat_x100_converted
   :field m01_orb_sat_lon_x100: beacon.mode_01.orb_sat_lon_x100_converted
-  :field m01_orb_sat_alt_km_x10: beacon.mode_01.orb_sat_alt_km_x10_converted
+  :field m01_orb_sat_alt_km_x10: beacon.mode_01.orb_sat_alt_km_x10_present.value
   :field m01_sc_rts_exec_bitmap_0: beacon.mode_01.sc_rts_exec_bitmap.0
   :field m01_sc_rts_exec_bitmap_1: beacon.mode_01.sc_rts_exec_bitmap.1
   :field m01_sc_rts_exec_bitmap_2: beacon.mode_01.sc_rts_exec_bitmap.2
   :field m01_cf_up_recv_pdu: beacon.mode_01.cf_up_recv_pdu
   :field m01_cf_up_recv_err: beacon.mode_01.cf_up_recv_err
-  :field m01_reboot_remaining_min: beacon.mode_01.reboot_remaining_min
+  :field m01_reboot_remaining_min: beacon.mode_01.reboot_remaining_min_present.value
   :field m01_sch_missed_tick: beacon.mode_01.sch_missed_tick
   :field m01_hs_appmon_enables: beacon.mode_01.hs_appmon_enables
   :field m01_initial_spare1: beacon.mode_01.initial_spare1
@@ -134,34 +134,34 @@ doc: |
   :field m02_cpsat_cmd_counter: beacon.mode_02.cpsat_cmd_counter
   :field m02_cpsat_err_counter: beacon.mode_02.cpsat_err_counter
   :field m02_src_stale_bits: beacon.mode_02.src_stale_bits
-  :field m02_mtq_pwm_x: beacon.mode_02.mtq_pwm_x
-  :field m02_mtq_pwm_y: beacon.mode_02.mtq_pwm_y
-  :field m02_mtq_pwm_z: beacon.mode_02.mtq_pwm_z
-  :field m02_cpu_throughput: beacon.mode_02.cpu_throughput
+  :field m02_mtq_pwm_x: beacon.mode_02.mtq_pwm_x_converted
+  :field m02_mtq_pwm_y: beacon.mode_02.mtq_pwm_y_converted
+  :field m02_mtq_pwm_z: beacon.mode_02.mtq_pwm_z_converted
+  :field m02_cpu_throughput: beacon.mode_02.cpu_throughput_converted
   :field m02_v_battery_voltage: beacon.mode_02.v_battery_voltage_converted
   :field m02_v_battery_current: beacon.mode_02.v_battery_current_converted
   :field m02_v_bat_5_v_voltage: beacon.mode_02.v_bat_5_v_voltage_converted
   :field m02_v_bat_5_v_current: beacon.mode_02.v_bat_5_v_current_converted
   :field m02_v_bat_3v3_voltage: beacon.mode_02.v_bat_3v3_voltage_converted
   :field m02_v_bat_3v3_current: beacon.mode_02.v_bat_3v3_current_converted
-  :field m02_rw_wheel_vel_x: beacon.mode_02.rw_wheel_vel_x
-  :field m02_rw_wheel_vel_y: beacon.mode_02.rw_wheel_vel_y
-  :field m02_rw_wheel_vel_z: beacon.mode_02.rw_wheel_vel_z
+  :field m02_rw_wheel_vel_x: beacon.mode_02.rw_wheel_vel_x_converted
+  :field m02_rw_wheel_vel_y: beacon.mode_02.rw_wheel_vel_y_converted
+  :field m02_rw_wheel_vel_z: beacon.mode_02.rw_wheel_vel_z_converted
   :field m02_gyro_w_x: beacon.mode_02.gyro_w_x_converted
   :field m02_gyro_w_y: beacon.mode_02.gyro_w_y_converted
   :field m02_gyro_w_z: beacon.mode_02.gyro_w_z_converted
-  :field m02_mtm_mag_x: beacon.mode_02.mtm_mag_x_converted
-  :field m02_mtm_mag_y: beacon.mode_02.mtm_mag_y_converted
-  :field m02_mtm_mag_z: beacon.mode_02.mtm_mag_z_converted
-  :field m02_accel_x: beacon.mode_02.accel_x
-  :field m02_accel_y: beacon.mode_02.accel_y
-  :field m02_accel_z: beacon.mode_02.accel_z
-  :field m02_adcs_gyro_x: beacon.mode_02.adcs_gyro_x
-  :field m02_adcs_gyro_y: beacon.mode_02.adcs_gyro_y
-  :field m02_adcs_gyro_z: beacon.mode_02.adcs_gyro_z
-  :field m02_adcs_mag_x: beacon.mode_02.adcs_mag_x
-  :field m02_adcs_mag_y: beacon.mode_02.adcs_mag_y
-  :field m02_adcs_mag_z: beacon.mode_02.adcs_mag_z
+  :field m02_mtm_mag_x: beacon.mode_02.mtm_mag_x
+  :field m02_mtm_mag_y: beacon.mode_02.mtm_mag_y
+  :field m02_mtm_mag_z: beacon.mode_02.mtm_mag_z
+  :field m02_accel_x: beacon.mode_02.accel_x_converted
+  :field m02_accel_y: beacon.mode_02.accel_y_converted
+  :field m02_accel_z: beacon.mode_02.accel_z_converted
+  :field m02_adcs_gyro_x: beacon.mode_02.adcs_gyro_x_converted
+  :field m02_adcs_gyro_y: beacon.mode_02.adcs_gyro_y_converted
+  :field m02_adcs_gyro_z: beacon.mode_02.adcs_gyro_z_converted
+  :field m02_adcs_mag_x: beacon.mode_02.adcs_mag_x_converted
+  :field m02_adcs_mag_y: beacon.mode_02.adcs_mag_y_converted
+  :field m02_adcs_mag_z: beacon.mode_02.adcs_mag_z_converted
   :field m02_storage_space_status: beacon.mode_02.storage_space_status
   :field m02_on_board_time: beacon.mode_02.on_board_time
   :field m02_get_trs_uptime: beacon.mode_02.get_trs_uptime
@@ -170,19 +170,19 @@ doc: |
   :field m02_adcs_quat_x: beacon.mode_02.adcs_quat_x_converted
   :field m02_adcs_quat_y: beacon.mode_02.adcs_quat_y_converted
   :field m02_adcs_quat_z: beacon.mode_02.adcs_quat_z_converted
-  :field m02_gps_pos_x: beacon.mode_02.gps_pos_x
-  :field m02_gps_pos_y: beacon.mode_02.gps_pos_y
-  :field m02_gps_pos_z: beacon.mode_02.gps_pos_z
-  :field m02_gps_vel_x: beacon.mode_02.gps_vel_x
-  :field m02_gps_vel_y: beacon.mode_02.gps_vel_y
-  :field m02_gps_vel_z: beacon.mode_02.gps_vel_z
+  :field m02_gps_pos_x: beacon.mode_02.gps_pos_x_converted
+  :field m02_gps_pos_y: beacon.mode_02.gps_pos_y_converted
+  :field m02_gps_pos_z: beacon.mode_02.gps_pos_z_converted
+  :field m02_gps_vel_x: beacon.mode_02.gps_vel_x_converted
+  :field m02_gps_vel_y: beacon.mode_02.gps_vel_y_converted
+  :field m02_gps_vel_z: beacon.mode_02.gps_vel_z_converted
   :field m02_batt_mode_current: beacon.mode_02.batt_mode_current
   :field m02_batt_mode_recommended: beacon.mode_02.batt_mode_recommended
   :field m02_cf_dl_last_exit_reason: beacon.mode_02.cf_dl_last_exit_reason
   :field m02_batt_voltage_source: beacon.mode_02.batt_voltage_source
   :field m02_batt_last_known_mv: beacon.mode_02.batt_last_known_mv
   :field m02_status_summary: beacon.mode_02.status_summary
-  :field m02_soc_pct: beacon.mode_02.soc_pct
+  :field m02_soc_pct: beacon.mode_02.soc_pct_present.value
   :field m02_evs_cnt_debug: beacon.mode_02.evs_cnt_debug
   :field m02_evs_cnt_info: beacon.mode_02.evs_cnt_info
   :field m02_evs_cnt_error: beacon.mode_02.evs_cnt_error
@@ -244,16 +244,16 @@ doc: |
   :field m02_cpsat_cmd_cnt: beacon.mode_02.cpsat_cmd_cnt
   :field m02_cpsat_err_cnt: beacon.mode_02.cpsat_err_cnt
   :field m02_cpsat_boot_count: beacon.mode_02.cpsat_boot_count
-  :field m03_gs_elev_deg_s8: beacon.mode_03.gs_elev_deg_s8
+  :field m03_gs_elev_deg_s8: beacon.mode_03.gs_elev_deg_s8_present.value
   :field m03_gs_elev_phase: beacon.mode_03.gs_elev_phase
   :field m03_cpsat_cmd_counter: beacon.mode_03.cpsat_cmd_counter
   :field m03_cpsat_err_counter: beacon.mode_03.cpsat_err_counter
   :field m03_pedding1: beacon.mode_03.pedding1
   :field m03_bat_motherboard_temperature: beacon.mode_03.bat_motherboard_temperature_converted
-  :field m03_bat_daughterboard_temp_0: beacon.mode_03.bat_daughterboard_temp.0
-  :field m03_bat_daughterboard_temp_1: beacon.mode_03.bat_daughterboard_temp.1
-  :field m03_bat_daughterboard_temp_2: beacon.mode_03.bat_daughterboard_temp.2
-  :field m03_bat_daughterboard_temp_3: beacon.mode_03.bat_daughterboard_temp.3
+  :field m03_bat_daughterboard_temp_0: beacon.mode_03.bat_daughterboard_temp_0_converted
+  :field m03_bat_daughterboard_temp_1: beacon.mode_03.bat_daughterboard_temp_1_converted
+  :field m03_bat_daughterboard_temp_2: beacon.mode_03.bat_daughterboard_temp_2_converted
+  :field m03_bat_daughterboard_temp_3: beacon.mode_03.bat_daughterboard_temp_3_converted
   :field m03_eps_bcr1_sa1_a_temp: beacon.mode_03.eps_bcr1_sa1_a_temp_converted
   :field m03_eps_bcr1_sa1_b_temp: beacon.mode_03.eps_bcr1_sa1_b_temp_converted
   :field m03_eps_bcr2_sa2_a_temp: beacon.mode_03.eps_bcr2_sa2_a_temp_converted
@@ -274,20 +274,20 @@ doc: |
   :field m03_eps_bcr9_sa9_b_temp: beacon.mode_03.eps_bcr9_sa9_b_temp_converted
   :field m03_eps_motherboard_temperature: beacon.mode_03.eps_motherboard_temperature_converted
   :field m03_eps_daughterboard_temp: beacon.mode_03.eps_daughterboard_temp_converted
-  :field m03_ant_temp: beacon.mode_03.ant_temp
-  :field m03_power_amplifier_temperature: beacon.mode_03.power_amplifier_temperature_converted
-  :field m03_local_oscillator_temperature: beacon.mode_03.local_oscillator_temperature_converted
-  :field m03_obc_temp_dc: beacon.mode_03.obc_temp_dc_converted
+  :field m03_ant_temp: beacon.mode_03.ant_temp_present.value
+  :field m03_power_amplifier_temperature: beacon.mode_03.power_amplifier_temperature_present.value
+  :field m03_local_oscillator_temperature: beacon.mode_03.local_oscillator_temperature_present.value
+  :field m03_obc_temp_dc: beacon.mode_03.obc_temp_dc_present.value
   :field m03_beacon_frame: beacon.mode_03.beacon_frame
   :field m03_adcs_mtq_temp_core: beacon.mode_03.adcs_mtq_temp_core
   :field m03_adcs_mtq_temp_onboard: beacon.mode_03.adcs_mtq_temp_onboard
-  :field m03_temp_bat_mother_peak: beacon.mode_03.temp_bat_mother_peak
-  :field m03_temp_bat_mother_min: beacon.mode_03.temp_bat_mother_min
-  :field m03_temp_bat_daughter_avg_peak: beacon.mode_03.temp_bat_daughter_avg_peak
-  :field m03_temp_bat_daughter_avg_min: beacon.mode_03.temp_bat_daughter_avg_min
-  :field m03_temp_eps_mother_peak: beacon.mode_03.temp_eps_mother_peak
-  :field m03_temp_eps_mother_min: beacon.mode_03.temp_eps_mother_min
-  :field m03_temp_pa_peak: beacon.mode_03.temp_pa_peak
+  :field m03_temp_bat_mother_peak: beacon.mode_03.temp_bat_mother_peak_present.value
+  :field m03_temp_bat_mother_min: beacon.mode_03.temp_bat_mother_min_present.value
+  :field m03_temp_bat_daughter_avg_peak: beacon.mode_03.temp_bat_daughter_avg_peak_present.value
+  :field m03_temp_bat_daughter_avg_min: beacon.mode_03.temp_bat_daughter_avg_min_present.value
+  :field m03_temp_eps_mother_peak: beacon.mode_03.temp_eps_mother_peak_present.value
+  :field m03_temp_eps_mother_min: beacon.mode_03.temp_eps_mother_min_present.value
+  :field m03_temp_pa_peak: beacon.mode_03.temp_pa_peak_present.value
   :field m03_pa_overtemp_edge_count: beacon.mode_03.pa_overtemp_edge_count
   :field m03_temp_hk_stale_ticks: beacon.mode_03.temp_hk_stale_ticks
   :field m03_temp_pad_0: beacon.mode_03.temp_pad.0
@@ -346,14 +346,18 @@ doc: |
   :field m04_eps_static_version: beacon.mode_04.eps_static_version
   :field m04_eps_static_checksum: beacon.mode_04.eps_static_checksum
   :field m04_eps_static_firmware_rev: beacon.mode_04.eps_static_firmware_rev
-  :field m04_eps_static_wdt_period: beacon.mode_04.eps_static_wdt_period
+  :field m04_eps_static_wdt_period: beacon.mode_04.eps_static_wdt_period_present.value
   :field m04_eps_peak_bus_current_0: beacon.mode_04.eps_peak_bus_current.0
   :field m04_eps_peak_bus_current_1: beacon.mode_04.eps_peak_bus_current.1
   :field m04_eps_peak_bus_current_2: beacon.mode_04.eps_peak_bus_current.2
   :field m04_eps_peak_bus_current_3: beacon.mode_04.eps_peak_bus_current.3
-  :field m04_eps_min_bat_voltage: beacon.mode_04.eps_min_bat_voltage
-  :field m04_eps_tbrd_mother_min: beacon.mode_04.eps_tbrd_mother_min
-  :field m04_eps_tbrd_mother_max: beacon.mode_04.eps_tbrd_mother_max
+  :field m04_eps_peak_12v_bus_current: beacon.mode_04.eps_peak_12v_bus_current
+  :field m04_eps_peak_5v_bus_current: beacon.mode_04.eps_peak_5v_bus_current
+  :field m04_eps_peak_3v3_bus_current: beacon.mode_04.eps_peak_3v3_bus_current
+  :field m04_eps_peak_bat_bus_current: beacon.mode_04.eps_peak_bat_bus_current
+  :field m04_eps_min_bat_voltage: beacon.mode_04.eps_min_bat_voltage_present.value
+  :field m04_eps_tbrd_mother_min: beacon.mode_04.eps_tbrd_mother_min_present.value
+  :field m04_eps_tbrd_mother_max: beacon.mode_04.eps_tbrd_mother_max_present.value
   :field m04_eps_pdm_lcl_trip_count_0: beacon.mode_04.eps_pdm_lcl_trip_count.0
   :field m04_eps_pdm_lcl_trip_count_1: beacon.mode_04.eps_pdm_lcl_trip_count.1
   :field m04_eps_pdm_lcl_trip_count_2: beacon.mode_04.eps_pdm_lcl_trip_count.2
@@ -368,9 +372,9 @@ doc: |
   :field m04_eps_hk_track_spare: beacon.mode_04.eps_hk_track_spare
   :field m04_padding_auto_1_0: beacon.mode_04.padding_auto_1.0
   :field m04_padding_auto_1_1: beacon.mode_04.padding_auto_1.1
-  :field m04_eps_energy_output_total: beacon.mode_04.eps_energy_output_total
-  :field m04_eps_energy_solar_total: beacon.mode_04.eps_energy_solar_total
-  :field m04_soc_pct: beacon.mode_04.soc_pct
+  :field m04_eps_energy_output_total: beacon.mode_04.eps_energy_output_total_converted
+  :field m04_eps_energy_solar_total: beacon.mode_04.eps_energy_solar_total_converted
+  :field m04_soc_pct: beacon.mode_04.soc_pct_present.value
   :field m04_soc_status: beacon.mode_04.soc_status
   :field m04_pad_tail_0: beacon.mode_04.pad_tail.0
   :field m04_pad_tail_1: beacon.mode_04.pad_tail.1
@@ -389,7 +393,7 @@ doc: |
   :field m05_bat_get_checksum: beacon.mode_05.bat_get_checksum
   :field m05_battery_output_voltage: beacon.mode_05.battery_output_voltage_converted
   :field m05_battery_current_magnitude: beacon.mode_05.battery_current_magnitude_converted
-  :field m05_battery_current_direction: beacon.mode_05.battery_current_direction
+  :field m05_battery_current_direction: beacon.mode_05.battery_current_direction_converted
   :field m05_motherboard_temperature: beacon.mode_05.motherboard_temperature_converted
   :field m05_current_draw_5v_bus: beacon.mode_05.current_draw_5v_bus_converted
   :field m05_output_voltage_5v_bus: beacon.mode_05.output_voltage_5v_bus_converted
@@ -399,19 +403,19 @@ doc: |
   :field m05_daughterboard_temp_1: beacon.mode_05.daughterboard_temp_1_converted
   :field m05_daughterboard_temp_2: beacon.mode_05.daughterboard_temp_2_converted
   :field m05_daughterboard_temp_3: beacon.mode_05.daughterboard_temp_3_converted
-  :field m05_daughterboard_heater_status_0: beacon.mode_05.daughterboard_heater_status.0
-  :field m05_daughterboard_heater_status_1: beacon.mode_05.daughterboard_heater_status.1
-  :field m05_daughterboard_heater_status_2: beacon.mode_05.daughterboard_heater_status.2
-  :field m05_daughterboard_heater_status_3: beacon.mode_05.daughterboard_heater_status.3
-  :field m05_bat_voltage_peak: beacon.mode_05.bat_voltage_peak_converted
-  :field m05_bat_voltage_min: beacon.mode_05.bat_voltage_min_converted
+  :field m05_daughterboard_heater_status_0: beacon.mode_05.daughterboard_heater_status_0_converted
+  :field m05_daughterboard_heater_status_1: beacon.mode_05.daughterboard_heater_status_1_converted
+  :field m05_daughterboard_heater_status_2: beacon.mode_05.daughterboard_heater_status_2_converted
+  :field m05_daughterboard_heater_status_3: beacon.mode_05.daughterboard_heater_status_3_converted
+  :field m05_bat_voltage_peak: beacon.mode_05.bat_voltage_peak_present.value
+  :field m05_bat_voltage_min: beacon.mode_05.bat_voltage_min_present.value
   :field m05_bat_current_peak_mag: beacon.mode_05.bat_current_peak_mag_converted
-  :field m05_bat_mother_temp_peak: beacon.mode_05.bat_mother_temp_peak_converted
-  :field m05_bat_mother_temp_min: beacon.mode_05.bat_mother_temp_min_converted
-  :field m05_bat_daughter_temp_peak_0: beacon.mode_05.bat_daughter_temp_peak_0_converted
-  :field m05_bat_daughter_temp_peak_1: beacon.mode_05.bat_daughter_temp_peak_1_converted
-  :field m05_bat_daughter_temp_peak_2: beacon.mode_05.bat_daughter_temp_peak_2_converted
-  :field m05_bat_daughter_temp_peak_3: beacon.mode_05.bat_daughter_temp_peak_3_converted
+  :field m05_bat_mother_temp_peak: beacon.mode_05.bat_mother_temp_peak_present.value
+  :field m05_bat_mother_temp_min: beacon.mode_05.bat_mother_temp_min_present.value
+  :field m05_bat_daughter_temp_peak_0: beacon.mode_05.bat_daughter_temp_peak_0_present.value
+  :field m05_bat_daughter_temp_peak_1: beacon.mode_05.bat_daughter_temp_peak_1_present.value
+  :field m05_bat_daughter_temp_peak_2: beacon.mode_05.bat_daughter_temp_peak_2_present.value
+  :field m05_bat_daughter_temp_peak_3: beacon.mode_05.bat_daughter_temp_peak_3_present.value
   :field m05_bat_heater_on_edge_count: beacon.mode_05.bat_heater_on_edge_count
   :field m05_bat_last_error_latch: beacon.mode_05.bat_last_error_latch
   :field m05_bat_hk_stale_ticks: beacon.mode_05.bat_hk_stale_ticks
@@ -435,8 +439,8 @@ doc: |
   :field m06_transmitter_current: beacon.mode_06.transmitter_current_converted
   :field m06_receiver_current: beacon.mode_06.receiver_current_converted
   :field m06_power_amplifier_current: beacon.mode_06.power_amplifier_current_converted
-  :field m06_power_amplifier_temperature: beacon.mode_06.power_amplifier_temperature_converted
-  :field m06_local_oscillator_temperature: beacon.mode_06.local_oscillator_temperature_converted
+  :field m06_power_amplifier_temperature: beacon.mode_06.power_amplifier_temperature_present.value
+  :field m06_local_oscillator_temperature: beacon.mode_06.local_oscillator_temperature_present.value
   :field m06_last_instantaneous_doppler_offset: beacon.mode_06.last_instantaneous_doppler_offset_converted
   :field m06_last_instantaneous_signal_strength: beacon.mode_06.last_instantaneous_signal_strength_converted
   :field m06_transmitter_status_dummy: beacon.mode_06.transmitter_status_dummy
@@ -459,12 +463,12 @@ doc: |
   :field m06_spare_align_1: beacon.mode_06.spare_align.1
   :field m06_rcv_pll_freq_err: beacon.mode_06.rcv_pll_freq_err
   :field m06_trs_pll_freq_err: beacon.mode_06.trs_pll_freq_err
-  :field m06_rf_rssi_peak: beacon.mode_06.rf_rssi_peak
-  :field m06_rf_rssi_min: beacon.mode_06.rf_rssi_min
-  :field m06_rf_doppler_peak_abs: beacon.mode_06.rf_doppler_peak_abs
-  :field m06_rf_rf_fwd_peak: beacon.mode_06.rf_rf_fwd_peak
-  :field m06_rf_rf_refl_peak: beacon.mode_06.rf_rf_refl_peak
-  :field m06_rf_pa_temp_peak: beacon.mode_06.rf_pa_temp_peak
+  :field m06_rf_rssi_peak: beacon.mode_06.rf_rssi_peak_present.value
+  :field m06_rf_rssi_min: beacon.mode_06.rf_rssi_min_present.value
+  :field m06_rf_doppler_peak_abs: beacon.mode_06.rf_doppler_peak_abs_converted
+  :field m06_rf_rf_fwd_peak: beacon.mode_06.rf_rf_fwd_peak_converted
+  :field m06_rf_rf_refl_peak: beacon.mode_06.rf_rf_refl_peak_converted
+  :field m06_rf_pa_temp_peak: beacon.mode_06.rf_pa_temp_peak_present.value
   :field m06_rf_pll_lock_err_peak_rcv: beacon.mode_06.rf_pll_lock_err_peak_rcv
   :field m06_rf_pll_lock_err_peak_trs: beacon.mode_06.rf_pll_lock_err_peak_trs
   :field m06_rf_hk_stale_ticks: beacon.mode_06.rf_hk_stale_ticks
@@ -493,11 +497,11 @@ doc: |
   :field m06_p9b_reserved: beacon.mode_06.p9b_reserved
   :field m06_pa_overtemp_count: beacon.mode_06.pa_overtemp_count
   :field m06_pa_overtemp_reserved: beacon.mode_06.pa_overtemp_reserved
-  :field m06_pcb_temperature: beacon.mode_06.pcb_temperature
+  :field m06_pcb_temperature: beacon.mode_06.pcb_temperature_present.value
   :field m06_pcb_temp_reserved: beacon.mode_06.pcb_temp_reserved
   :field m06_transponder_rssi_raw: beacon.mode_06.transponder_rssi_raw
-  :field m06_last_trans_reflected_raw: beacon.mode_06.last_trans_reflected_raw
-  :field m06_last_trans_forward_raw: beacon.mode_06.last_trans_forward_raw
+  :field m06_last_trans_reflected_raw: beacon.mode_06.last_trans_reflected_raw_converted
+  :field m06_last_trans_forward_raw: beacon.mode_06.last_trans_forward_raw_converted
   :field m06_p18_reserved: beacon.mode_06.p18_reserved
   :field m06_receiver_error_count: beacon.mode_06.receiver_error_count
   :field m06_i2c_error_count: beacon.mode_06.i2c_error_count
@@ -510,19 +514,19 @@ doc: |
   :field m06_high_reflected_last_time: beacon.mode_06.high_reflected_last_time
   :field m06_rcv_reset_last_time: beacon.mode_06.rcv_reset_last_time
   :field m06_trs_reset_last_time: beacon.mode_06.trs_reset_last_time
-  :field m06_rf_forward_peak: beacon.mode_06.rf_forward_peak
-  :field m06_pa_current_peak: beacon.mode_06.pa_current_peak
-  :field m06_reflected_peak: beacon.mode_06.reflected_peak
-  :field m06_pa_temp_peak: beacon.mode_06.pa_temp_peak
-  :field m06_pa_temp_min: beacon.mode_06.pa_temp_min
-  :field m06_lo_temp_peak: beacon.mode_06.lo_temp_peak
-  :field m06_lo_temp_min: beacon.mode_06.lo_temp_min
-  :field m06_pcb_temp_peak: beacon.mode_06.pcb_temp_peak
-  :field m06_pcb_temp_min: beacon.mode_06.pcb_temp_min
-  :field m06_rssi_peak: beacon.mode_06.rssi_peak
-  :field m06_rssi_min: beacon.mode_06.rssi_min
-  :field m06_doppler_peak: beacon.mode_06.doppler_peak
-  :field m06_doppler_min: beacon.mode_06.doppler_min
+  :field m06_rf_forward_peak: beacon.mode_06.rf_forward_peak_converted
+  :field m06_pa_current_peak: beacon.mode_06.pa_current_peak_converted
+  :field m06_reflected_peak: beacon.mode_06.reflected_peak_converted
+  :field m06_pa_temp_peak: beacon.mode_06.pa_temp_peak_present.value
+  :field m06_pa_temp_min: beacon.mode_06.pa_temp_min_present.value
+  :field m06_lo_temp_peak: beacon.mode_06.lo_temp_peak_present.value
+  :field m06_lo_temp_min: beacon.mode_06.lo_temp_min_present.value
+  :field m06_pcb_temp_peak: beacon.mode_06.pcb_temp_peak_present.value
+  :field m06_pcb_temp_min: beacon.mode_06.pcb_temp_min_present.value
+  :field m06_rssi_peak: beacon.mode_06.rssi_peak_present.value
+  :field m06_rssi_min: beacon.mode_06.rssi_min_present.value
+  :field m06_doppler_peak: beacon.mode_06.doppler_peak_present.value
+  :field m06_doppler_min: beacon.mode_06.doppler_min_present.value
   :field m06_padding_auto_1_0: beacon.mode_06.padding_auto_1.0
   :field m06_padding_auto_1_1: beacon.mode_06.padding_auto_1.1
   :field m06_i2c_total_count: beacon.mode_06.i2c_total_count
@@ -532,6 +536,7 @@ doc: |
   :field m06_transponder_rssi_threshold: beacon.mode_06.transponder_rssi_threshold
   :field m06_transponder_input_freq_khz_lo: beacon.mode_06.transponder_input_freq_khz_lo
   :field m06_transponder_input_freq_khz_hi: beacon.mode_06.transponder_input_freq_khz_hi
+  :field m06_transponder_input_freq_khz: beacon.mode_06.transponder_input_freq_khz
   :field m06_ci_ingest_count: beacon.mode_06.ci_ingest_count
   :field m06_ci_ingest_err: beacon.mode_06.ci_ingest_err
   :field m06_rx_buffer_frame_count: beacon.mode_06.rx_buffer_frame_count
@@ -543,15 +548,15 @@ doc: |
   :field m07_spare: beacon.mode_07.spare
   :field m07_command_counter: beacon.mode_07.command_counter
   :field m07_cmd_err_counter: beacon.mode_07.cmd_err_counter
-  :field m07_dss_payload_dss_dir1_x: beacon.mode_07.dss_payload_dss_dir1_x
-  :field m07_dss_payload_dss_dir1_y: beacon.mode_07.dss_payload_dss_dir1_y
-  :field m07_dss_payload_dss_dir1_z: beacon.mode_07.dss_payload_dss_dir1_z
-  :field m07_dss_payload_dss_dir2_x: beacon.mode_07.dss_payload_dss_dir2_x
-  :field m07_dss_payload_dss_dir2_y: beacon.mode_07.dss_payload_dss_dir2_y
-  :field m07_dss_payload_dss_dir2_z: beacon.mode_07.dss_payload_dss_dir2_z
-  :field m07_dss_payload_dss_dir3_x: beacon.mode_07.dss_payload_dss_dir3_x
-  :field m07_dss_payload_dss_dir3_y: beacon.mode_07.dss_payload_dss_dir3_y
-  :field m07_dss_payload_dss_dir3_z: beacon.mode_07.dss_payload_dss_dir3_z
+  :field m07_dss_payload_dss_dir1_x: beacon.mode_07.dss_payload_dss_dir1_x_converted
+  :field m07_dss_payload_dss_dir1_y: beacon.mode_07.dss_payload_dss_dir1_y_converted
+  :field m07_dss_payload_dss_dir1_z: beacon.mode_07.dss_payload_dss_dir1_z_converted
+  :field m07_dss_payload_dss_dir2_x: beacon.mode_07.dss_payload_dss_dir2_x_converted
+  :field m07_dss_payload_dss_dir2_y: beacon.mode_07.dss_payload_dss_dir2_y_converted
+  :field m07_dss_payload_dss_dir2_z: beacon.mode_07.dss_payload_dss_dir2_z_converted
+  :field m07_dss_payload_dss_dir3_x: beacon.mode_07.dss_payload_dss_dir3_x_converted
+  :field m07_dss_payload_dss_dir3_y: beacon.mode_07.dss_payload_dss_dir3_y_converted
+  :field m07_dss_payload_dss_dir3_z: beacon.mode_07.dss_payload_dss_dir3_z_converted
   :field m07_dss_payload_padding1_0: beacon.mode_07.dss_payload_padding1.0
   :field m07_dss_payload_padding1_1: beacon.mode_07.dss_payload_padding1.1
   :field m07_dss_payload_padding1_2: beacon.mode_07.dss_payload_padding1.2
@@ -566,16 +571,17 @@ doc: |
   :field m07_gps_payload_padding1_5: beacon.mode_07.gps_payload_padding1.5
   :field m07_gps_payload_padding1_6: beacon.mode_07.gps_payload_padding1.6
   :field m07_gps_payload_jd_int: beacon.mode_07.gps_payload_jd_int
-  :field m07_gps_payload_jd_frac: beacon.mode_07.gps_payload_jd_frac
-  :field m07_gps_payload_gps_pos_x: beacon.mode_07.gps_payload_gps_pos_x
-  :field m07_gps_payload_gps_pos_y: beacon.mode_07.gps_payload_gps_pos_y
-  :field m07_gps_payload_gps_pos_z: beacon.mode_07.gps_payload_gps_pos_z
-  :field m07_gps_payload_gps_vel_x: beacon.mode_07.gps_payload_gps_vel_x
-  :field m07_gps_payload_gps_vel_y: beacon.mode_07.gps_payload_gps_vel_y
-  :field m07_gps_payload_gps_vel_z: beacon.mode_07.gps_payload_gps_vel_z
-  :field m07_mtq_payload_mtq_pwm_duty_0: beacon.mode_07.mtq_payload_mtq_pwm_duty.0
-  :field m07_mtq_payload_mtq_pwm_duty_1: beacon.mode_07.mtq_payload_mtq_pwm_duty.1
-  :field m07_mtq_payload_mtq_pwm_duty_2: beacon.mode_07.mtq_payload_mtq_pwm_duty.2
+  :field m07_gps_payload_jd_frac: beacon.mode_07.gps_payload_jd_frac_converted
+  :field m07_gps_jd: beacon.mode_07.gps_jd_present.value
+  :field m07_gps_payload_gps_pos_x: beacon.mode_07.gps_payload_gps_pos_x_converted
+  :field m07_gps_payload_gps_pos_y: beacon.mode_07.gps_payload_gps_pos_y_converted
+  :field m07_gps_payload_gps_pos_z: beacon.mode_07.gps_payload_gps_pos_z_converted
+  :field m07_gps_payload_gps_vel_x: beacon.mode_07.gps_payload_gps_vel_x_converted
+  :field m07_gps_payload_gps_vel_y: beacon.mode_07.gps_payload_gps_vel_y_converted
+  :field m07_gps_payload_gps_vel_z: beacon.mode_07.gps_payload_gps_vel_z_converted
+  :field m07_mtq_payload_mtq_pwm_duty_0: beacon.mode_07.mtq_payload_mtq_pwm_duty_0_converted
+  :field m07_mtq_payload_mtq_pwm_duty_1: beacon.mode_07.mtq_payload_mtq_pwm_duty_1_converted
+  :field m07_mtq_payload_mtq_pwm_duty_2: beacon.mode_07.mtq_payload_mtq_pwm_duty_2_converted
   :field m07_mtq_payload_mtq_direction_0: beacon.mode_07.mtq_payload_mtq_direction.0
   :field m07_mtq_payload_mtq_direction_1: beacon.mode_07.mtq_payload_mtq_direction.1
   :field m07_mtq_payload_mtq_direction_2: beacon.mode_07.mtq_payload_mtq_direction.2
@@ -586,11 +592,11 @@ doc: |
   :field m07_mtq_payload_mtq_current_3: beacon.mode_07.mtq_payload_mtq_current.3
   :field m07_mtq_payload_mtq_current_4: beacon.mode_07.mtq_payload_mtq_current.4
   :field m07_mtq_payload_mtq_current_5: beacon.mode_07.mtq_payload_mtq_current.5
-  :field m07_mtq_payload_mtq_momentum_0: beacon.mode_07.mtq_payload_mtq_momentum.0
-  :field m07_mtq_payload_mtq_momentum_1: beacon.mode_07.mtq_payload_mtq_momentum.1
-  :field m07_mtq_payload_mtq_momentum_2: beacon.mode_07.mtq_payload_mtq_momentum.2
-  :field m07_mtq_payload_mtq_temp_core: beacon.mode_07.mtq_payload_mtq_temp_core
-  :field m07_mtq_payload_mtq_temp_onboard: beacon.mode_07.mtq_payload_mtq_temp_onboard
+  :field m07_mtq_payload_mtq_momentum_0: beacon.mode_07.mtq_payload_mtq_momentum_0_converted
+  :field m07_mtq_payload_mtq_momentum_1: beacon.mode_07.mtq_payload_mtq_momentum_1_converted
+  :field m07_mtq_payload_mtq_momentum_2: beacon.mode_07.mtq_payload_mtq_momentum_2_converted
+  :field m07_mtq_payload_mtq_temp_core: beacon.mode_07.mtq_payload_mtq_temp_core_converted
+  :field m07_mtq_payload_mtq_temp_onboard: beacon.mode_07.mtq_payload_mtq_temp_onboard_converted
   :field m07_rw_payload_rw_wheel_speedx: beacon.mode_07.rw_payload_rw_wheel_speedx
   :field m07_rw_payload_rw_wheel_speedy: beacon.mode_07.rw_payload_rw_wheel_speedy
   :field m07_rw_payload_rw_wheel_speedz: beacon.mode_07.rw_payload_rw_wheel_speedz
@@ -600,40 +606,40 @@ doc: |
   :field m07_adcs_wheel_speed_peak_abs_0: beacon.mode_07.adcs_wheel_speed_peak_abs.0
   :field m07_adcs_wheel_speed_peak_abs_1: beacon.mode_07.adcs_wheel_speed_peak_abs.1
   :field m07_adcs_wheel_speed_peak_abs_2: beacon.mode_07.adcs_wheel_speed_peak_abs.2
-  :field m07_adcs_gyro_rate_peak_abs_0: beacon.mode_07.adcs_gyro_rate_peak_abs.0
-  :field m07_adcs_gyro_rate_peak_abs_1: beacon.mode_07.adcs_gyro_rate_peak_abs.1
-  :field m07_adcs_gyro_rate_peak_abs_2: beacon.mode_07.adcs_gyro_rate_peak_abs.2
+  :field m07_adcs_gyro_rate_peak_abs_0: beacon.mode_07.adcs_gyro_rate_peak_abs_0_converted
+  :field m07_adcs_gyro_rate_peak_abs_1: beacon.mode_07.adcs_gyro_rate_peak_abs_1_converted
+  :field m07_adcs_gyro_rate_peak_abs_2: beacon.mode_07.adcs_gyro_rate_peak_abs_2_converted
   :field m07_adcs_mtq_current_peak_abs: beacon.mode_07.adcs_mtq_current_peak_abs
-  :field m07_adcs_mtq_temp_core_peak: beacon.mode_07.adcs_mtq_temp_core_peak
-  :field m07_adcs_mtq_temp_onboard_peak: beacon.mode_07.adcs_mtq_temp_onboard_peak
+  :field m07_adcs_mtq_temp_core_peak: beacon.mode_07.adcs_mtq_temp_core_peak_present.value
+  :field m07_adcs_mtq_temp_onboard_peak: beacon.mode_07.adcs_mtq_temp_onboard_peak_present.value
   :field m07_adcs_hk_stale_ticks: beacon.mode_07.adcs_hk_stale_ticks
   :field m07_adcs_hk_stale_flag: beacon.mode_07.adcs_hk_stale_flag
   :field m07_beacon_rx_count: beacon.mode_07.beacon_rx_count
   :field m07_adcs_reserved: beacon.mode_07.adcs_reserved
-  :field m07_beacon_ecef_p_sat_0: beacon.mode_07.beacon_ecef_p_sat.0
-  :field m07_beacon_ecef_p_sat_1: beacon.mode_07.beacon_ecef_p_sat.1
-  :field m07_beacon_ecef_p_sat_2: beacon.mode_07.beacon_ecef_p_sat.2
-  :field m07_beacon_ecef_v_sat_0: beacon.mode_07.beacon_ecef_v_sat.0
-  :field m07_beacon_ecef_v_sat_1: beacon.mode_07.beacon_ecef_v_sat.1
-  :field m07_beacon_ecef_v_sat_2: beacon.mode_07.beacon_ecef_v_sat.2
-  :field m07_beacon_sat_w_eci2_sat_0: beacon.mode_07.beacon_sat_w_eci2_sat.0
-  :field m07_beacon_sat_w_eci2_sat_1: beacon.mode_07.beacon_sat_w_eci2_sat.1
-  :field m07_beacon_sat_w_eci2_sat_2: beacon.mode_07.beacon_sat_w_eci2_sat.2
-  :field m07_beacon_sat_magnetic_0: beacon.mode_07.beacon_sat_magnetic.0
-  :field m07_beacon_sat_magnetic_1: beacon.mode_07.beacon_sat_magnetic.1
-  :field m07_beacon_sat_magnetic_2: beacon.mode_07.beacon_sat_magnetic.2
-  :field m07_beacon_sat_u_sun_0: beacon.mode_07.beacon_sat_u_sun.0
-  :field m07_beacon_sat_u_sun_1: beacon.mode_07.beacon_sat_u_sun.1
-  :field m07_beacon_sat_u_sun_2: beacon.mode_07.beacon_sat_u_sun.2
-  :field m07_beacon_ctrl_dipole_0: beacon.mode_07.beacon_ctrl_dipole.0
-  :field m07_beacon_ctrl_dipole_1: beacon.mode_07.beacon_ctrl_dipole.1
-  :field m07_beacon_ctrl_dipole_2: beacon.mode_07.beacon_ctrl_dipole.2
+  :field m07_beacon_ecef_p_sat_0: beacon.mode_07.beacon_ecef_p_sat_0_converted
+  :field m07_beacon_ecef_p_sat_1: beacon.mode_07.beacon_ecef_p_sat_1_converted
+  :field m07_beacon_ecef_p_sat_2: beacon.mode_07.beacon_ecef_p_sat_2_converted
+  :field m07_beacon_ecef_v_sat_0: beacon.mode_07.beacon_ecef_v_sat_0_converted
+  :field m07_beacon_ecef_v_sat_1: beacon.mode_07.beacon_ecef_v_sat_1_converted
+  :field m07_beacon_ecef_v_sat_2: beacon.mode_07.beacon_ecef_v_sat_2_converted
+  :field m07_beacon_sat_w_eci2_sat_0: beacon.mode_07.beacon_sat_w_eci2_sat_0_converted
+  :field m07_beacon_sat_w_eci2_sat_1: beacon.mode_07.beacon_sat_w_eci2_sat_1_converted
+  :field m07_beacon_sat_w_eci2_sat_2: beacon.mode_07.beacon_sat_w_eci2_sat_2_converted
+  :field m07_beacon_sat_magnetic_0: beacon.mode_07.beacon_sat_magnetic_0_converted
+  :field m07_beacon_sat_magnetic_1: beacon.mode_07.beacon_sat_magnetic_1_converted
+  :field m07_beacon_sat_magnetic_2: beacon.mode_07.beacon_sat_magnetic_2_converted
+  :field m07_beacon_sat_u_sun_0: beacon.mode_07.beacon_sat_u_sun_0_converted
+  :field m07_beacon_sat_u_sun_1: beacon.mode_07.beacon_sat_u_sun_1_converted
+  :field m07_beacon_sat_u_sun_2: beacon.mode_07.beacon_sat_u_sun_2_converted
+  :field m07_beacon_ctrl_dipole_0: beacon.mode_07.beacon_ctrl_dipole_0_converted
+  :field m07_beacon_ctrl_dipole_1: beacon.mode_07.beacon_ctrl_dipole_1_converted
+  :field m07_beacon_ctrl_dipole_2: beacon.mode_07.beacon_ctrl_dipole_2_converted
   :field m07_beacon_is_eclipse: beacon.mode_07.beacon_is_eclipse
-  :field m07_beacon_mode_2_0: beacon.mode_07.beacon_mode_2.0
-  :field m07_beacon_mode_2_1: beacon.mode_07.beacon_mode_2.1
-  :field m07_beacon_mode_2_2: beacon.mode_07.beacon_mode_2.2
-  :field m07_beacon_mode_2_3: beacon.mode_07.beacon_mode_2.3
-  :field m07_beacon_mode_2_4: beacon.mode_07.beacon_mode_2.4
+  :field m07_beacon_adcs_mode_0: beacon.mode_07.beacon_adcs_mode.0
+  :field m07_beacon_adcs_mode_1: beacon.mode_07.beacon_adcs_mode.1
+  :field m07_beacon_adcs_mode_2: beacon.mode_07.beacon_adcs_mode.2
+  :field m07_beacon_adcs_mode_3: beacon.mode_07.beacon_adcs_mode.3
+  :field m07_beacon_adcs_mode_4: beacon.mode_07.beacon_adcs_mode.4
   :field m07_beacon_status_0: beacon.mode_07.beacon_status.0
   :field m07_beacon_status_1: beacon.mode_07.beacon_status.1
   :field m07_beacon_status_2: beacon.mode_07.beacon_status.2
@@ -656,7 +662,7 @@ doc: |
   :field m07_adcs_safing_purpose: beacon.mode_07.adcs_safing_purpose
   :field m07_adcs_safing_pad_0: beacon.mode_07.adcs_safing_pad.0
   :field m07_adcs_safing_pad_1: beacon.mode_07.adcs_safing_pad.1
-  :field m08_moon_dist_c256: beacon.mode_08.moon_dist_c256_converted
+  :field m08_moon_dist_c256: beacon.mode_08.moon_dist_c256_present.value
   :field m08_moon_valid: beacon.mode_08.moon_valid
   :field m08_ld_cmd_counter: beacon.mode_08.ld_cmd_counter
   :field m08_ld_err_counter: beacon.mode_08.ld_err_counter
@@ -693,13 +699,13 @@ doc: |
   :field m08_seq_fail_count: beacon.mode_08.seq_fail_count
   :field m08_seu_detect_count: beacon.mode_08.seu_detect_count
   :field m08_spare1: beacon.mode_08.spare1
-  :field m08_temperature: beacon.mode_08.temperature_converted
+  :field m08_temperature: beacon.mode_08.temperature
   :field m08_pd_voltage: beacon.mode_08.pd_voltage
-  :field m08_last_rx_sec_ago: beacon.mode_08.last_rx_sec_ago
+  :field m08_last_rx_sec_ago: beacon.mode_08.last_rx_sec_ago_present.value
   :field m08_pad_rx: beacon.mode_08.pad_rx
   :field m08_ld_current_peak_ma: beacon.mode_08.ld_current_peak_ma
-  :field m08_ld_temp_peak_c10: beacon.mode_08.ld_temp_peak_c10
-  :field m08_ld_temp_min_c10: beacon.mode_08.ld_temp_min_c10
+  :field m08_ld_temp_peak_c10: beacon.mode_08.ld_temp_peak_c10_present.value
+  :field m08_ld_temp_min_c10: beacon.mode_08.ld_temp_min_c10_present.value
   :field m08_ld_fault_transient_edges: beacon.mode_08.ld_fault_transient_edges
   :field m08_ld_fault_permanent_edges: beacon.mode_08.ld_fault_permanent_edges
   :field m08_ld_edfa_alarm_edges: beacon.mode_08.ld_edfa_alarm_edges
@@ -715,12 +721,12 @@ doc: |
   :field m09_led_fault_transient_edges: beacon.mode_09.led_fault_transient_edges
   :field m09_led_fault_permanent_edges: beacon.mode_09.led_fault_permanent_edges
   :field m09_pad_agg: beacon.mode_09.pad_agg
-  :field m09_last_rx_sec_ago: beacon.mode_09.last_rx_sec_ago
+  :field m09_last_rx_sec_ago: beacon.mode_09.last_rx_sec_ago_present.value
   :field m09_board_data_age_sec: beacon.mode_09.board_data_age_sec
-  :field m09_led_temp_peak_c10: beacon.mode_09.led_temp_peak_c10
-  :field m09_led_temp_min_c10: beacon.mode_09.led_temp_min_c10
-  :field m09_led_voltage_peak_mv: beacon.mode_09.led_voltage_peak_mv
-  :field m09_led_voltage_min_mv: beacon.mode_09.led_voltage_min_mv
+  :field m09_led_temp_peak_c10: beacon.mode_09.led_temp_peak_c10_present.value
+  :field m09_led_temp_min_c10: beacon.mode_09.led_temp_min_c10_present.value
+  :field m09_led_voltage_peak_mv: beacon.mode_09.led_voltage_peak_mv_present.value
+  :field m09_led_voltage_min_mv: beacon.mode_09.led_voltage_min_mv_present.value
   :field m09_pad_agg2: beacon.mode_09.pad_agg2
   :field m09_opt_token_holder: beacon.mode_09.opt_token_holder
   :field m09_opt_token_seq: beacon.mode_09.opt_token_seq
@@ -737,8 +743,8 @@ doc: |
   :field m09_last_group: beacon.mode_09.last_group
   :field m09_last_mask: beacon.mode_09.last_mask
   :field m09_comm_status: beacon.mode_09.comm_status
-  :field m09_last_temperature_c10: beacon.mode_09.last_temperature_c10
-  :field m09_last_voltage_mv: beacon.mode_09.last_voltage_mv
+  :field m09_last_temperature_c10: beacon.mode_09.last_temperature_c10_present.value
+  :field m09_last_voltage_mv: beacon.mode_09.last_voltage_mv_present.value
   :field m09_activate_count: beacon.mode_09.activate_count
   :field m09_total_operating_time_sec: beacon.mode_09.total_operating_time_sec
   :field m09_current_session_time_sec: beacon.mode_09.current_session_time_sec
@@ -890,26 +896,26 @@ doc: |
   :field m10_eps_bcr9_sa9_b_temp: beacon.mode_10.eps_bcr9_sa9_b_temp_converted
   :field m10_eps_bcr9_sa9_a_sun_detector: beacon.mode_10.eps_bcr9_sa9_a_sun_detector_converted
   :field m10_eps_bcr9_sa9_b_sun_detector: beacon.mode_10.eps_bcr9_sa9_b_sun_detector_converted
-  :field m10_pdm_timer_limit_0: beacon.mode_10.pdm_timer_limit.0
-  :field m10_pdm_timer_limit_1: beacon.mode_10.pdm_timer_limit.1
-  :field m10_pdm_timer_limit_2: beacon.mode_10.pdm_timer_limit.2
-  :field m10_pdm_timer_limit_3: beacon.mode_10.pdm_timer_limit.3
-  :field m10_pdm_timer_limit_4: beacon.mode_10.pdm_timer_limit.4
-  :field m10_pdm_timer_limit_5: beacon.mode_10.pdm_timer_limit.5
-  :field m10_pdm_timer_limit_6: beacon.mode_10.pdm_timer_limit.6
-  :field m10_pdm_timer_limit_7: beacon.mode_10.pdm_timer_limit.7
-  :field m10_pdm_timer_limit_8: beacon.mode_10.pdm_timer_limit.8
-  :field m10_pdm_timer_limit_9: beacon.mode_10.pdm_timer_limit.9
-  :field m10_pdm_timer_current_0: beacon.mode_10.pdm_timer_current.0
-  :field m10_pdm_timer_current_1: beacon.mode_10.pdm_timer_current.1
-  :field m10_pdm_timer_current_2: beacon.mode_10.pdm_timer_current.2
-  :field m10_pdm_timer_current_3: beacon.mode_10.pdm_timer_current.3
-  :field m10_pdm_timer_current_4: beacon.mode_10.pdm_timer_current.4
-  :field m10_pdm_timer_current_5: beacon.mode_10.pdm_timer_current.5
-  :field m10_pdm_timer_current_6: beacon.mode_10.pdm_timer_current.6
-  :field m10_pdm_timer_current_7: beacon.mode_10.pdm_timer_current.7
-  :field m10_pdm_timer_current_8: beacon.mode_10.pdm_timer_current.8
-  :field m10_pdm_timer_current_9: beacon.mode_10.pdm_timer_current.9
+  :field m10_pdm_timer_limit_0: beacon.mode_10.pdm_timer_limit_0_converted
+  :field m10_pdm_timer_limit_1: beacon.mode_10.pdm_timer_limit_1_converted
+  :field m10_pdm_timer_limit_2: beacon.mode_10.pdm_timer_limit_2_converted
+  :field m10_pdm_timer_limit_3: beacon.mode_10.pdm_timer_limit_3_converted
+  :field m10_pdm_timer_limit_4: beacon.mode_10.pdm_timer_limit_4_converted
+  :field m10_pdm_timer_limit_5: beacon.mode_10.pdm_timer_limit_5_converted
+  :field m10_pdm_timer_limit_6: beacon.mode_10.pdm_timer_limit_6_converted
+  :field m10_pdm_timer_limit_7: beacon.mode_10.pdm_timer_limit_7_converted
+  :field m10_pdm_timer_limit_8: beacon.mode_10.pdm_timer_limit_8_converted
+  :field m10_pdm_timer_limit_9: beacon.mode_10.pdm_timer_limit_9_converted
+  :field m10_pdm_timer_current_0: beacon.mode_10.pdm_timer_current_0_present.value
+  :field m10_pdm_timer_current_1: beacon.mode_10.pdm_timer_current_1_present.value
+  :field m10_pdm_timer_current_2: beacon.mode_10.pdm_timer_current_2_present.value
+  :field m10_pdm_timer_current_3: beacon.mode_10.pdm_timer_current_3_present.value
+  :field m10_pdm_timer_current_4: beacon.mode_10.pdm_timer_current_4_present.value
+  :field m10_pdm_timer_current_5: beacon.mode_10.pdm_timer_current_5_present.value
+  :field m10_pdm_timer_current_6: beacon.mode_10.pdm_timer_current_6_present.value
+  :field m10_pdm_timer_current_7: beacon.mode_10.pdm_timer_current_7_present.value
+  :field m10_pdm_timer_current_8: beacon.mode_10.pdm_timer_current_8_present.value
+  :field m10_pdm_timer_current_9: beacon.mode_10.pdm_timer_current_9_present.value
   :field m10_eps2_spare_0: beacon.mode_10.eps2_spare.0
   :field m10_eps2_spare_1: beacon.mode_10.eps2_spare.1
   :field m10_shd_nav_ang_mean_x10: beacon.mode_10.shd_nav_ang_mean_x10_converted
@@ -921,29 +927,22 @@ doc: |
   :field m10_shd_pad: beacon.mode_10.shd_pad
 seq:
   - id: destination
-    contents: &id001
-      - 134
-      - 160
-      - 166
-      - 130
-      - 168
-      - 98
+    # 'CPSAT1', AX.25 address characters shifted left by one bit
+    contents: [0x86, 0xa0, 0xa6, 0x82, 0xa8, 0x62]
   - id: destination_ssid
     type: u1
     valid:
       expr: (_ & 0x1f) == 0
   - id: source
-    contents: *id001
+    contents: [0x86, 0xa0, 0xa6, 0x82, 0xa8, 0x62]
   - id: source_ssid
     type: u1
     valid:
       expr: (_ & 0x1f) == 1
   - id: control
-    contents:
-      - 3
+    contents: [0x03]
   - id: pid
-    contents:
-      - 240
+    contents: [0xf0]
   - id: beacon
     type: beacon
     size-eos: true
@@ -1267,31 +1266,234 @@ types:
       - id: solar_adc_r
         type: u1
         doc: 'SOLAR_ADC_R; CCSDS bit offset 1336; units: unspecified.'
+      - id: gs_elev_x100_present
+        type: optional_value(gs_elev_x100_converted)
+        size: 0
+        if: 'not (gs_elev_x100 == -32768)'
+        doc: 'm01_gs_elev_x100: present only when measured (absent while value == -32768).'
+      - id: ant_deploy_count_0_present
+        type: optional_value(ant_deploy_count_0_converted * 1.0)
+        size: 0
+        if: 'not (ant_deploy_count[0] == 0xFF)'
+        doc: 'm01_ant_deploy_count_0: present only when measured (absent while value == 0xFF).'
+      - id: ant_deploy_count_1_present
+        type: optional_value(ant_deploy_count_1_converted * 1.0)
+        size: 0
+        if: 'not (ant_deploy_count[1] == 0xFF)'
+        doc: 'm01_ant_deploy_count_1: present only when measured (absent while value == 0xFF).'
+      - id: ant_deploy_count_2_present
+        type: optional_value(ant_deploy_count_2_converted * 1.0)
+        size: 0
+        if: 'not (ant_deploy_count[2] == 0xFF)'
+        doc: 'm01_ant_deploy_count_2: present only when measured (absent while value == 0xFF).'
+      - id: ant_deploy_count_3_present
+        type: optional_value(ant_deploy_count_3_converted * 1.0)
+        size: 0
+        if: 'not (ant_deploy_count[3] == 0xFF)'
+        doc: 'm01_ant_deploy_count_3: present only when measured (absent while value == 0xFF).'
+      - id: ant_deploy_count_b_0_present
+        type: optional_value(ant_deploy_count_b_0_converted * 1.0)
+        size: 0
+        if: 'not (ant_deploy_count_b[0] == 0xFF)'
+        doc: 'm01_ant_deploy_count_b_0: present only when measured (absent while value == 0xFF).'
+      - id: ant_deploy_count_b_1_present
+        type: optional_value(ant_deploy_count_b_1_converted * 1.0)
+        size: 0
+        if: 'not (ant_deploy_count_b[1] == 0xFF)'
+        doc: 'm01_ant_deploy_count_b_1: present only when measured (absent while value == 0xFF).'
+      - id: ant_deploy_count_b_2_present
+        type: optional_value(ant_deploy_count_b_2_converted * 1.0)
+        size: 0
+        if: 'not (ant_deploy_count_b[2] == 0xFF)'
+        doc: 'm01_ant_deploy_count_b_2: present only when measured (absent while value == 0xFF).'
+      - id: ant_deploy_count_b_3_present
+        type: optional_value(ant_deploy_count_b_3_converted * 1.0)
+        size: 0
+        if: 'not (ant_deploy_count_b[3] == 0xFF)'
+        doc: 'm01_ant_deploy_count_b_3: present only when measured (absent while value == 0xFF).'
+      - id: ant_burn_budget_pct_0_present
+        type: optional_value(ant_burn_budget_pct_0_converted * 1.0)
+        size: 0
+        if: 'not (ant_burn_budget_pct[0] == 0xFF)'
+        doc: 'm01_ant_burn_budget_pct_0: present only when measured (absent while value == 0xFF).'
+      - id: ant_burn_budget_pct_1_present
+        type: optional_value(ant_burn_budget_pct_1_converted * 1.0)
+        size: 0
+        if: 'not (ant_burn_budget_pct[1] == 0xFF)'
+        doc: 'm01_ant_burn_budget_pct_1: present only when measured (absent while value == 0xFF).'
+      - id: ant_burn_budget_pct_2_present
+        type: optional_value(ant_burn_budget_pct_2_converted * 1.0)
+        size: 0
+        if: 'not (ant_burn_budget_pct[2] == 0xFF)'
+        doc: 'm01_ant_burn_budget_pct_2: present only when measured (absent while value == 0xFF).'
+      - id: ant_burn_budget_pct_3_present
+        type: optional_value(ant_burn_budget_pct_3_converted * 1.0)
+        size: 0
+        if: 'not (ant_burn_budget_pct[3] == 0xFF)'
+        doc: 'm01_ant_burn_budget_pct_3: present only when measured (absent while value == 0xFF).'
+      - id: ant_temperature_present
+        type: optional_value(ant_temperature_converted)
+        size: 0
+        if: 'not (ant_temperature == 0xFFFF)'
+        doc: 'm01_ant_temperature: present only when measured (absent while value == 0xFFFF).'
+      - id: ant_temperature_b_present
+        type: optional_value(ant_temperature_b_converted)
+        size: 0
+        if: 'not (ant_temperature_b == 0xFFFF)'
+        doc: 'm01_ant_temperature_b: present only when measured (absent while value == 0xFFFF).'
+      - id: ant_deploy_time_0_present
+        type: optional_value(ant_deploy_time_0_converted)
+        size: 0
+        if: 'not (ant_deploy_time[0] == 0xFFFF)'
+        doc: 'm01_ant_deploy_time_0: present only when measured (absent while value == 0xFFFF).'
+      - id: ant_deploy_time_1_present
+        type: optional_value(ant_deploy_time_1_converted)
+        size: 0
+        if: 'not (ant_deploy_time[1] == 0xFFFF)'
+        doc: 'm01_ant_deploy_time_1: present only when measured (absent while value == 0xFFFF).'
+      - id: ant_deploy_time_2_present
+        type: optional_value(ant_deploy_time_2_converted)
+        size: 0
+        if: 'not (ant_deploy_time[2] == 0xFFFF)'
+        doc: 'm01_ant_deploy_time_2: present only when measured (absent while value == 0xFFFF).'
+      - id: ant_deploy_time_3_present
+        type: optional_value(ant_deploy_time_3_converted)
+        size: 0
+        if: 'not (ant_deploy_time[3] == 0xFFFF)'
+        doc: 'm01_ant_deploy_time_3: present only when measured (absent while value == 0xFFFF).'
+      - id: ant_deploy_time_b_0_present
+        type: optional_value(ant_deploy_time_b_0_converted)
+        size: 0
+        if: 'not (ant_deploy_time_b[0] == 0xFFFF)'
+        doc: 'm01_ant_deploy_time_b_0: present only when measured (absent while value == 0xFFFF).'
+      - id: ant_deploy_time_b_1_present
+        type: optional_value(ant_deploy_time_b_1_converted)
+        size: 0
+        if: 'not (ant_deploy_time_b[1] == 0xFFFF)'
+        doc: 'm01_ant_deploy_time_b_1: present only when measured (absent while value == 0xFFFF).'
+      - id: ant_deploy_time_b_2_present
+        type: optional_value(ant_deploy_time_b_2_converted)
+        size: 0
+        if: 'not (ant_deploy_time_b[2] == 0xFFFF)'
+        doc: 'm01_ant_deploy_time_b_2: present only when measured (absent while value == 0xFFFF).'
+      - id: ant_deploy_time_b_3_present
+        type: optional_value(ant_deploy_time_b_3_converted)
+        size: 0
+        if: 'not (ant_deploy_time_b[3] == 0xFFFF)'
+        doc: 'm01_ant_deploy_time_b_3: present only when measured (absent while value == 0xFFFF).'
+      - id: orb_sat_alt_km_x10_present
+        type: optional_value(orb_sat_alt_km_x10_converted)
+        size: 0
+        if: 'not (orb_sat_alt_km_x10 == 0)'
+        doc: 'm01_orb_sat_alt_km_x10: present only when measured (absent while value == 0).'
+      - id: reboot_remaining_min_present
+        type: optional_value(reboot_remaining_min_converted * 1.0)
+        size: 0
+        if: 'not (reboot_remaining_min == 65535)'
+        doc: 'm01_reboot_remaining_min: present only when measured (absent while value == 65535).'
+      - id: ant_deploy_status_packed_present
+        type: optional_value(ant_deploy_status_packed * 1.0)
+        size: 0
+        if: 'not (ant_deploy_status_packed == 0xFF)'
+        doc: 'm01_ant_deploy_status_packed: raw value, absent while value == 0xFF.'
+      - id: ant_deploy_status_a_raw_present
+        type: optional_value(ant_deploy_status_a_raw * 1.0)
+        size: 0
+        if: 'not (ant_deploy_status_a_raw == 0xFFFF)'
+        doc: 'm01_ant_deploy_status_a_raw: raw value, absent while value == 0xFFFF.'
+      - id: ant_deploy_status_b_raw_present
+        type: optional_value(ant_deploy_status_b_raw * 1.0)
+        size: 0
+        if: 'not (ant_deploy_status_b_raw == 0xFFFF)'
+        doc: 'm01_ant_deploy_status_b_raw: raw value, absent while value == 0xFFFF.'
     instances:
       gs_elev_x100_converted:
-        value: (gs_elev_x100 / 100.0)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: (gs_elev_x100 * 0.01)
+        doc: 'GS_ELEV_X100; COSMOS conversion (value * 0.01).round(2) (full precision).'
       v_battery_voltage_converted:
         value: ((0.008993 * v_battery_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'V_BATTERY_VOLTAGE; COSMOS conversion ((0.008993 * value)).round(4) (full precision).'
       v_battery_current_converted:
         value: ((14.662757 * v_battery_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'V_BATTERY_CURRENT; COSMOS conversion ((14.662757 * value)).round(4) (full precision).'
       ant_temperature_converted:
-        value: ((2100 - ((3300.0 * ant_temperature)/1023))/10.9)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((-2.78751233e-05 * ant_temperature * ant_temperature) - (0.2660281081 * ant_temperature) + 184.9706281)
+        doc: 'ANT_TEMPERATURE; COSMOS conversion ((-2.78751233e-05 * value * value) - (0.2660281081 * value) + 184.9706281).round(2) (full precision).'
       ant_temperature_b_converted:
-        value: ((2100 - ((3300.0 * ant_temperature_b)/1023))/10.9)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((-2.78751233e-05 * ant_temperature_b * ant_temperature_b) - (0.2660281081 * ant_temperature_b) + 184.9706281)
+        doc: 'ANT_TEMPERATURE_B; COSMOS conversion ((-2.78751233e-05 * value * value) - (0.2660281081 * value) + 184.9706281).round(2) (full precision).'
       orb_sat_lat_x100_converted:
         value: ((0.01 * orb_sat_lat_x100))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'ORB_SAT_LAT_X100; COSMOS conversion ((0.01 * value)).round(2) (full precision).'
       orb_sat_lon_x100_converted:
         value: ((0.01 * orb_sat_lon_x100))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'ORB_SAT_LON_X100; COSMOS conversion ((0.01 * value)).round(2) (full precision).'
       orb_sat_alt_km_x10_converted:
         value: ((0.1 * orb_sat_alt_km_x10))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'ORB_SAT_ALT_KM_X10; COSMOS conversion ((0.1 * value)).round(1) (full precision).'
+      ant_deploy_count_0_converted:
+        value: ant_deploy_count[0]
+        doc: 'ANT_DEPLOY_COUNT[0]; COSMOS conversion value (full precision).'
+      ant_deploy_count_1_converted:
+        value: ant_deploy_count[1]
+        doc: 'ANT_DEPLOY_COUNT[1]; COSMOS conversion value (full precision).'
+      ant_deploy_count_2_converted:
+        value: ant_deploy_count[2]
+        doc: 'ANT_DEPLOY_COUNT[2]; COSMOS conversion value (full precision).'
+      ant_deploy_count_3_converted:
+        value: ant_deploy_count[3]
+        doc: 'ANT_DEPLOY_COUNT[3]; COSMOS conversion value (full precision).'
+      ant_deploy_count_b_0_converted:
+        value: ant_deploy_count_b[0]
+        doc: 'ANT_DEPLOY_COUNT_B[0]; COSMOS conversion value (full precision).'
+      ant_deploy_count_b_1_converted:
+        value: ant_deploy_count_b[1]
+        doc: 'ANT_DEPLOY_COUNT_B[1]; COSMOS conversion value (full precision).'
+      ant_deploy_count_b_2_converted:
+        value: ant_deploy_count_b[2]
+        doc: 'ANT_DEPLOY_COUNT_B[2]; COSMOS conversion value (full precision).'
+      ant_deploy_count_b_3_converted:
+        value: ant_deploy_count_b[3]
+        doc: 'ANT_DEPLOY_COUNT_B[3]; COSMOS conversion value (full precision).'
+      ant_burn_budget_pct_0_converted:
+        value: ant_burn_budget_pct[0]
+        doc: 'ANT_BURN_BUDGET_PCT[0]; COSMOS conversion value (full precision).'
+      ant_burn_budget_pct_1_converted:
+        value: ant_burn_budget_pct[1]
+        doc: 'ANT_BURN_BUDGET_PCT[1]; COSMOS conversion value (full precision).'
+      ant_burn_budget_pct_2_converted:
+        value: ant_burn_budget_pct[2]
+        doc: 'ANT_BURN_BUDGET_PCT[2]; COSMOS conversion value (full precision).'
+      ant_burn_budget_pct_3_converted:
+        value: ant_burn_budget_pct[3]
+        doc: 'ANT_BURN_BUDGET_PCT[3]; COSMOS conversion value (full precision).'
+      ant_deploy_time_0_converted:
+        value: (ant_deploy_time[0] / 20.0)
+        doc: 'ANT_DEPLOY_TIME[0]; COSMOS conversion (value / 20.0).round(2) (full precision).'
+      ant_deploy_time_1_converted:
+        value: (ant_deploy_time[1] / 20.0)
+        doc: 'ANT_DEPLOY_TIME[1]; COSMOS conversion (value / 20.0).round(2) (full precision).'
+      ant_deploy_time_2_converted:
+        value: (ant_deploy_time[2] / 20.0)
+        doc: 'ANT_DEPLOY_TIME[2]; COSMOS conversion (value / 20.0).round(2) (full precision).'
+      ant_deploy_time_3_converted:
+        value: (ant_deploy_time[3] / 20.0)
+        doc: 'ANT_DEPLOY_TIME[3]; COSMOS conversion (value / 20.0).round(2) (full precision).'
+      ant_deploy_time_b_0_converted:
+        value: (ant_deploy_time_b[0] / 20.0)
+        doc: 'ANT_DEPLOY_TIME_B[0]; COSMOS conversion (value / 20.0).round(2) (full precision).'
+      ant_deploy_time_b_1_converted:
+        value: (ant_deploy_time_b[1] / 20.0)
+        doc: 'ANT_DEPLOY_TIME_B[1]; COSMOS conversion (value / 20.0).round(2) (full precision).'
+      ant_deploy_time_b_2_converted:
+        value: (ant_deploy_time_b[2] / 20.0)
+        doc: 'ANT_DEPLOY_TIME_B[2]; COSMOS conversion (value / 20.0).round(2) (full precision).'
+      ant_deploy_time_b_3_converted:
+        value: (ant_deploy_time_b[3] / 20.0)
+        doc: 'ANT_DEPLOY_TIME_B[3]; COSMOS conversion (value / 20.0).round(2) (full precision).'
+      reboot_remaining_min_converted:
+        value: reboot_remaining_min
+        doc: 'REBOOT_REMAINING_MIN; COSMOS conversion value (full precision).'
   mode_02:
     seq:
       - id: beacon_cmd_cnt
@@ -1559,55 +1761,120 @@ types:
       - id: cpsat_boot_count
         type: u4le
         doc: 'CPSAT_BOOT_COUNT; CCSDS bit offset 1824; units: unspecified.'
+      - id: soc_pct_present
+        type: optional_value(soc_pct_converted * 1.0)
+        size: 0
+        if: 'not (soc_pct == 255)'
+        doc: 'm02_soc_pct: present only when measured (absent while value == 255).'
     instances:
       v_battery_voltage_converted:
         value: ((0.008993 * v_battery_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'V_BATTERY_VOLTAGE; COSMOS conversion ((0.008993 * value)).round(4) (full precision).'
       v_battery_current_converted:
         value: ((14.662757 * v_battery_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'V_BATTERY_CURRENT; COSMOS conversion ((14.662757 * value)).round(4) (full precision).'
       v_bat_5_v_voltage_converted:
         value: ((0.005865 * v_bat_5_v_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'V_BAT_5_V_VOLTAGE; COSMOS conversion ((0.005865 * value)).round(4) (full precision).'
       v_bat_5_v_current_converted:
         value: ((1.327547 * v_bat_5_v_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'V_BAT_5_V_CURRENT; COSMOS conversion ((1.327547 * value)).round(4) (full precision).'
       v_bat_3v3_voltage_converted:
         value: ((0.004311 * v_bat_3v3_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'V_BAT_3V3_VOLTAGE; COSMOS conversion ((0.004311 * value)).round(4) (full precision).'
       v_bat_3v3_current_converted:
         value: ((1.327547 * v_bat_3v3_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'V_BAT_3V3_CURRENT; COSMOS conversion ((1.327547 * value)).round(4) (full precision).'
       gyro_w_x_converted:
         value: ((0.01 * gyro_w_x))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'GYRO_W_X; COSMOS conversion ((0.01 * value)).round(4) (full precision).'
       gyro_w_y_converted:
         value: ((0.01 * gyro_w_y))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'GYRO_W_Y; COSMOS conversion ((0.01 * value)).round(4) (full precision).'
       gyro_w_z_converted:
         value: ((0.01 * gyro_w_z))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
-      mtm_mag_x_converted:
-        value: ((0.01 * mtm_mag_x))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
-      mtm_mag_y_converted:
-        value: ((0.01 * mtm_mag_y))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
-      mtm_mag_z_converted:
-        value: ((0.01 * mtm_mag_z))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'GYRO_W_Z; COSMOS conversion ((0.01 * value)).round(4) (full precision).'
       adcs_quat_w_converted:
         value: '((adcs_quat_w >= 2147483648 ? adcs_quat_w - 4294967296 : adcs_quat_w) / 1073741824.0)'
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'ADCS_QUAT_W; COSMOS conversion ((value >= 2147483648 ? value - 4294967296 : value) / 1073741824.0).round(6) (full precision).'
       adcs_quat_x_converted:
         value: '((adcs_quat_x >= 2147483648 ? adcs_quat_x - 4294967296 : adcs_quat_x) / 1073741824.0)'
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'ADCS_QUAT_X; COSMOS conversion ((value >= 2147483648 ? value - 4294967296 : value) / 1073741824.0).round(6) (full precision).'
       adcs_quat_y_converted:
         value: '((adcs_quat_y >= 2147483648 ? adcs_quat_y - 4294967296 : adcs_quat_y) / 1073741824.0)'
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'ADCS_QUAT_Y; COSMOS conversion ((value >= 2147483648 ? value - 4294967296 : value) / 1073741824.0).round(6) (full precision).'
       adcs_quat_z_converted:
         value: '((adcs_quat_z >= 2147483648 ? adcs_quat_z - 4294967296 : adcs_quat_z) / 1073741824.0)'
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'ADCS_QUAT_Z; COSMOS conversion ((value >= 2147483648 ? value - 4294967296 : value) / 1073741824.0).round(6) (full precision).'
+      mtq_pwm_x_converted:
+        value: (mtq_pwm_x / 100.0)
+        doc: 'MTQ_PWM_X; COSMOS conversion (value / 100.0).round(2) (full precision).'
+      mtq_pwm_y_converted:
+        value: (mtq_pwm_y / 100.0)
+        doc: 'MTQ_PWM_Y; COSMOS conversion (value / 100.0).round(2) (full precision).'
+      mtq_pwm_z_converted:
+        value: (mtq_pwm_z / 100.0)
+        doc: 'MTQ_PWM_Z; COSMOS conversion (value / 100.0).round(2) (full precision).'
+      cpu_throughput_converted:
+        value: (cpu_throughput * 0.01)
+        doc: 'CPU_THROUGHPUT; COSMOS conversion (value * 0.01).round(2) (full precision).'
+      rw_wheel_vel_x_converted:
+        value: '(rw_wheel_vel_x >= 32768) ? (rw_wheel_vel_x - 65536) : rw_wheel_vel_x'
+        doc: 'RW_WHEEL_VEL_X; COSMOS conversion (value >= 32768) ? (value - 65536) : value (full precision).'
+      rw_wheel_vel_y_converted:
+        value: '(rw_wheel_vel_y >= 32768) ? (rw_wheel_vel_y - 65536) : rw_wheel_vel_y'
+        doc: 'RW_WHEEL_VEL_Y; COSMOS conversion (value >= 32768) ? (value - 65536) : value (full precision).'
+      rw_wheel_vel_z_converted:
+        value: '(rw_wheel_vel_z >= 32768) ? (rw_wheel_vel_z - 65536) : rw_wheel_vel_z'
+        doc: 'RW_WHEEL_VEL_Z; COSMOS conversion (value >= 32768) ? (value - 65536) : value (full precision).'
+      accel_x_converted:
+        value: (accel_x * 0.01)
+        doc: 'ACCEL_X; COSMOS conversion (value * 0.01).round(2) (full precision).'
+      accel_y_converted:
+        value: (accel_y * 0.01)
+        doc: 'ACCEL_Y; COSMOS conversion (value * 0.01).round(2) (full precision).'
+      accel_z_converted:
+        value: (accel_z * 0.01)
+        doc: 'ACCEL_Z; COSMOS conversion (value * 0.01).round(2) (full precision).'
+      adcs_gyro_x_converted:
+        value: (adcs_gyro_x / 7860.0)
+        doc: 'ADCS_GYRO_X; COSMOS conversion (value / 7860.0).round(4) (full precision).'
+      adcs_gyro_y_converted:
+        value: (adcs_gyro_y / 7860.0)
+        doc: 'ADCS_GYRO_Y; COSMOS conversion (value / 7860.0).round(4) (full precision).'
+      adcs_gyro_z_converted:
+        value: (adcs_gyro_z / 7860.0)
+        doc: 'ADCS_GYRO_Z; COSMOS conversion (value / 7860.0).round(4) (full precision).'
+      adcs_mag_x_converted:
+        value: (adcs_mag_x / 25.0)
+        doc: 'ADCS_MAG_X; COSMOS conversion (value / 25.0).round(2) (full precision).'
+      adcs_mag_y_converted:
+        value: (adcs_mag_y / 25.0)
+        doc: 'ADCS_MAG_Y; COSMOS conversion (value / 25.0).round(2) (full precision).'
+      adcs_mag_z_converted:
+        value: (adcs_mag_z / 25.0)
+        doc: 'ADCS_MAG_Z; COSMOS conversion (value / 25.0).round(2) (full precision).'
+      gps_pos_x_converted:
+        value: (gps_pos_x / 100.0)
+        doc: 'GPS_POS_X; COSMOS conversion (value / 100.0).round(2) (full precision).'
+      gps_pos_y_converted:
+        value: (gps_pos_y / 100.0)
+        doc: 'GPS_POS_Y; COSMOS conversion (value / 100.0).round(2) (full precision).'
+      gps_pos_z_converted:
+        value: (gps_pos_z / 100.0)
+        doc: 'GPS_POS_Z; COSMOS conversion (value / 100.0).round(2) (full precision).'
+      gps_vel_x_converted:
+        value: (gps_vel_x / 200000.0)
+        doc: 'GPS_VEL_X; COSMOS conversion (value / 200000.0).round(6) (full precision).'
+      gps_vel_y_converted:
+        value: (gps_vel_y / 200000.0)
+        doc: 'GPS_VEL_Y; COSMOS conversion (value / 200000.0).round(6) (full precision).'
+      gps_vel_z_converted:
+        value: (gps_vel_z / 200000.0)
+        doc: 'GPS_VEL_Z; COSMOS conversion (value / 200000.0).round(6) (full precision).'
+      soc_pct_converted:
+        value: soc_pct
+        doc: 'SOC_PCT; COSMOS conversion value (full precision).'
   mode_03:
     seq:
       - id: gs_elev_deg_s8
@@ -1755,85 +2022,184 @@ types:
       - id: imu_temp_pad
         type: u1
         doc: 'IMU_TEMP_PAD; CCSDS bit offset 888; units: unspecified.'
+      - id: gs_elev_deg_s8_present
+        type: optional_value(gs_elev_deg_s8_converted * 1.0)
+        size: 0
+        if: 'not (gs_elev_deg_s8 == -128)'
+        doc: 'm03_gs_elev_deg_s8: present only when measured (absent while value == -128).'
+      - id: ant_temp_present
+        type: optional_value(ant_temp_converted)
+        size: 0
+        if: 'not (ant_temp == 0xFFFF)'
+        doc: 'm03_ant_temp: present only when measured (absent while value == 0xFFFF).'
+      - id: power_amplifier_temperature_present
+        type: optional_value(power_amplifier_temperature_converted)
+        size: 0
+        if: 'not (power_amplifier_temperature == 0)'
+        doc: 'm03_power_amplifier_temperature: present only when measured (absent while value == 0).'
+      - id: local_oscillator_temperature_present
+        type: optional_value(local_oscillator_temperature_converted)
+        size: 0
+        if: 'not (local_oscillator_temperature == 0)'
+        doc: 'm03_local_oscillator_temperature: present only when measured (absent while value == 0).'
+      - id: obc_temp_dc_present
+        type: optional_value(obc_temp_dc_converted)
+        size: 0
+        if: 'not (obc_temp_dc == 32767)'
+        doc: 'm03_obc_temp_dc: present only when measured (absent while value == 32767).'
+      - id: temp_bat_mother_peak_present
+        type: optional_value(temp_bat_mother_peak_converted)
+        size: 0
+        if: 'not (temp_bat_mother_peak == 0)'
+        doc: 'm03_temp_bat_mother_peak: present only when measured (absent while value == 0).'
+      - id: temp_bat_mother_min_present
+        type: optional_value(temp_bat_mother_min_converted)
+        size: 0
+        if: 'not (temp_bat_mother_min == 0)'
+        doc: 'm03_temp_bat_mother_min: present only when measured (absent while value == 0).'
+      - id: temp_bat_daughter_avg_peak_present
+        type: optional_value(temp_bat_daughter_avg_peak_converted)
+        size: 0
+        if: 'not (temp_bat_daughter_avg_peak == 0)'
+        doc: 'm03_temp_bat_daughter_avg_peak: present only when measured (absent while value == 0).'
+      - id: temp_bat_daughter_avg_min_present
+        type: optional_value(temp_bat_daughter_avg_min_converted)
+        size: 0
+        if: 'not (temp_bat_daughter_avg_min == 0)'
+        doc: 'm03_temp_bat_daughter_avg_min: present only when measured (absent while value == 0).'
+      - id: temp_eps_mother_peak_present
+        type: optional_value(temp_eps_mother_peak_converted)
+        size: 0
+        if: 'not (temp_eps_mother_peak == 0)'
+        doc: 'm03_temp_eps_mother_peak: present only when measured (absent while value == 0).'
+      - id: temp_eps_mother_min_present
+        type: optional_value(temp_eps_mother_min_converted)
+        size: 0
+        if: 'not (temp_eps_mother_min == 0)'
+        doc: 'm03_temp_eps_mother_min: present only when measured (absent while value == 0).'
+      - id: temp_pa_peak_present
+        type: optional_value(temp_pa_peak_converted)
+        size: 0
+        if: 'not (temp_pa_peak == 0)'
+        doc: 'm03_temp_pa_peak: present only when measured (absent while value == 0).'
     instances:
       bat_motherboard_temperature_converted:
         value: ((0.372434 * bat_motherboard_temperature)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'BAT_MOTHERBOARD_TEMPERATURE; COSMOS conversion ((0.372434 * value)-273.15).round(4) (full precision).'
       eps_bcr1_sa1_a_temp_converted:
-        value: ((0.4964 * eps_bcr1_sa1_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr1_sa1_a_temp)-273.15)
+        doc: 'EPS_BCR1_SA1_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr1_sa1_b_temp_converted:
-        value: ((0.4964 * eps_bcr1_sa1_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr1_sa1_b_temp)-273.15)
+        doc: 'EPS_BCR1_SA1_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr2_sa2_a_temp_converted:
-        value: ((0.4964 * eps_bcr2_sa2_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr2_sa2_a_temp)-273.15)
+        doc: 'EPS_BCR2_SA2_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr2_sa2_b_temp_converted:
-        value: ((0.4964 * eps_bcr2_sa2_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr2_sa2_b_temp)-273.15)
+        doc: 'EPS_BCR2_SA2_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr3_sa3_a_temp_converted:
-        value: ((0.4964 * eps_bcr3_sa3_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr3_sa3_a_temp)-273.15)
+        doc: 'EPS_BCR3_SA3_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr3_sa3_b_temp_converted:
-        value: ((0.4964 * eps_bcr3_sa3_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr3_sa3_b_temp)-273.15)
+        doc: 'EPS_BCR3_SA3_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr4_sa4_a_temp_converted:
-        value: ((0.4964 * eps_bcr4_sa4_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr4_sa4_a_temp)-273.15)
+        doc: 'EPS_BCR4_SA4_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr4_sa4_b_temp_converted:
-        value: ((0.4964 * eps_bcr4_sa4_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr4_sa4_b_temp)-273.15)
+        doc: 'EPS_BCR4_SA4_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr5_sa5_a_temp_converted:
-        value: ((0.4964 * eps_bcr5_sa5_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr5_sa5_a_temp)-273.15)
+        doc: 'EPS_BCR5_SA5_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr5_sa5_b_temp_converted:
-        value: ((0.4964 * eps_bcr5_sa5_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr5_sa5_b_temp)-273.15)
+        doc: 'EPS_BCR5_SA5_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr6_sa6_a_temp_converted:
-        value: ((0.4964 * eps_bcr6_sa6_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr6_sa6_a_temp)-273.15)
+        doc: 'EPS_BCR6_SA6_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr6_sa6_b_temp_converted:
-        value: ((0.4964 * eps_bcr6_sa6_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr6_sa6_b_temp)-273.15)
+        doc: 'EPS_BCR6_SA6_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr7_sa7_a_temp_converted:
-        value: ((0.4964 * eps_bcr7_sa7_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr7_sa7_a_temp)-273.15)
+        doc: 'EPS_BCR7_SA7_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr7_sa7_b_temp_converted:
-        value: ((0.4964 * eps_bcr7_sa7_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr7_sa7_b_temp)-273.15)
+        doc: 'EPS_BCR7_SA7_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr8_sa8_a_temp_converted:
-        value: ((0.4964 * eps_bcr8_sa8_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr8_sa8_a_temp)-273.15)
+        doc: 'EPS_BCR8_SA8_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr8_sa8_b_temp_converted:
-        value: ((0.4964 * eps_bcr8_sa8_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr8_sa8_b_temp)-273.15)
+        doc: 'EPS_BCR8_SA8_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr9_sa9_a_temp_converted:
-        value: ((0.4964 * eps_bcr9_sa9_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr9_sa9_a_temp)-273.15)
+        doc: 'EPS_BCR9_SA9_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr9_sa9_b_temp_converted:
-        value: ((0.4964 * eps_bcr9_sa9_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr9_sa9_b_temp)-273.15)
+        doc: 'EPS_BCR9_SA9_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_motherboard_temperature_converted:
         value: ((0.372434 * eps_motherboard_temperature)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_MOTHERBOARD_TEMPERATURE; COSMOS conversion ((0.372434 * value)-273.15).round(4) (full precision).'
       eps_daughterboard_temp_converted:
         value: ((0.372434 * eps_daughterboard_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_DAUGHTERBOARD_TEMP; COSMOS conversion ((0.372434 * value)-273.15).round(4) (full precision).'
       power_amplifier_temperature_converted:
-        value: ((-0.07669* power_amplifier_temperature)+195.6307)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((-0.07669 * power_amplifier_temperature) + 195.6037)
+        doc: 'POWER_AMPLIFIER_TEMPERATURE; COSMOS conversion ((-0.07669 * value) + 195.6037).round(4) (full precision).'
       local_oscillator_temperature_converted:
-        value: ((-0.07669* local_oscillator_temperature)+195.6307)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((-0.07669 * local_oscillator_temperature) + 195.6037)
+        doc: 'LOCAL_OSCILLATOR_TEMPERATURE; COSMOS conversion ((-0.07669 * value) + 195.6037).round(4) (full precision).'
       obc_temp_dc_converted:
-        value: 'obc_temp_dc == 32767 ? 3276.7 : obc_temp_dc * 0.1'
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: (obc_temp_dc * 0.1)
+        doc: 'OBC_TEMP_DC; COSMOS conversion (value * 0.1).round(1) (full precision).'
       icm_temp_converted:
-        value: (icm_temp / 326.8 + 20)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: (icm_temp / 326.8 + 25)
+        doc: 'ICM_TEMP; COSMOS conversion (value / 326.8 + 25).round(4) (full precision).'
       mtm_temp_converted:
         value: (-75.0 + mtm_temp * (200.0 / 255.0))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'MTM_TEMP; COSMOS conversion (-75.0 + value * (200.0 / 255.0)).round(4) (full precision).'
+      gs_elev_deg_s8_converted:
+        value: gs_elev_deg_s8
+        doc: 'GS_ELEV_DEG_S8; COSMOS conversion value (full precision).'
+      bat_daughterboard_temp_0_converted:
+        value: ((0.397600 * bat_daughterboard_temp[0]) - 238.57)
+        doc: 'BAT_DAUGHTERBOARD_TEMP[0]; COSMOS conversion ((0.397600 * value) - 238.57).round(4) (full precision).'
+      bat_daughterboard_temp_1_converted:
+        value: ((0.397600 * bat_daughterboard_temp[1]) - 238.57)
+        doc: 'BAT_DAUGHTERBOARD_TEMP[1]; COSMOS conversion ((0.397600 * value) - 238.57).round(4) (full precision).'
+      bat_daughterboard_temp_2_converted:
+        value: ((0.397600 * bat_daughterboard_temp[2]) - 238.57)
+        doc: 'BAT_DAUGHTERBOARD_TEMP[2]; COSMOS conversion ((0.397600 * value) - 238.57).round(4) (full precision).'
+      bat_daughterboard_temp_3_converted:
+        value: ((0.397600 * bat_daughterboard_temp[3]) - 238.57)
+        doc: 'BAT_DAUGHTERBOARD_TEMP[3]; COSMOS conversion ((0.397600 * value) - 238.57).round(4) (full precision).'
+      ant_temp_converted:
+        value: ((-2.78751233e-05 * ant_temp * ant_temp) - (0.2660281081 * ant_temp) + 184.9706281)
+        doc: 'ANT_TEMP; COSMOS conversion ((-2.78751233e-05 * value * value) - (0.2660281081 * value) + 184.9706281).round(2) (full precision).'
+      temp_bat_mother_peak_converted:
+        value: ((0.372434 * temp_bat_mother_peak) - 273.15)
+        doc: 'TEMP_BAT_MOTHER_PEAK; COSMOS conversion ((0.372434 * value) - 273.15).round(4) (full precision).'
+      temp_bat_mother_min_converted:
+        value: ((0.372434 * temp_bat_mother_min) - 273.15)
+        doc: 'TEMP_BAT_MOTHER_MIN; COSMOS conversion ((0.372434 * value) - 273.15).round(4) (full precision).'
+      temp_bat_daughter_avg_peak_converted:
+        value: ((0.397600 * temp_bat_daughter_avg_peak) - 238.57)
+        doc: 'TEMP_BAT_DAUGHTER_AVG_PEAK; COSMOS conversion ((0.397600 * value) - 238.57).round(4) (full precision).'
+      temp_bat_daughter_avg_min_converted:
+        value: ((0.397600 * temp_bat_daughter_avg_min) - 238.57)
+        doc: 'TEMP_BAT_DAUGHTER_AVG_MIN; COSMOS conversion ((0.397600 * value) - 238.57).round(4) (full precision).'
+      temp_eps_mother_peak_converted:
+        value: ((0.372434 * temp_eps_mother_peak) - 273.15)
+        doc: 'TEMP_EPS_MOTHER_PEAK; COSMOS conversion ((0.372434 * value) - 273.15).round(4) (full precision).'
+      temp_eps_mother_min_converted:
+        value: ((0.372434 * temp_eps_mother_min) - 273.15)
+        doc: 'TEMP_EPS_MOTHER_MIN; COSMOS conversion ((0.372434 * value) - 273.15).round(4) (full precision).'
+      temp_pa_peak_converted:
+        value: ((-0.07669 * temp_pa_peak) + 195.6037)
+        doc: 'TEMP_PA_PEAK; COSMOS conversion ((-0.07669 * value) + 195.6037).round(4) (full precision).'
   mode_04:
     seq:
       - id: eps_cmd_counter
@@ -2036,109 +2402,167 @@ types:
         repeat: expr
         repeat-expr: 2
         doc: 'PAD_TAIL; CCSDS bit offset 1232; units: unspecified.'
+      - id: eps_static_wdt_period_present
+        type: optional_value(eps_static_wdt_period_converted * 1.0)
+        size: 0
+        if: 'not (eps_static_wdt_period == 0xFF)'
+        doc: 'm04_eps_static_wdt_period: present only when measured (absent while value == 0xFF).'
+      - id: eps_min_bat_voltage_present
+        type: optional_value(eps_min_bat_voltage_converted)
+        size: 0
+        if: 'not (eps_min_bat_voltage == 0xFFFF)'
+        doc: 'm04_eps_min_bat_voltage: present only when measured (absent while value == 0xFFFF).'
+      - id: eps_tbrd_mother_min_present
+        type: optional_value(eps_tbrd_mother_min_converted)
+        size: 0
+        if: 'not (eps_tbrd_mother_min == 0xFFFF)'
+        doc: 'm04_eps_tbrd_mother_min: present only when measured (absent while value == 0xFFFF).'
+      - id: eps_tbrd_mother_max_present
+        type: optional_value(eps_tbrd_mother_max_converted)
+        size: 0
+        if: 'not (eps_tbrd_mother_max == 0)'
+        doc: 'm04_eps_tbrd_mother_max: present only when measured (absent while value == 0).'
+      - id: soc_pct_present
+        type: optional_value(soc_pct_converted * 1.0)
+        size: 0
+        if: 'not (soc_pct == 255)'
+        doc: 'm04_soc_pct: present only when measured (absent while value == 255).'
     instances:
       bcr_output_current_converted:
         value: ((0.014662757 * bcr_output_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'BCR_OUTPUT_CURRENT; COSMOS conversion ((0.014662757 * value)).round(4) (full precision).'
       bcr_output_voltage_converted:
         value: ((0.008993157 * bcr_output_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'BCR_OUTPUT_VOLTAGE; COSMOS conversion ((0.008993157 * value)).round(4) (full precision).'
       eps_draw_3_v3_current_converted:
         value: ((0.001327547 * eps_draw_3_v3_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_DRAW_3_V3_CURRENT; COSMOS conversion ((0.001327547 * value)).round(4) (full precision).'
       eps_draw_5_v_current_converted:
         value: ((0.001327547 * eps_draw_5_v_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_DRAW_5_V_CURRENT; COSMOS conversion ((0.001327547 * value)).round(4) (full precision).'
       eps_output_12_v_bus_current_converted:
         value: ((0.002066632361 * eps_output_12_v_bus_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_OUTPUT_12_V_BUS_CURRENT; COSMOS conversion ((0.002066632361 * value)).round(4) (full precision).'
       eps_output_12_v_bus_voltage_converted:
         value: ((0.01349 * eps_output_12_v_bus_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_OUTPUT_12_V_BUS_VOLTAGE; COSMOS conversion ((0.01349 * value)).round(4) (full precision).'
       eps_output_bat_current_converted:
         value: ((0.00681988679 * eps_output_bat_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_OUTPUT_BAT_CURRENT; COSMOS conversion ((0.00681988679 * value)).round(4) (full precision).'
       eps_output_bat_voltage_converted:
         value: ((0.008978 * eps_output_bat_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_OUTPUT_BAT_VOLTAGE; COSMOS conversion ((0.008978 * value)).round(4) (full precision).'
       eps_output_5_v_bus_current_converted:
         value: ((0.00681988679 * eps_output_5_v_bus_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_OUTPUT_5_V_BUS_CURRENT; COSMOS conversion ((0.00681988679 * value)).round(4) (full precision).'
       eps_output_5_v_bus_voltage_converted:
         value: ((0.005865 * eps_output_5_v_bus_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_OUTPUT_5_V_BUS_VOLTAGE; COSMOS conversion ((0.005865 * value)).round(4) (full precision).'
       eps_output_3_v3_bus_current_converted:
         value: ((0.00681988679 * eps_output_3_v3_bus_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_OUTPUT_3_V3_BUS_CURRENT; COSMOS conversion ((0.00681988679 * value)).round(4) (full precision).'
       eps_output_3_v3_bus_voltage_converted:
         value: ((0.004311 * eps_output_3_v3_bus_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_OUTPUT_3_V3_BUS_VOLTAGE; COSMOS conversion ((0.004311 * value)).round(4) (full precision).'
       solar_panel_pdm_sw_1_voltage_converted:
         value: ((0.01349 * solar_panel_pdm_sw_1_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'SOLAR_PANEL_PDM_SW_1_VOLTAGE; COSMOS conversion ((0.01349 * value)).round(4) (full precision).'
       rw_pdm_sw_2_voltage_converted:
         value: ((0.01349 * rw_pdm_sw_2_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'RW_PDM_SW_2_VOLTAGE; COSMOS conversion ((0.01349 * value)).round(4) (full precision).'
       ld_pdm_sw_3_voltage_converted:
         value: ((0.008993 * ld_pdm_sw_3_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'LD_PDM_SW_3_VOLTAGE; COSMOS conversion ((0.008993 * value)).round(4) (full precision).'
       led_pdm_sw_4_voltage_converted:
         value: ((0.008993 * led_pdm_sw_4_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'LED_PDM_SW_4_VOLTAGE; COSMOS conversion ((0.008993 * value)).round(4) (full precision).'
       dummy_pdm_sw_5_voltage_converted:
         value: ((0.005865 * dummy_pdm_sw_5_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'DUMMY_PDM_SW_5_VOLTAGE; COSMOS conversion ((0.005865 * value)).round(4) (full precision).'
       st_pdm_sw_6_voltage_converted:
         value: ((0.005865 * st_pdm_sw_6_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'ST_PDM_SW_6_VOLTAGE; COSMOS conversion ((0.005865 * value)).round(4) (full precision).'
       mtq5v_pdm_sw_7_voltage_converted:
         value: ((0.005865 * mtq5v_pdm_sw_7_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'MTQ5V_PDM_SW_7_VOLTAGE; COSMOS conversion ((0.005865 * value)).round(4) (full precision).'
       ant_pdm_sw_8_voltage_converted:
         value: ((0.004311 * ant_pdm_sw_8_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'ANT_PDM_SW_8_VOLTAGE; COSMOS conversion ((0.004311 * value)).round(4) (full precision).'
       dummy_pdm_sw_9_voltage_converted:
         value: ((0.004311 * dummy_pdm_sw_9_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'DUMMY_PDM_SW_9_VOLTAGE; COSMOS conversion ((0.004311 * value)).round(4) (full precision).'
       mtq3v_pdm_sw_10_voltage_converted:
         value: ((0.004311 * mtq3v_pdm_sw_10_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'MTQ3V_PDM_SW_10_VOLTAGE; COSMOS conversion ((0.004311 * value)).round(4) (full precision).'
       solar_panel_pdm_sw_1_current_converted:
         value: ((0.001328 * solar_panel_pdm_sw_1_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'SOLAR_PANEL_PDM_SW_1_CURRENT; COSMOS conversion ((0.001328 * value)).round(4) (full precision).'
       rw_pdm_sw_2_current_converted:
         value: ((0.001328 * rw_pdm_sw_2_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'RW_PDM_SW_2_CURRENT; COSMOS conversion ((0.001328 * value)).round(4) (full precision).'
       ld_pdm_sw_3_current_converted:
         value: ((0.006239 * ld_pdm_sw_3_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'LD_PDM_SW_3_CURRENT; COSMOS conversion ((0.006239 * value)).round(4) (full precision).'
       led_pdm_sw_4_current_converted:
         value: ((0.006239 * led_pdm_sw_4_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'LED_PDM_SW_4_CURRENT; COSMOS conversion ((0.006239 * value)).round(4) (full precision).'
       dummy_pdm_sw_5_current_converted:
         value: ((0.001328 * dummy_pdm_sw_5_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'DUMMY_PDM_SW_5_CURRENT; COSMOS conversion ((0.001328 * value)).round(4) (full precision).'
       st_pdm_sw_6_current_converted:
         value: ((0.001328 * st_pdm_sw_6_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'ST_PDM_SW_6_CURRENT; COSMOS conversion ((0.001328 * value)).round(4) (full precision).'
       mtq5v_pdm_sw_7_current_converted:
         value: ((0.001328 * mtq5v_pdm_sw_7_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'MTQ5V_PDM_SW_7_CURRENT; COSMOS conversion ((0.001328 * value)).round(4) (full precision).'
       ant_pdm_sw_8_current_converted:
         value: ((0.001328 * ant_pdm_sw_8_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'ANT_PDM_SW_8_CURRENT; COSMOS conversion ((0.001328 * value)).round(4) (full precision).'
       dummy_pdm_sw_9_current_converted:
         value: ((0.001328 * dummy_pdm_sw_9_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'DUMMY_PDM_SW_9_CURRENT; COSMOS conversion ((0.001328 * value)).round(4) (full precision).'
       mtq3v_pdm_sw_10_current_converted:
         value: ((0.001328 * mtq3v_pdm_sw_10_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'MTQ3V_PDM_SW_10_CURRENT; COSMOS conversion ((0.001328 * value)).round(4) (full precision).'
       eps_motherboard_temp_converted:
         value: ((0.372434 * eps_motherboard_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_MOTHERBOARD_TEMP; COSMOS conversion ((0.372434 * value)-273.15).round(4) (full precision).'
       eps_daughterboard_temp_converted:
         value: ((0.372434 * eps_daughterboard_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_DAUGHTERBOARD_TEMP; COSMOS conversion ((0.372434 * value)-273.15).round(4) (full precision).'
+      eps_static_wdt_period_converted:
+        value: eps_static_wdt_period
+        doc: 'EPS_STATIC_WDT_PERIOD; COSMOS conversion value (full precision).'
+      eps_min_bat_voltage_converted:
+        value: (0.008978 * eps_min_bat_voltage)
+        doc: 'EPS_MIN_BAT_VOLTAGE; COSMOS conversion (0.008978 * value).round(4) (full precision).'
+      eps_tbrd_mother_min_converted:
+        value: ((0.372434 * eps_tbrd_mother_min) - 273.15)
+        doc: 'EPS_TBRD_MOTHER_MIN; COSMOS conversion ((0.372434 * value) - 273.15).round(4) (full precision).'
+      eps_tbrd_mother_max_converted:
+        value: ((0.372434 * eps_tbrd_mother_max) - 273.15)
+        doc: 'EPS_TBRD_MOTHER_MAX; COSMOS conversion ((0.372434 * value) - 273.15).round(4) (full precision).'
+      eps_energy_output_total_converted:
+        value: (eps_energy_output_total * 0.008978 * 0.00681988679 * 3.0)
+        doc: 'EPS_ENERGY_OUTPUT_TOTAL; COSMOS conversion (value * 0.008978 * 0.00681988679 * 3.0).round(3) (full precision).'
+      eps_energy_solar_total_converted:
+        value: (eps_energy_solar_total * 0.008993157 * 0.014662757 * 3.0)
+        doc: 'EPS_ENERGY_SOLAR_TOTAL; COSMOS conversion (value * 0.008993157 * 0.014662757 * 3.0).round(3) (full precision).'
+      soc_pct_converted:
+        value: soc_pct
+        doc: 'SOC_PCT; COSMOS conversion value (full precision).'
+      eps_peak_12v_bus_current:
+        value: (eps_peak_bus_current[0] * 0.002066632361)
+        doc: 'EPS_PEAK_12V_BUS_CURRENT (COSMOS DERIVED item); full precision.'
+      eps_peak_5v_bus_current:
+        value: (eps_peak_bus_current[1] * 0.00681988679)
+        doc: 'EPS_PEAK_5V_BUS_CURRENT (COSMOS DERIVED item); full precision.'
+      eps_peak_3v3_bus_current:
+        value: (eps_peak_bus_current[2] * 0.00681988679)
+        doc: 'EPS_PEAK_3V3_BUS_CURRENT (COSMOS DERIVED item); full precision.'
+      eps_peak_bat_bus_current:
+        value: (eps_peak_bus_current[3] * 0.00681988679)
+        doc: 'EPS_PEAK_BAT_BUS_CURRENT (COSMOS DERIVED item); full precision.'
   mode_05:
     seq:
       - id: adcs_time_flags
@@ -2267,67 +2691,122 @@ types:
       - id: bat_fdir_spare
         type: u1
         doc: 'BAT_FDIR_SPARE; CCSDS bit offset 744; units: unspecified.'
+      - id: bat_voltage_peak_present
+        type: optional_value(bat_voltage_peak_converted)
+        size: 0
+        if: 'not (bat_voltage_peak == 0)'
+        doc: 'm05_bat_voltage_peak: present only when measured (absent while value == 0).'
+      - id: bat_voltage_min_present
+        type: optional_value(bat_voltage_min_converted)
+        size: 0
+        if: 'not (bat_voltage_min == 0)'
+        doc: 'm05_bat_voltage_min: present only when measured (absent while value == 0).'
+      - id: bat_mother_temp_peak_present
+        type: optional_value(bat_mother_temp_peak_converted)
+        size: 0
+        if: 'not (bat_mother_temp_peak == 0)'
+        doc: 'm05_bat_mother_temp_peak: present only when measured (absent while value == 0).'
+      - id: bat_mother_temp_min_present
+        type: optional_value(bat_mother_temp_min_converted)
+        size: 0
+        if: 'not (bat_mother_temp_min == 0)'
+        doc: 'm05_bat_mother_temp_min: present only when measured (absent while value == 0).'
+      - id: bat_daughter_temp_peak_0_present
+        type: optional_value(bat_daughter_temp_peak_0_converted)
+        size: 0
+        if: 'not (bat_daughter_temp_peak[0] == 0)'
+        doc: 'm05_bat_daughter_temp_peak_0: present only when measured (absent while value == 0).'
+      - id: bat_daughter_temp_peak_1_present
+        type: optional_value(bat_daughter_temp_peak_1_converted)
+        size: 0
+        if: 'not (bat_daughter_temp_peak[1] == 0)'
+        doc: 'm05_bat_daughter_temp_peak_1: present only when measured (absent while value == 0).'
+      - id: bat_daughter_temp_peak_2_present
+        type: optional_value(bat_daughter_temp_peak_2_converted)
+        size: 0
+        if: 'not (bat_daughter_temp_peak[2] == 0)'
+        doc: 'm05_bat_daughter_temp_peak_2: present only when measured (absent while value == 0).'
+      - id: bat_daughter_temp_peak_3_present
+        type: optional_value(bat_daughter_temp_peak_3_converted)
+        size: 0
+        if: 'not (bat_daughter_temp_peak[3] == 0)'
+        doc: 'm05_bat_daughter_temp_peak_3: present only when measured (absent while value == 0).'
     instances:
       battery_output_voltage_converted:
         value: ((0.008993 * battery_output_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'BATTERY_OUTPUT_VOLTAGE; COSMOS conversion ((0.008993 * value)).round(4) (full precision).'
       battery_current_magnitude_converted:
         value: ((14.662757 * battery_current_magnitude))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'BATTERY_CURRENT_MAGNITUDE; COSMOS conversion ((14.662757 * value)).round(4) (full precision).'
       motherboard_temperature_converted:
         value: ((0.372434* motherboard_temperature)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'MOTHERBOARD_TEMPERATURE; COSMOS conversion ((0.372434* value)-273.15).round(4) (full precision).'
       current_draw_5v_bus_converted:
         value: ((1.327547 * current_draw_5v_bus))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'CURRENT_DRAW_5V_BUS; COSMOS conversion ((1.327547 * value)).round(4) (full precision).'
       output_voltage_5v_bus_converted:
         value: ((0.005865 * output_voltage_5v_bus))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'OUTPUT_VOLTAGE_5V_BUS; COSMOS conversion ((0.005865 * value)).round(4) (full precision).'
       current_draw_3v3_bus_converted:
         value: ((1.327547 * current_draw_3v3_bus))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'CURRENT_DRAW_3V3_BUS; COSMOS conversion ((1.327547 * value)).round(4) (full precision).'
       output_voltage_3v3_bus_converted:
         value: ((0.004311 * output_voltage_3v3_bus))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'OUTPUT_VOLTAGE_3V3_BUS; COSMOS conversion ((0.004311 * value)).round(4) (full precision).'
       daughterboard_temp_0_converted:
         value: ((0.397600 * daughterboard_temp[0])-238.57)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'DAUGHTERBOARD_TEMP[0]; COSMOS conversion ((0.397600 * value)-238.57).round(4) (full precision).'
       daughterboard_temp_1_converted:
         value: ((0.397600 * daughterboard_temp[1])-238.57)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'DAUGHTERBOARD_TEMP[1]; COSMOS conversion ((0.397600 * value)-238.57).round(4) (full precision).'
       daughterboard_temp_2_converted:
         value: ((0.397600 * daughterboard_temp[2])-238.57)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'DAUGHTERBOARD_TEMP[2]; COSMOS conversion ((0.397600 * value)-238.57).round(4) (full precision).'
       daughterboard_temp_3_converted:
         value: ((0.397600 * daughterboard_temp[3])-238.57)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'DAUGHTERBOARD_TEMP[3]; COSMOS conversion ((0.397600 * value)-238.57).round(4) (full precision).'
       bat_voltage_peak_converted:
-        value: ((0.008993 * bat_voltage_peak))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: (((0.008993 * bat_voltage_peak)))
+        doc: 'BAT_VOLTAGE_PEAK; COSMOS conversion (((0.008993 * value)).round(4)) (full precision).'
       bat_voltage_min_converted:
-        value: ((0.008993 * bat_voltage_min))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: (((0.008993 * bat_voltage_min)))
+        doc: 'BAT_VOLTAGE_MIN; COSMOS conversion (((0.008993 * value)).round(4)) (full precision).'
       bat_current_peak_mag_converted:
         value: ((14.662757 * bat_current_peak_mag))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'BAT_CURRENT_PEAK_MAG; COSMOS conversion ((14.662757 * value)).round(4) (full precision).'
       bat_mother_temp_peak_converted:
-        value: ((0.372434 * bat_mother_temp_peak)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: (((0.372434 * bat_mother_temp_peak)-273.15))
+        doc: 'BAT_MOTHER_TEMP_PEAK; COSMOS conversion (((0.372434 * value)-273.15).round(4)) (full precision).'
       bat_mother_temp_min_converted:
-        value: ((0.372434 * bat_mother_temp_min)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: (((0.372434 * bat_mother_temp_min)-273.15))
+        doc: 'BAT_MOTHER_TEMP_MIN; COSMOS conversion (((0.372434 * value)-273.15).round(4)) (full precision).'
       bat_daughter_temp_peak_0_converted:
-        value: ((0.397600 * bat_daughter_temp_peak[0])-238.57)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: (((0.397600 * bat_daughter_temp_peak[0])-238.57))
+        doc: 'BAT_DAUGHTER_TEMP_PEAK[0]; COSMOS conversion (((0.397600 * value)-238.57).round(4)) (full precision).'
       bat_daughter_temp_peak_1_converted:
-        value: ((0.397600 * bat_daughter_temp_peak[1])-238.57)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: (((0.397600 * bat_daughter_temp_peak[1])-238.57))
+        doc: 'BAT_DAUGHTER_TEMP_PEAK[1]; COSMOS conversion (((0.397600 * value)-238.57).round(4)) (full precision).'
       bat_daughter_temp_peak_2_converted:
-        value: ((0.397600 * bat_daughter_temp_peak[2])-238.57)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: (((0.397600 * bat_daughter_temp_peak[2])-238.57))
+        doc: 'BAT_DAUGHTER_TEMP_PEAK[2]; COSMOS conversion (((0.397600 * value)-238.57).round(4)) (full precision).'
       bat_daughter_temp_peak_3_converted:
-        value: ((0.397600 * bat_daughter_temp_peak[3])-238.57)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: (((0.397600 * bat_daughter_temp_peak[3])-238.57))
+        doc: 'BAT_DAUGHTER_TEMP_PEAK[3]; COSMOS conversion (((0.397600 * value)-238.57).round(4)) (full precision).'
+      battery_current_direction_converted:
+        value: '(battery_current_direction < 512) ? 0 : 1'
+        doc: 'BATTERY_CURRENT_DIRECTION; COSMOS conversion (value < 512) ? 0 : 1 (full precision).'
+      daughterboard_heater_status_0_converted:
+        value: '(daughterboard_heater_status[0] < 512) ? 0 : 1'
+        doc: 'DAUGHTERBOARD_HEATER_STATUS[0]; COSMOS conversion (value < 512) ? 0 : 1 (full precision).'
+      daughterboard_heater_status_1_converted:
+        value: '(daughterboard_heater_status[1] < 512) ? 0 : 1'
+        doc: 'DAUGHTERBOARD_HEATER_STATUS[1]; COSMOS conversion (value < 512) ? 0 : 1 (full precision).'
+      daughterboard_heater_status_2_converted:
+        value: '(daughterboard_heater_status[2] < 512) ? 0 : 1'
+        doc: 'DAUGHTERBOARD_HEATER_STATUS[2]; COSMOS conversion (value < 512) ? 0 : 1 (full precision).'
+      daughterboard_heater_status_3_converted:
+        value: '(daughterboard_heater_status[3] < 512) ? 0 : 1'
+        doc: 'DAUGHTERBOARD_HEATER_STATUS[3]; COSMOS conversion (value < 512) ? 0 : 1 (full precision).'
   mode_06:
     seq:
       - id: rs_encode_frames
@@ -2635,46 +3114,195 @@ types:
         repeat: expr
         repeat-expr: 2
         doc: 'TRS_EXPN_PAD; CCSDS bit offset 1776; units: unspecified.'
+      - id: power_amplifier_temperature_present
+        type: optional_value(power_amplifier_temperature_converted)
+        size: 0
+        if: 'not (power_amplifier_temperature == 0)'
+        doc: 'm06_power_amplifier_temperature: present only when measured (absent while value == 0).'
+      - id: local_oscillator_temperature_present
+        type: optional_value(local_oscillator_temperature_converted)
+        size: 0
+        if: 'not (local_oscillator_temperature == 0)'
+        doc: 'm06_local_oscillator_temperature: present only when measured (absent while value == 0).'
+      - id: rf_rssi_peak_present
+        type: optional_value(rf_rssi_peak_converted)
+        size: 0
+        if: 'not (rf_rssi_peak == 0)'
+        doc: 'm06_rf_rssi_peak: present only when measured (absent while value == 0).'
+      - id: rf_rssi_min_present
+        type: optional_value(rf_rssi_min_converted)
+        size: 0
+        if: 'not (rf_rssi_min == 0)'
+        doc: 'm06_rf_rssi_min: present only when measured (absent while value == 0).'
+      - id: rf_pa_temp_peak_present
+        type: optional_value(rf_pa_temp_peak_converted)
+        size: 0
+        if: 'not (rf_pa_temp_peak == 0)'
+        doc: 'm06_rf_pa_temp_peak: present only when measured (absent while value == 0).'
+      - id: pcb_temperature_present
+        type: optional_value(pcb_temperature_converted)
+        size: 0
+        if: 'not (pcb_temperature == 0)'
+        doc: 'm06_pcb_temperature: present only when measured (absent while value == 0).'
+      - id: pa_temp_peak_present
+        type: optional_value(pa_temp_peak_converted)
+        size: 0
+        if: 'not (pa_temp_peak == 0)'
+        doc: 'm06_pa_temp_peak: present only when measured (absent while value == 0).'
+      - id: pa_temp_min_present
+        type: optional_value(pa_temp_min_converted)
+        size: 0
+        if: 'not (pa_temp_min == 0)'
+        doc: 'm06_pa_temp_min: present only when measured (absent while value == 0).'
+      - id: lo_temp_peak_present
+        type: optional_value(lo_temp_peak_converted)
+        size: 0
+        if: 'not (lo_temp_peak == 0)'
+        doc: 'm06_lo_temp_peak: present only when measured (absent while value == 0).'
+      - id: lo_temp_min_present
+        type: optional_value(lo_temp_min_converted)
+        size: 0
+        if: 'not (lo_temp_min == 0)'
+        doc: 'm06_lo_temp_min: present only when measured (absent while value == 0).'
+      - id: pcb_temp_peak_present
+        type: optional_value(pcb_temp_peak_converted)
+        size: 0
+        if: 'not (pcb_temp_peak == 0)'
+        doc: 'm06_pcb_temp_peak: present only when measured (absent while value == 0).'
+      - id: pcb_temp_min_present
+        type: optional_value(pcb_temp_min_converted)
+        size: 0
+        if: 'not (pcb_temp_min == 0)'
+        doc: 'm06_pcb_temp_min: present only when measured (absent while value == 0).'
+      - id: rssi_peak_present
+        type: optional_value(rssi_peak_converted)
+        size: 0
+        if: 'not (rssi_peak == -32768)'
+        doc: 'm06_rssi_peak: present only when measured (absent while value == -32768).'
+      - id: rssi_min_present
+        type: optional_value(rssi_min_converted)
+        size: 0
+        if: 'not ((rssi_min == 32767 or rssi_min == 0))'
+        doc: 'm06_rssi_min: present only when measured (absent while (value == 32767 || value == 0)).'
+      - id: doppler_peak_present
+        type: optional_value(doppler_peak_converted)
+        size: 0
+        if: 'not (doppler_peak == -32768)'
+        doc: 'm06_doppler_peak: present only when measured (absent while value == -32768).'
+      - id: doppler_min_present
+        type: optional_value(doppler_min_converted)
+        size: 0
+        if: 'not (doppler_min == 32767)'
+        doc: 'm06_doppler_min: present only when measured (absent while value == 32767).'
     instances:
       instantaneous_doppler_offset_converted:
         value: ((instantaneous_doppler_offset * 38.15))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'INSTANTANEOUS_DOPPLER_OFFSET; COSMOS conversion ((value * 38.15)).round(4) (full precision).'
       instantaneous_signal_strength_converted:
         value: ((instantaneous_signal_strength * -0.5 -22 ))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'INSTANTANEOUS_SIGNAL_STRENGTH; COSMOS conversion ((value * -0.5 -22 )).round(4) (full precision).'
       instantaneous_rf_reflected_power_converted:
         value: ((instantaneous_rf_reflected_power * instantaneous_rf_reflected_power * 0.00005887))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'INSTANTANEOUS_RF_REFLECTED_POWER; COSMOS conversion ((value * value * 0.00005887)).round(4) (full precision).'
       instantaneous_rf_forward_power_converted:
         value: ((instantaneous_rf_forward_power * instantaneous_rf_forward_power * 0.00005887))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'INSTANTANEOUS_RF_FORWARD_POWER; COSMOS conversion ((value * value * 0.00005887)).round(4) (full precision).'
       power_bus_voltage_converted:
         value: ((0.00488* power_bus_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'POWER_BUS_VOLTAGE; COSMOS conversion ((0.00488* value)).round(4) (full precision).'
       total_supply_current_converted:
         value: ((0.3152* total_supply_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'TOTAL_SUPPLY_CURRENT; COSMOS conversion ((0.3152* value)).round(4) (full precision).'
       transmitter_current_converted:
         value: ((0.3152* transmitter_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'TRANSMITTER_CURRENT; COSMOS conversion ((0.3152* value)).round(4) (full precision).'
       receiver_current_converted:
         value: ((0.3152* receiver_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'RECEIVER_CURRENT; COSMOS conversion ((0.3152* value)).round(4) (full precision).'
       power_amplifier_current_converted:
         value: ((0.3152* power_amplifier_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'POWER_AMPLIFIER_CURRENT; COSMOS conversion ((0.3152* value)).round(4) (full precision).'
       power_amplifier_temperature_converted:
-        value: ((-0.07669* power_amplifier_temperature)+195.6307)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((-0.07669 * power_amplifier_temperature) + 195.6037)
+        doc: 'POWER_AMPLIFIER_TEMPERATURE; COSMOS conversion ((-0.07669 * value) + 195.6037).round(4) (full precision).'
       local_oscillator_temperature_converted:
-        value: ((-0.07669* local_oscillator_temperature)+195.6307)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((-0.07669 * local_oscillator_temperature) + 195.6037)
+        doc: 'LOCAL_OSCILLATOR_TEMPERATURE; COSMOS conversion ((-0.07669 * value) + 195.6037).round(4) (full precision).'
       last_instantaneous_doppler_offset_converted:
         value: ((last_instantaneous_doppler_offset * 38.15))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'LAST_INSTANTANEOUS_DOPPLER_OFFSET; COSMOS conversion ((value * 38.15)).round(4) (full precision).'
       last_instantaneous_signal_strength_converted:
         value: ((last_instantaneous_signal_strength * -0.5 -22 ))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'LAST_INSTANTANEOUS_SIGNAL_STRENGTH; COSMOS conversion ((value * -0.5 -22 )).round(4) (full precision).'
+      rf_rssi_peak_converted:
+        value: '((((rf_rssi_peak >= 32768) ? (rf_rssi_peak - 65536) : rf_rssi_peak) * -0.5) - 22)'
+        doc: 'RF_RSSI_PEAK; COSMOS conversion ((((value >= 32768) ? (value - 65536) : value) * -0.5) - 22).round(4) (full precision).'
+      rf_rssi_min_converted:
+        value: '((((rf_rssi_min >= 32768) ? (rf_rssi_min - 65536) : rf_rssi_min) * -0.5) - 22)'
+        doc: 'RF_RSSI_MIN; COSMOS conversion ((((value >= 32768) ? (value - 65536) : value) * -0.5) - 22).round(4) (full precision).'
+      rf_doppler_peak_abs_converted:
+        value: (rf_doppler_peak_abs * 38.15)
+        doc: 'RF_DOPPLER_PEAK_ABS; COSMOS conversion (value * 38.15).round(4) (full precision).'
+      rf_rf_fwd_peak_converted:
+        value: (rf_rf_fwd_peak * rf_rf_fwd_peak * 0.00005887)
+        doc: 'RF_RF_FWD_PEAK; COSMOS conversion (value * value * 0.00005887).round(4) (full precision).'
+      rf_rf_refl_peak_converted:
+        value: (rf_rf_refl_peak * rf_rf_refl_peak * 0.00005887)
+        doc: 'RF_RF_REFL_PEAK; COSMOS conversion (value * value * 0.00005887).round(4) (full precision).'
+      rf_pa_temp_peak_converted:
+        value: ((-0.07669 * rf_pa_temp_peak) + 195.6037)
+        doc: 'RF_PA_TEMP_PEAK; COSMOS conversion ((-0.07669 * value) + 195.6037).round(4) (full precision).'
+      pcb_temperature_converted:
+        value: ((-0.07669 * pcb_temperature) + 195.6037)
+        doc: 'PCB_TEMPERATURE; COSMOS conversion ((-0.07669 * value) + 195.6037).round(4) (full precision).'
+      last_trans_reflected_raw_converted:
+        value: (last_trans_reflected_raw * last_trans_reflected_raw * 0.00005887)
+        doc: 'LAST_TRANS_REFLECTED_RAW; COSMOS conversion (value * value * 0.00005887).round(4) (full precision).'
+      last_trans_forward_raw_converted:
+        value: (last_trans_forward_raw * last_trans_forward_raw * 0.00005887)
+        doc: 'LAST_TRANS_FORWARD_RAW; COSMOS conversion (value * value * 0.00005887).round(4) (full precision).'
+      rf_forward_peak_converted:
+        value: (rf_forward_peak * rf_forward_peak * 0.00005887)
+        doc: 'RF_FORWARD_PEAK; COSMOS conversion (value * value * 0.00005887).round(4) (full precision).'
+      pa_current_peak_converted:
+        value: (0.3152 * pa_current_peak)
+        doc: 'PA_CURRENT_PEAK; COSMOS conversion (0.3152 * value).round(4) (full precision).'
+      reflected_peak_converted:
+        value: (reflected_peak * reflected_peak * 0.00005887)
+        doc: 'REFLECTED_PEAK; COSMOS conversion (value * value * 0.00005887).round(4) (full precision).'
+      pa_temp_peak_converted:
+        value: ((-0.07669 * pa_temp_peak) + 195.6037)
+        doc: 'PA_TEMP_PEAK; COSMOS conversion ((-0.07669 * value) + 195.6037).round(4) (full precision).'
+      pa_temp_min_converted:
+        value: ((-0.07669 * pa_temp_min) + 195.6037)
+        doc: 'PA_TEMP_MIN; COSMOS conversion ((-0.07669 * value) + 195.6037).round(4) (full precision).'
+      lo_temp_peak_converted:
+        value: ((-0.07669 * lo_temp_peak) + 195.6037)
+        doc: 'LO_TEMP_PEAK; COSMOS conversion ((-0.07669 * value) + 195.6037).round(4) (full precision).'
+      lo_temp_min_converted:
+        value: ((-0.07669 * lo_temp_min) + 195.6037)
+        doc: 'LO_TEMP_MIN; COSMOS conversion ((-0.07669 * value) + 195.6037).round(4) (full precision).'
+      pcb_temp_peak_converted:
+        value: ((-0.07669 * pcb_temp_peak) + 195.6037)
+        doc: 'PCB_TEMP_PEAK; COSMOS conversion ((-0.07669 * value) + 195.6037).round(4) (full precision).'
+      pcb_temp_min_converted:
+        value: ((-0.07669 * pcb_temp_min) + 195.6037)
+        doc: 'PCB_TEMP_MIN; COSMOS conversion ((-0.07669 * value) + 195.6037).round(4) (full precision).'
+      rssi_peak_converted:
+        value: ((rssi_peak * -0.5) - 22)
+        doc: 'RSSI_PEAK; COSMOS conversion ((value * -0.5) - 22).round(4) (full precision).'
+      rssi_min_converted:
+        value: ((rssi_min * -0.5) - 22)
+        doc: 'RSSI_MIN; COSMOS conversion ((value * -0.5) - 22).round(4) (full precision).'
+      doppler_peak_converted:
+        value: (doppler_peak * 38.15)
+        doc: 'DOPPLER_PEAK; COSMOS conversion (value * 38.15).round(4) (full precision).'
+      doppler_min_converted:
+        value: (doppler_min * 38.15)
+        doc: 'DOPPLER_MIN; COSMOS conversion (value * 38.15).round(4) (full precision).'
+      transponder_input_freq_khz:
+        value: transponder_input_freq_khz_hi * 65536 + transponder_input_freq_khz_lo
+        doc: 'TRANSPONDER_INPUT_FREQ_KHZ (COSMOS DERIVED item); full precision.'
   mode_07:
     seq:
       - id: spare
@@ -2866,11 +3494,11 @@ types:
       - id: beacon_is_eclipse
         type: s1
         doc: 'BEACON_IS_ECLIPSE; CCSDS bit offset 1632; units: unspecified.'
-      - id: beacon_mode_2
+      - id: beacon_adcs_mode
         type: u1
         repeat: expr
         repeat-expr: 5
-        doc: 'BEACON_MODE_2; CCSDS bit offset 1640; units: unspecified.'
+        doc: 'BEACON_ADCS_MODE; CCSDS bit offset 1640; units: unspecified.'
       - id: beacon_status
         type: u1
         repeat: expr
@@ -2915,6 +3543,166 @@ types:
         repeat: expr
         repeat-expr: 2
         doc: 'ADCS_SAFING_PAD; CCSDS bit offset 1840; units: unspecified.'
+      - id: adcs_mtq_temp_core_peak_present
+        type: optional_value(adcs_mtq_temp_core_peak_converted)
+        size: 0
+        if: 'not (adcs_mtq_temp_core_peak == -32768)'
+        doc: 'm07_adcs_mtq_temp_core_peak: present only when measured (absent while value == -32768).'
+      - id: adcs_mtq_temp_onboard_peak_present
+        type: optional_value(adcs_mtq_temp_onboard_peak_converted)
+        size: 0
+        if: 'not (adcs_mtq_temp_onboard_peak == -32768)'
+        doc: 'm07_adcs_mtq_temp_onboard_peak: present only when measured (absent while value == -32768).'
+      - id: gps_jd_present
+        type: optional_value(gps_jd)
+        size: 0
+        if: 'not ((gps_payload_jd_int == 2147483647 or gps_payload_jd_int == -2147483648))'
+        doc: 'GPS_JD; absent while not available ((packet.read(GPS_PAYLOAD_JD_INT, :RAW) == 2147483647 || packet.read(GPS_PAYLOAD_JD_INT, :RAW) == -2147483648)).'
+    instances:
+      dss_payload_dss_dir1_x_converted:
+        value: (dss_payload_dss_dir1_x / 1000.0)
+        doc: 'DSS_PAYLOAD_DSS_DIR1_X; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      dss_payload_dss_dir1_y_converted:
+        value: (dss_payload_dss_dir1_y / 1000.0)
+        doc: 'DSS_PAYLOAD_DSS_DIR1_Y; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      dss_payload_dss_dir1_z_converted:
+        value: (dss_payload_dss_dir1_z / 1000.0)
+        doc: 'DSS_PAYLOAD_DSS_DIR1_Z; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      dss_payload_dss_dir2_x_converted:
+        value: (dss_payload_dss_dir2_x / 1000.0)
+        doc: 'DSS_PAYLOAD_DSS_DIR2_X; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      dss_payload_dss_dir2_y_converted:
+        value: (dss_payload_dss_dir2_y / 1000.0)
+        doc: 'DSS_PAYLOAD_DSS_DIR2_Y; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      dss_payload_dss_dir2_z_converted:
+        value: (dss_payload_dss_dir2_z / 1000.0)
+        doc: 'DSS_PAYLOAD_DSS_DIR2_Z; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      dss_payload_dss_dir3_x_converted:
+        value: (dss_payload_dss_dir3_x / 1000.0)
+        doc: 'DSS_PAYLOAD_DSS_DIR3_X; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      dss_payload_dss_dir3_y_converted:
+        value: (dss_payload_dss_dir3_y / 1000.0)
+        doc: 'DSS_PAYLOAD_DSS_DIR3_Y; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      dss_payload_dss_dir3_z_converted:
+        value: (dss_payload_dss_dir3_z / 1000.0)
+        doc: 'DSS_PAYLOAD_DSS_DIR3_Z; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      gps_payload_jd_frac_converted:
+        value: (gps_payload_jd_frac / 1.0e9)
+        doc: 'GPS_PAYLOAD_JD_FRAC; COSMOS conversion (value / 1.0e9).round(9) (full precision).'
+      gps_payload_gps_pos_x_converted:
+        value: (gps_payload_gps_pos_x / 100.0)
+        doc: 'GPS_PAYLOAD_GPS_POS_X; COSMOS conversion (value / 100.0).round(2) (full precision).'
+      gps_payload_gps_pos_y_converted:
+        value: (gps_payload_gps_pos_y / 100.0)
+        doc: 'GPS_PAYLOAD_GPS_POS_Y; COSMOS conversion (value / 100.0).round(2) (full precision).'
+      gps_payload_gps_pos_z_converted:
+        value: (gps_payload_gps_pos_z / 100.0)
+        doc: 'GPS_PAYLOAD_GPS_POS_Z; COSMOS conversion (value / 100.0).round(2) (full precision).'
+      gps_payload_gps_vel_x_converted:
+        value: (gps_payload_gps_vel_x / 200000.0)
+        doc: 'GPS_PAYLOAD_GPS_VEL_X; COSMOS conversion (value / 200000.0).round(6) (full precision).'
+      gps_payload_gps_vel_y_converted:
+        value: (gps_payload_gps_vel_y / 200000.0)
+        doc: 'GPS_PAYLOAD_GPS_VEL_Y; COSMOS conversion (value / 200000.0).round(6) (full precision).'
+      gps_payload_gps_vel_z_converted:
+        value: (gps_payload_gps_vel_z / 200000.0)
+        doc: 'GPS_PAYLOAD_GPS_VEL_Z; COSMOS conversion (value / 200000.0).round(6) (full precision).'
+      mtq_payload_mtq_pwm_duty_0_converted:
+        value: (mtq_payload_mtq_pwm_duty[0] / 100.0)
+        doc: 'MTQ_PAYLOAD_MTQ_PWM_DUTY[0]; COSMOS conversion (value / 100.0).round(2) (full precision).'
+      mtq_payload_mtq_pwm_duty_1_converted:
+        value: (mtq_payload_mtq_pwm_duty[1] / 100.0)
+        doc: 'MTQ_PAYLOAD_MTQ_PWM_DUTY[1]; COSMOS conversion (value / 100.0).round(2) (full precision).'
+      mtq_payload_mtq_pwm_duty_2_converted:
+        value: (mtq_payload_mtq_pwm_duty[2] / 100.0)
+        doc: 'MTQ_PAYLOAD_MTQ_PWM_DUTY[2]; COSMOS conversion (value / 100.0).round(2) (full precision).'
+      mtq_payload_mtq_momentum_0_converted:
+        value: (mtq_payload_mtq_momentum[0] / 1000.0)
+        doc: 'MTQ_PAYLOAD_MTQ_MOMENTUM[0]; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      mtq_payload_mtq_momentum_1_converted:
+        value: (mtq_payload_mtq_momentum[1] / 1000.0)
+        doc: 'MTQ_PAYLOAD_MTQ_MOMENTUM[1]; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      mtq_payload_mtq_momentum_2_converted:
+        value: (mtq_payload_mtq_momentum[2] / 1000.0)
+        doc: 'MTQ_PAYLOAD_MTQ_MOMENTUM[2]; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      mtq_payload_mtq_temp_core_converted:
+        value: (mtq_payload_mtq_temp_core / 1000.0)
+        doc: 'MTQ_PAYLOAD_MTQ_TEMP_CORE; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      mtq_payload_mtq_temp_onboard_converted:
+        value: (mtq_payload_mtq_temp_onboard / 1000.0)
+        doc: 'MTQ_PAYLOAD_MTQ_TEMP_ONBOARD; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      adcs_gyro_rate_peak_abs_0_converted:
+        value: (adcs_gyro_rate_peak_abs[0] / 7860.0)
+        doc: 'ADCS_GYRO_RATE_PEAK_ABS[0]; COSMOS conversion (value / 7860.0).round(4) (full precision).'
+      adcs_gyro_rate_peak_abs_1_converted:
+        value: (adcs_gyro_rate_peak_abs[1] / 7860.0)
+        doc: 'ADCS_GYRO_RATE_PEAK_ABS[1]; COSMOS conversion (value / 7860.0).round(4) (full precision).'
+      adcs_gyro_rate_peak_abs_2_converted:
+        value: (adcs_gyro_rate_peak_abs[2] / 7860.0)
+        doc: 'ADCS_GYRO_RATE_PEAK_ABS[2]; COSMOS conversion (value / 7860.0).round(4) (full precision).'
+      adcs_mtq_temp_core_peak_converted:
+        value: (adcs_mtq_temp_core_peak / 1000.0)
+        doc: 'ADCS_MTQ_TEMP_CORE_PEAK; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      adcs_mtq_temp_onboard_peak_converted:
+        value: (adcs_mtq_temp_onboard_peak / 1000.0)
+        doc: 'ADCS_MTQ_TEMP_ONBOARD_PEAK; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      beacon_ecef_p_sat_0_converted:
+        value: (beacon_ecef_p_sat[0] / 100.0)
+        doc: 'BEACON_ECEF_P_SAT[0]; COSMOS conversion (value / 100.0).round(2) (full precision).'
+      beacon_ecef_p_sat_1_converted:
+        value: (beacon_ecef_p_sat[1] / 100.0)
+        doc: 'BEACON_ECEF_P_SAT[1]; COSMOS conversion (value / 100.0).round(2) (full precision).'
+      beacon_ecef_p_sat_2_converted:
+        value: (beacon_ecef_p_sat[2] / 100.0)
+        doc: 'BEACON_ECEF_P_SAT[2]; COSMOS conversion (value / 100.0).round(2) (full precision).'
+      beacon_ecef_v_sat_0_converted:
+        value: (beacon_ecef_v_sat[0] / 200000.0)
+        doc: 'BEACON_ECEF_V_SAT[0]; COSMOS conversion (value / 200000.0).round(6) (full precision).'
+      beacon_ecef_v_sat_1_converted:
+        value: (beacon_ecef_v_sat[1] / 200000.0)
+        doc: 'BEACON_ECEF_V_SAT[1]; COSMOS conversion (value / 200000.0).round(6) (full precision).'
+      beacon_ecef_v_sat_2_converted:
+        value: (beacon_ecef_v_sat[2] / 200000.0)
+        doc: 'BEACON_ECEF_V_SAT[2]; COSMOS conversion (value / 200000.0).round(6) (full precision).'
+      beacon_sat_w_eci2_sat_0_converted:
+        value: (beacon_sat_w_eci2_sat[0] / 7860.0)
+        doc: 'BEACON_SAT_W_ECI2_SAT[0]; COSMOS conversion (value / 7860.0).round(4) (full precision).'
+      beacon_sat_w_eci2_sat_1_converted:
+        value: (beacon_sat_w_eci2_sat[1] / 7860.0)
+        doc: 'BEACON_SAT_W_ECI2_SAT[1]; COSMOS conversion (value / 7860.0).round(4) (full precision).'
+      beacon_sat_w_eci2_sat_2_converted:
+        value: (beacon_sat_w_eci2_sat[2] / 7860.0)
+        doc: 'BEACON_SAT_W_ECI2_SAT[2]; COSMOS conversion (value / 7860.0).round(4) (full precision).'
+      beacon_sat_magnetic_0_converted:
+        value: (beacon_sat_magnetic[0] / 25.0)
+        doc: 'BEACON_SAT_MAGNETIC[0]; COSMOS conversion (value / 25.0).round(2) (full precision).'
+      beacon_sat_magnetic_1_converted:
+        value: (beacon_sat_magnetic[1] / 25.0)
+        doc: 'BEACON_SAT_MAGNETIC[1]; COSMOS conversion (value / 25.0).round(2) (full precision).'
+      beacon_sat_magnetic_2_converted:
+        value: (beacon_sat_magnetic[2] / 25.0)
+        doc: 'BEACON_SAT_MAGNETIC[2]; COSMOS conversion (value / 25.0).round(2) (full precision).'
+      beacon_sat_u_sun_0_converted:
+        value: (beacon_sat_u_sun[0] / 1000.0)
+        doc: 'BEACON_SAT_U_SUN[0]; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      beacon_sat_u_sun_1_converted:
+        value: (beacon_sat_u_sun[1] / 1000.0)
+        doc: 'BEACON_SAT_U_SUN[1]; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      beacon_sat_u_sun_2_converted:
+        value: (beacon_sat_u_sun[2] / 1000.0)
+        doc: 'BEACON_SAT_U_SUN[2]; COSMOS conversion (value / 1000.0).round(3) (full precision).'
+      beacon_ctrl_dipole_0_converted:
+        value: (beacon_ctrl_dipole[0] / 10000.0)
+        doc: 'BEACON_CTRL_DIPOLE[0]; COSMOS conversion (value / 10000.0).round(4) (full precision).'
+      beacon_ctrl_dipole_1_converted:
+        value: (beacon_ctrl_dipole[1] / 10000.0)
+        doc: 'BEACON_CTRL_DIPOLE[1]; COSMOS conversion (value / 10000.0).round(4) (full precision).'
+      beacon_ctrl_dipole_2_converted:
+        value: (beacon_ctrl_dipole[2] / 10000.0)
+        doc: 'BEACON_CTRL_DIPOLE[2]; COSMOS conversion (value / 10000.0).round(4) (full precision).'
+      gps_jd:
+        value: (gps_payload_jd_int + gps_payload_jd_frac / 1.0e9)
+        doc: 'GPS_JD (COSMOS DERIVED item); full precision.'
   mode_08:
     seq:
       - id: moon_dist_c256
@@ -3078,19 +3866,45 @@ types:
         repeat: expr
         repeat-expr: 2
         doc: 'PAD_TAIL; CCSDS bit offset 752; units: unspecified.'
+      - id: moon_dist_c256_present
+        type: optional_value(moon_dist_c256_converted)
+        size: 0
+        if: 'not (moon_dist_c256 == 0)'
+        doc: 'm08_moon_dist_c256: present only when measured (absent while value == 0).'
+      - id: last_rx_sec_ago_present
+        type: optional_value(last_rx_sec_ago_converted * 1.0)
+        size: 0
+        if: 'not (last_rx_sec_ago == 0xFFFF)'
+        doc: 'm08_last_rx_sec_ago: present only when measured (absent while value == 0xFFFF).'
+      - id: ld_temp_peak_c10_present
+        type: optional_value(ld_temp_peak_c10_converted)
+        size: 0
+        if: 'not (ld_temp_peak_c10 == -32768)'
+        doc: 'm08_ld_temp_peak_c10: present only when measured (absent while value == -32768).'
+      - id: ld_temp_min_c10_present
+        type: optional_value(ld_temp_min_c10_converted)
+        size: 0
+        if: 'not (ld_temp_min_c10 == 32767)'
+        doc: 'm08_ld_temp_min_c10: present only when measured (absent while value == 32767).'
     instances:
       moon_dist_c256_converted:
-        value: (350000 + moon_dist_c256 * 256)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: (350000.0 + moon_dist_c256 * 256.0)
+        doc: 'MOON_DIST_C256; COSMOS conversion (350000.0 + value * 256.0) (full precision).'
       moon_eci_x_x1e4_converted:
         value: (moon_eci_x_x1e4 / 10000.0)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'MOON_ECI_X_X1E4; COSMOS conversion (value / 10000.0).round(4) (full precision).'
       moon_eci_y_x1e4_converted:
         value: (moon_eci_y_x1e4 / 10000.0)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
-      temperature_converted:
-        value: ((-0.07669* temperature)+195.6307)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'MOON_ECI_Y_X1E4; COSMOS conversion (value / 10000.0).round(4) (full precision).'
+      last_rx_sec_ago_converted:
+        value: last_rx_sec_ago
+        doc: 'LAST_RX_SEC_AGO; COSMOS conversion value (full precision).'
+      ld_temp_peak_c10_converted:
+        value: (ld_temp_peak_c10 / 10.0)
+        doc: 'LD_TEMP_PEAK_C10; COSMOS conversion (value / 10.0).round(1) (full precision).'
+      ld_temp_min_c10_converted:
+        value: (ld_temp_min_c10 / 10.0)
+        doc: 'LD_TEMP_MIN_C10; COSMOS conversion (value / 10.0).round(1) (full precision).'
   mode_09:
     seq:
       - id: rs_encode_err
@@ -3432,11 +4246,125 @@ types:
       - id: child_drop_count
         type: u2be
         doc: 'CHILD_DROP_COUNT; CCSDS bit offset 1600; units: unspecified.'
+      - id: last_rx_sec_ago_present
+        type: optional_value(last_rx_sec_ago_converted * 1.0)
+        size: 0
+        if: 'not (last_rx_sec_ago == 0xFFFF)'
+        doc: 'm09_last_rx_sec_ago: present only when measured (absent while value == 0xFFFF).'
+      - id: led_temp_peak_c10_present
+        type: optional_value(led_temp_peak_c10_converted)
+        size: 0
+        if: 'not (led_temp_peak_c10 == -32768 or led_temp_peak_c10_c == 0 or led_temp_peak_c10_m > 3277 or led_temp_peak_c10_m < 538)'
+        doc: 'm09_led_temp_peak_c10: present only when measured (absent while value == -32768 || c == 0 || m > 3277 || m < 538).'
+      - id: led_temp_min_c10_present
+        type: optional_value(led_temp_min_c10_converted)
+        size: 0
+        if: 'not (led_temp_min_c10 == 32767 or led_temp_min_c10_c == 0 or led_temp_min_c10_m > 3277 or led_temp_min_c10_m < 538)'
+        doc: 'm09_led_temp_min_c10: present only when measured (absent while value == 32767 || c == 0 || m > 3277 || m < 538).'
+      - id: led_voltage_peak_mv_present
+        type: optional_value(led_voltage_peak_mv_converted)
+        size: 0
+        if: 'not (led_voltage_peak_mv == 0)'
+        doc: 'm09_led_voltage_peak_mv: present only when measured (absent while value == 0).'
+      - id: led_voltage_min_mv_present
+        type: optional_value(led_voltage_min_mv_converted)
+        size: 0
+        if: 'not (led_voltage_min_mv == 0)'
+        doc: 'm09_led_voltage_min_mv: present only when measured (absent while value == 0).'
+      - id: last_temperature_c10_present
+        type: optional_value(last_temperature_c10_converted)
+        size: 0
+        if: 'not (last_temperature_c10_c == 0 or last_temperature_c10_m > 3277 or last_temperature_c10_m < 538)'
+        doc: 'm09_last_temperature_c10: present only when measured (absent while c == 0 || m > 3277 || m < 538).'
+      - id: last_voltage_mv_present
+        type: optional_value(last_voltage_mv_converted)
+        size: 0
+        if: 'not (last_voltage_mv == 0)'
+        doc: 'm09_last_voltage_mv: present only when measured (absent while value == 0).'
     instances:
       last_drv_err_code:
         value: 'last_drv_err_code_unsigned >= 128 ? last_drv_err_code_unsigned - 256 : last_drv_err_code_unsigned'
       last_temperature_c10:
         value: 'last_temperature_c10_unsigned >= 32768 ? last_temperature_c10_unsigned - 65536 : last_temperature_c10_unsigned'
+      last_rx_sec_ago_converted:
+        value: last_rx_sec_ago
+        doc: 'LAST_RX_SEC_AGO; COSMOS conversion value (full precision).'
+      led_temp_peak_c10_c:
+        value: led_temp_peak_c10 & 0xFFFF
+        doc: 'm09_led_temp_peak_c10: step c = value & 0xFFFF of the COSMOS conversion.'
+      led_temp_peak_c10_m:
+        value: led_temp_peak_c10_c * 3300.0 / 65535.0
+        doc: 'm09_led_temp_peak_c10: step m = c * 3300.0 / 65535.0 of the COSMOS conversion.'
+      led_temp_peak_c10_converted:
+        value: >-
+          (led_temp_peak_c10_m >= 3160 ? -50 + (3277 - led_temp_peak_c10_m) * 10.0 / 117 :
+          led_temp_peak_c10_m >= 3030 ? -40 + (3160 - led_temp_peak_c10_m) * 10.0 / 130 : led_temp_peak_c10_m >= 2899 ? -30 + (3030 - led_temp_peak_c10_m) * 10.0 / 131 :
+          led_temp_peak_c10_m >= 2767 ? -20 + (2899 - led_temp_peak_c10_m) * 10.0 / 132 : led_temp_peak_c10_m >= 2633 ? -10 + (2767 - led_temp_peak_c10_m) * 10.0 / 134 :
+          led_temp_peak_c10_m >= 2500 ? 0 + (2633 - led_temp_peak_c10_m) * 10.0 / 133 : led_temp_peak_c10_m >= 2365 ? 10 + (2500 - led_temp_peak_c10_m) * 10.0 / 135 :
+          led_temp_peak_c10_m >= 2231 ? 20 + (2365 - led_temp_peak_c10_m) * 10.0 / 134 : led_temp_peak_c10_m >= 2095 ? 30 + (2231 - led_temp_peak_c10_m) * 10.0 / 136 :
+          led_temp_peak_c10_m >= 1958 ? 40 + (2095 - led_temp_peak_c10_m) * 10.0 / 137 : led_temp_peak_c10_m >= 1819 ? 50 + (1958 - led_temp_peak_c10_m) * 10.0 / 139 :
+          led_temp_peak_c10_m >= 1679 ? 60 + (1819 - led_temp_peak_c10_m) * 10.0 / 140 : led_temp_peak_c10_m >= 1539 ? 70 + (1679 - led_temp_peak_c10_m) * 10.0 / 140 :
+          led_temp_peak_c10_m >= 1399 ? 80 + (1539 - led_temp_peak_c10_m) * 10.0 / 140 : led_temp_peak_c10_m >= 1257 ? 90 + (1399 - led_temp_peak_c10_m) * 10.0 / 142 :
+          led_temp_peak_c10_m >= 1115 ? 100 + (1257 - led_temp_peak_c10_m) * 10.0 / 142 : led_temp_peak_c10_m >= 973 ? 110 + (1115 - led_temp_peak_c10_m) * 10.0 / 142 :
+          led_temp_peak_c10_m >= 829 ? 120 + (973 - led_temp_peak_c10_m) * 10.0 / 144 : led_temp_peak_c10_m >= 684 ? 130 + (829 - led_temp_peak_c10_m) * 10.0 / 145 :
+          140 + (684 - led_temp_peak_c10_m) * 10.0 / 146)
+        doc: 'LED_TEMP_PEAK_C10; COSMOS conversion, 20-segment table interpolation (full precision).'
+      led_temp_min_c10_c:
+        value: led_temp_min_c10 & 0xFFFF
+        doc: 'm09_led_temp_min_c10: step c = value & 0xFFFF of the COSMOS conversion.'
+      led_temp_min_c10_m:
+        value: led_temp_min_c10_c * 3300.0 / 65535.0
+        doc: 'm09_led_temp_min_c10: step m = c * 3300.0 / 65535.0 of the COSMOS conversion.'
+      led_temp_min_c10_converted:
+        value: >-
+          (led_temp_min_c10_m >= 3160 ? -50 + (3277 - led_temp_min_c10_m) * 10.0 / 117 : led_temp_min_c10_m >= 3030 ? -40 + (3160 - led_temp_min_c10_m) * 10.0 / 130 :
+          led_temp_min_c10_m >= 2899 ? -30 + (3030 - led_temp_min_c10_m) * 10.0 / 131 : led_temp_min_c10_m >= 2767 ? -20 + (2899 - led_temp_min_c10_m) * 10.0 / 132 :
+          led_temp_min_c10_m >= 2633 ? -10 + (2767 - led_temp_min_c10_m) * 10.0 / 134 : led_temp_min_c10_m >= 2500 ? 0 + (2633 - led_temp_min_c10_m) * 10.0 / 133 :
+          led_temp_min_c10_m >= 2365 ? 10 + (2500 - led_temp_min_c10_m) * 10.0 / 135 : led_temp_min_c10_m >= 2231 ? 20 + (2365 - led_temp_min_c10_m) * 10.0 / 134 :
+          led_temp_min_c10_m >= 2095 ? 30 + (2231 - led_temp_min_c10_m) * 10.0 / 136 : led_temp_min_c10_m >= 1958 ? 40 + (2095 - led_temp_min_c10_m) * 10.0 / 137 :
+          led_temp_min_c10_m >= 1819 ? 50 + (1958 - led_temp_min_c10_m) * 10.0 / 139 : led_temp_min_c10_m >= 1679 ? 60 + (1819 - led_temp_min_c10_m) * 10.0 / 140 :
+          led_temp_min_c10_m >= 1539 ? 70 + (1679 - led_temp_min_c10_m) * 10.0 / 140 : led_temp_min_c10_m >= 1399 ? 80 + (1539 - led_temp_min_c10_m) * 10.0 / 140 :
+          led_temp_min_c10_m >= 1257 ? 90 + (1399 - led_temp_min_c10_m) * 10.0 / 142 : led_temp_min_c10_m >= 1115 ? 100 + (1257 - led_temp_min_c10_m) * 10.0 / 142 :
+          led_temp_min_c10_m >= 973 ? 110 + (1115 - led_temp_min_c10_m) * 10.0 / 142 : led_temp_min_c10_m >= 829 ? 120 + (973 - led_temp_min_c10_m) * 10.0 / 144 :
+          led_temp_min_c10_m >= 684 ? 130 + (829 - led_temp_min_c10_m) * 10.0 / 145 : 140 + (684 - led_temp_min_c10_m) * 10.0 / 146)
+        doc: 'LED_TEMP_MIN_C10; COSMOS conversion, 20-segment table interpolation (full precision).'
+      led_voltage_peak_mv_converted:
+        value: (led_voltage_peak_mv * 3.3 / 65535.0 * 3.0)
+        doc: 'LED_VOLTAGE_PEAK_MV; COSMOS conversion (value * 3.3 / 65535.0 * 3.0).round(4) (full precision).'
+      led_voltage_min_mv_converted:
+        value: (led_voltage_min_mv * 3.3 / 65535.0 * 3.0)
+        doc: 'LED_VOLTAGE_MIN_MV; COSMOS conversion (value * 3.3 / 65535.0 * 3.0).round(4) (full precision).'
+      last_temperature_c10_c:
+        value: last_temperature_c10 & 0xFFFF
+        doc: 'm09_last_temperature_c10: step c = value & 0xFFFF of the COSMOS conversion.'
+      last_temperature_c10_m:
+        value: last_temperature_c10_c * 3300.0 / 65535.0
+        doc: 'm09_last_temperature_c10: step m = c * 3300.0 / 65535.0 of the COSMOS conversion.'
+      last_temperature_c10_converted:
+        value: >-
+          (last_temperature_c10_m >= 3160 ? -50 + (3277 - last_temperature_c10_m) * 10.0 / 117 :
+          last_temperature_c10_m >= 3030 ? -40 + (3160 - last_temperature_c10_m) * 10.0 / 130 :
+          last_temperature_c10_m >= 2899 ? -30 + (3030 - last_temperature_c10_m) * 10.0 / 131 :
+          last_temperature_c10_m >= 2767 ? -20 + (2899 - last_temperature_c10_m) * 10.0 / 132 :
+          last_temperature_c10_m >= 2633 ? -10 + (2767 - last_temperature_c10_m) * 10.0 / 134 :
+          last_temperature_c10_m >= 2500 ? 0 + (2633 - last_temperature_c10_m) * 10.0 / 133 :
+          last_temperature_c10_m >= 2365 ? 10 + (2500 - last_temperature_c10_m) * 10.0 / 135 :
+          last_temperature_c10_m >= 2231 ? 20 + (2365 - last_temperature_c10_m) * 10.0 / 134 :
+          last_temperature_c10_m >= 2095 ? 30 + (2231 - last_temperature_c10_m) * 10.0 / 136 :
+          last_temperature_c10_m >= 1958 ? 40 + (2095 - last_temperature_c10_m) * 10.0 / 137 :
+          last_temperature_c10_m >= 1819 ? 50 + (1958 - last_temperature_c10_m) * 10.0 / 139 :
+          last_temperature_c10_m >= 1679 ? 60 + (1819 - last_temperature_c10_m) * 10.0 / 140 :
+          last_temperature_c10_m >= 1539 ? 70 + (1679 - last_temperature_c10_m) * 10.0 / 140 :
+          last_temperature_c10_m >= 1399 ? 80 + (1539 - last_temperature_c10_m) * 10.0 / 140 :
+          last_temperature_c10_m >= 1257 ? 90 + (1399 - last_temperature_c10_m) * 10.0 / 142 :
+          last_temperature_c10_m >= 1115 ? 100 + (1257 - last_temperature_c10_m) * 10.0 / 142 :
+          last_temperature_c10_m >= 973 ? 110 + (1115 - last_temperature_c10_m) * 10.0 / 142 :
+          last_temperature_c10_m >= 829 ? 120 + (973 - last_temperature_c10_m) * 10.0 / 144 :
+          last_temperature_c10_m >= 684 ? 130 + (829 - last_temperature_c10_m) * 10.0 / 145 : 140 + (684 - last_temperature_c10_m) * 10.0 / 146)
+        doc: 'LAST_TEMPERATURE_C10; COSMOS conversion, 20-segment table interpolation (full precision).'
+      last_voltage_mv_converted:
+        value: (last_voltage_mv * 3.3 / 65535.0 * 3.0)
+        doc: 'LAST_VOLTAGE_MV; COSMOS conversion (value * 3.3 / 65535.0 * 3.0).round(4) (full precision).'
   mode_10:
     seq:
       - id: shd_nav_ang_deg_u8
@@ -3676,202 +4604,318 @@ types:
       - id: shd_pad
         type: u2le
         doc: 'SHD_PAD; CCSDS bit offset 1440; units: unspecified.'
+      - id: pdm_timer_current_0_present
+        type: optional_value(pdm_timer_current_0_converted * 1.0)
+        size: 0
+        if: 'not (pdm_timer_current[0] == 0xFF)'
+        doc: 'm10_pdm_timer_current_0: present only when measured (absent while value == 0xFF).'
+      - id: pdm_timer_current_1_present
+        type: optional_value(pdm_timer_current_1_converted * 1.0)
+        size: 0
+        if: 'not (pdm_timer_current[1] == 0xFF)'
+        doc: 'm10_pdm_timer_current_1: present only when measured (absent while value == 0xFF).'
+      - id: pdm_timer_current_2_present
+        type: optional_value(pdm_timer_current_2_converted * 1.0)
+        size: 0
+        if: 'not (pdm_timer_current[2] == 0xFF)'
+        doc: 'm10_pdm_timer_current_2: present only when measured (absent while value == 0xFF).'
+      - id: pdm_timer_current_3_present
+        type: optional_value(pdm_timer_current_3_converted * 1.0)
+        size: 0
+        if: 'not (pdm_timer_current[3] == 0xFF)'
+        doc: 'm10_pdm_timer_current_3: present only when measured (absent while value == 0xFF).'
+      - id: pdm_timer_current_4_present
+        type: optional_value(pdm_timer_current_4_converted * 1.0)
+        size: 0
+        if: 'not (pdm_timer_current[4] == 0xFF)'
+        doc: 'm10_pdm_timer_current_4: present only when measured (absent while value == 0xFF).'
+      - id: pdm_timer_current_5_present
+        type: optional_value(pdm_timer_current_5_converted * 1.0)
+        size: 0
+        if: 'not (pdm_timer_current[5] == 0xFF)'
+        doc: 'm10_pdm_timer_current_5: present only when measured (absent while value == 0xFF).'
+      - id: pdm_timer_current_6_present
+        type: optional_value(pdm_timer_current_6_converted * 1.0)
+        size: 0
+        if: 'not (pdm_timer_current[6] == 0xFF)'
+        doc: 'm10_pdm_timer_current_6: present only when measured (absent while value == 0xFF).'
+      - id: pdm_timer_current_7_present
+        type: optional_value(pdm_timer_current_7_converted * 1.0)
+        size: 0
+        if: 'not (pdm_timer_current[7] == 0xFF)'
+        doc: 'm10_pdm_timer_current_7: present only when measured (absent while value == 0xFF).'
+      - id: pdm_timer_current_8_present
+        type: optional_value(pdm_timer_current_8_converted * 1.0)
+        size: 0
+        if: 'not (pdm_timer_current[8] == 0xFF)'
+        doc: 'm10_pdm_timer_current_8: present only when measured (absent while value == 0xFF).'
+      - id: pdm_timer_current_9_present
+        type: optional_value(pdm_timer_current_9_converted * 1.0)
+        size: 0
+        if: 'not (pdm_timer_current[9] == 0xFF)'
+        doc: 'm10_pdm_timer_current_9: present only when measured (absent while value == 0xFF).'
     instances:
       eps_bcr1_voltage_converted:
         value: ((0.0322581 * eps_bcr1_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR1_VOLTAGE; COSMOS conversion ((0.0322581 * value)).round(4) (full precision).'
       eps_bcr1_sa1_a_current_converted:
         value: ((0.0009775 * eps_bcr1_sa1_a_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR1_SA1_A_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr1_sa1_b_current_converted:
         value: ((0.0009775 * eps_bcr1_sa1_b_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR1_SA1_B_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr1_sa1_a_temp_converted:
-        value: ((0.4964 * eps_bcr1_sa1_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr1_sa1_a_temp)-273.15)
+        doc: 'EPS_BCR1_SA1_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr1_sa1_b_temp_converted:
-        value: ((0.4964 * eps_bcr1_sa1_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr1_sa1_b_temp)-273.15)
+        doc: 'EPS_BCR1_SA1_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr1_sa1_a_sun_detector_converted:
         value: ((1.59725 * eps_bcr1_sa1_a_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR1_SA1_A_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr1_sa1_b_sun_detector_converted:
         value: ((1.59725 * eps_bcr1_sa1_b_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR1_SA1_B_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr2_voltage_converted:
         value: ((0.0322581 * eps_bcr2_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR2_VOLTAGE; COSMOS conversion ((0.0322581 * value)).round(4) (full precision).'
       eps_bcr2_sa2_a_current_converted:
         value: ((0.0009775 * eps_bcr2_sa2_a_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR2_SA2_A_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr2_sa2_b_current_converted:
         value: ((0.0009775 * eps_bcr2_sa2_b_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR2_SA2_B_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr2_sa2_a_temp_converted:
-        value: ((0.4964 * eps_bcr2_sa2_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr2_sa2_a_temp)-273.15)
+        doc: 'EPS_BCR2_SA2_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr2_sa2_b_temp_converted:
-        value: ((0.4964 * eps_bcr2_sa2_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr2_sa2_b_temp)-273.15)
+        doc: 'EPS_BCR2_SA2_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr2_sa2_a_sun_detector_converted:
         value: ((1.59725 * eps_bcr2_sa2_a_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR2_SA2_A_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr2_sa2_b_sun_detector_converted:
         value: ((1.59725 * eps_bcr2_sa2_b_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR2_SA2_B_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr3_voltage_converted:
         value: ((0.0099706 * eps_bcr3_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR3_VOLTAGE; COSMOS conversion ((0.0099706 * value)).round(4) (full precision).'
       eps_bcr3_sa3_a_current_converted:
         value: ((0.0009775 * eps_bcr3_sa3_a_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR3_SA3_A_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr3_sa3_b_current_converted:
         value: ((0.0009775 * eps_bcr3_sa3_b_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR3_SA3_B_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr3_sa3_a_temp_converted:
-        value: ((0.4964 * eps_bcr3_sa3_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr3_sa3_a_temp)-273.15)
+        doc: 'EPS_BCR3_SA3_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr3_sa3_b_temp_converted:
-        value: ((0.4964 * eps_bcr3_sa3_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr3_sa3_b_temp)-273.15)
+        doc: 'EPS_BCR3_SA3_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr3_sa3_a_sun_detector_converted:
         value: ((1.59725 * eps_bcr3_sa3_a_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR3_SA3_A_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr3_sa3_b_sun_detector_converted:
         value: ((1.59725 * eps_bcr3_sa3_b_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR3_SA3_B_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr4_voltage_converted:
         value: ((0.0322581 * eps_bcr4_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR4_VOLTAGE; COSMOS conversion ((0.0322581 * value)).round(4) (full precision).'
       eps_bcr4_sa4_a_current_converted:
         value: ((0.0009775 * eps_bcr4_sa4_a_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR4_SA4_A_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr4_sa4_b_current_converted:
         value: ((0.0009775 * eps_bcr4_sa4_b_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR4_SA4_B_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr4_sa4_a_temp_converted:
-        value: ((0.4964 * eps_bcr4_sa4_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr4_sa4_a_temp)-273.15)
+        doc: 'EPS_BCR4_SA4_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr4_sa4_b_temp_converted:
-        value: ((0.4964 * eps_bcr4_sa4_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr4_sa4_b_temp)-273.15)
+        doc: 'EPS_BCR4_SA4_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr4_sa4_a_sun_detector_converted:
         value: ((1.59725 * eps_bcr4_sa4_a_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR4_SA4_A_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr4_sa4_b_sun_detector_converted:
         value: ((1.59725 * eps_bcr4_sa4_b_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR4_SA4_B_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr5_voltage_converted:
         value: ((0.0322581 * eps_bcr5_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR5_VOLTAGE; COSMOS conversion ((0.0322581 * value)).round(4) (full precision).'
       eps_bcr5_sa5_a_current_converted:
         value: ((0.0009775 * eps_bcr5_sa5_a_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR5_SA5_A_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr5_sa5_b_current_converted:
         value: ((0.0009775 * eps_bcr5_sa5_b_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR5_SA5_B_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr5_sa5_a_temp_converted:
-        value: ((0.4964 * eps_bcr5_sa5_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr5_sa5_a_temp)-273.15)
+        doc: 'EPS_BCR5_SA5_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr5_sa5_b_temp_converted:
-        value: ((0.4964 * eps_bcr5_sa5_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr5_sa5_b_temp)-273.15)
+        doc: 'EPS_BCR5_SA5_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr5_sa5_a_sun_detector_converted:
         value: ((1.59725 * eps_bcr5_sa5_a_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR5_SA5_A_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr5_sa5_b_sun_detector_converted:
         value: ((1.59725 * eps_bcr5_sa5_b_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR5_SA5_B_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr6_voltage_converted:
         value: ((0.0322581 * eps_bcr6_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR6_VOLTAGE; COSMOS conversion ((0.0322581 * value)).round(4) (full precision).'
       eps_bcr6_sa6_a_current_converted:
         value: ((0.0009775 * eps_bcr6_sa6_a_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR6_SA6_A_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr6_sa6_b_current_converted:
         value: ((0.0009775 * eps_bcr6_sa6_b_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR6_SA6_B_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr6_sa6_a_temp_converted:
-        value: ((0.4964 * eps_bcr6_sa6_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr6_sa6_a_temp)-273.15)
+        doc: 'EPS_BCR6_SA6_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr6_sa6_b_temp_converted:
-        value: ((0.4964 * eps_bcr6_sa6_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr6_sa6_b_temp)-273.15)
+        doc: 'EPS_BCR6_SA6_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr6_sa6_a_sun_detector_converted:
         value: ((1.59725 * eps_bcr6_sa6_a_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR6_SA6_A_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr6_sa6_b_sun_detector_converted:
         value: ((1.59725 * eps_bcr6_sa6_b_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR6_SA6_B_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr7_voltage_converted:
         value: ((0.0322581 * eps_bcr7_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR7_VOLTAGE; COSMOS conversion ((0.0322581 * value)).round(4) (full precision).'
       eps_bcr7_sa7_a_current_converted:
         value: ((0.0009775 * eps_bcr7_sa7_a_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR7_SA7_A_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr7_sa7_b_current_converted:
         value: ((0.0009775 * eps_bcr7_sa7_b_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR7_SA7_B_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr7_sa7_a_temp_converted:
-        value: ((0.4964 * eps_bcr7_sa7_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr7_sa7_a_temp)-273.15)
+        doc: 'EPS_BCR7_SA7_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr7_sa7_b_temp_converted:
-        value: ((0.4964 * eps_bcr7_sa7_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr7_sa7_b_temp)-273.15)
+        doc: 'EPS_BCR7_SA7_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr7_sa7_a_sun_detector_converted:
         value: ((1.59725 * eps_bcr7_sa7_a_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR7_SA7_A_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr7_sa7_b_sun_detector_converted:
         value: ((1.59725 * eps_bcr7_sa7_b_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR7_SA7_B_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr8_voltage_converted:
         value: ((0.0322581 * eps_bcr8_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR8_VOLTAGE; COSMOS conversion ((0.0322581 * value)).round(4) (full precision).'
       eps_bcr8_sa8_a_current_converted:
         value: ((0.0009775 * eps_bcr8_sa8_a_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR8_SA8_A_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr8_sa8_b_current_converted:
         value: ((0.0009775 * eps_bcr8_sa8_b_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR8_SA8_B_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr8_sa8_a_temp_converted:
-        value: ((0.4964 * eps_bcr8_sa8_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr8_sa8_a_temp)-273.15)
+        doc: 'EPS_BCR8_SA8_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr8_sa8_b_temp_converted:
-        value: ((0.4964 * eps_bcr8_sa8_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr8_sa8_b_temp)-273.15)
+        doc: 'EPS_BCR8_SA8_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr8_sa8_a_sun_detector_converted:
         value: ((1.59725 * eps_bcr8_sa8_a_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR8_SA8_A_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr8_sa8_b_sun_detector_converted:
         value: ((1.59725 * eps_bcr8_sa8_b_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR8_SA8_B_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr9_voltage_converted:
         value: ((0.0322581 * eps_bcr9_voltage))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR9_VOLTAGE; COSMOS conversion ((0.0322581 * value)).round(4) (full precision).'
       eps_bcr9_sa9_a_current_converted:
         value: ((0.0009775 * eps_bcr9_sa9_a_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR9_SA9_A_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr9_sa9_b_current_converted:
         value: ((0.0009775 * eps_bcr9_sa9_b_current))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR9_SA9_B_CURRENT; COSMOS conversion ((0.0009775 * value)).round(4) (full precision).'
       eps_bcr9_sa9_a_temp_converted:
-        value: ((0.4964 * eps_bcr9_sa9_a_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr9_sa9_a_temp)-273.15)
+        doc: 'EPS_BCR9_SA9_A_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr9_sa9_b_temp_converted:
-        value: ((0.4964 * eps_bcr9_sa9_b_temp)-273.15)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        value: ((0.4963 * eps_bcr9_sa9_b_temp)-273.15)
+        doc: 'EPS_BCR9_SA9_B_TEMP; COSMOS conversion ((0.4963 * value)-273.15).round(4) (full precision).'
       eps_bcr9_sa9_a_sun_detector_converted:
         value: ((1.59725 * eps_bcr9_sa9_a_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR9_SA9_A_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       eps_bcr9_sa9_b_sun_detector_converted:
         value: ((1.59725 * eps_bcr9_sa9_b_sun_detector))
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'EPS_BCR9_SA9_B_SUN_DETECTOR; COSMOS conversion ((1.59725 * value)).round(4) (full precision).'
       shd_nav_ang_mean_x10_converted:
         value: (shd_nav_ang_mean_x10 / 10.0)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'SHD_NAV_ANG_MEAN_X10; COSMOS conversion (value / 10.0).round(1) (full precision).'
       shd_nav_ang_max_x10_converted:
         value: (shd_nav_ang_max_x10 / 10.0)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'SHD_NAV_ANG_MAX_X10; COSMOS conversion (value / 10.0).round(1) (full precision).'
       shd_mag_ang_mean_x10_converted:
         value: (shd_mag_ang_mean_x10 / 10.0)
-        doc: Mission conversion at full precision; display rounding is applied by the Python reference decoder.
+        doc: 'SHD_MAG_ANG_MEAN_X10; COSMOS conversion (value / 10.0).round(1) (full precision).'
+
+      pdm_timer_limit_0_converted:
+        value: pdm_timer_limit[0] * 30
+        doc: 'PDM_TIMER_LIMIT[0]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_limit_1_converted:
+        value: pdm_timer_limit[1] * 30
+        doc: 'PDM_TIMER_LIMIT[1]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_limit_2_converted:
+        value: pdm_timer_limit[2] * 30
+        doc: 'PDM_TIMER_LIMIT[2]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_limit_3_converted:
+        value: pdm_timer_limit[3] * 30
+        doc: 'PDM_TIMER_LIMIT[3]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_limit_4_converted:
+        value: pdm_timer_limit[4] * 30
+        doc: 'PDM_TIMER_LIMIT[4]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_limit_5_converted:
+        value: pdm_timer_limit[5] * 30
+        doc: 'PDM_TIMER_LIMIT[5]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_limit_6_converted:
+        value: pdm_timer_limit[6] * 30
+        doc: 'PDM_TIMER_LIMIT[6]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_limit_7_converted:
+        value: pdm_timer_limit[7] * 30
+        doc: 'PDM_TIMER_LIMIT[7]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_limit_8_converted:
+        value: pdm_timer_limit[8] * 30
+        doc: 'PDM_TIMER_LIMIT[8]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_limit_9_converted:
+        value: pdm_timer_limit[9] * 30
+        doc: 'PDM_TIMER_LIMIT[9]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_current_0_converted:
+        value: pdm_timer_current[0] * 30
+        doc: 'PDM_TIMER_CURRENT[0]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_current_1_converted:
+        value: pdm_timer_current[1] * 30
+        doc: 'PDM_TIMER_CURRENT[1]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_current_2_converted:
+        value: pdm_timer_current[2] * 30
+        doc: 'PDM_TIMER_CURRENT[2]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_current_3_converted:
+        value: pdm_timer_current[3] * 30
+        doc: 'PDM_TIMER_CURRENT[3]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_current_4_converted:
+        value: pdm_timer_current[4] * 30
+        doc: 'PDM_TIMER_CURRENT[4]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_current_5_converted:
+        value: pdm_timer_current[5] * 30
+        doc: 'PDM_TIMER_CURRENT[5]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_current_6_converted:
+        value: pdm_timer_current[6] * 30
+        doc: 'PDM_TIMER_CURRENT[6]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_current_7_converted:
+        value: pdm_timer_current[7] * 30
+        doc: 'PDM_TIMER_CURRENT[7]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_current_8_converted:
+        value: pdm_timer_current[8] * 30
+        doc: 'PDM_TIMER_CURRENT[8]; COSMOS conversion value * 30 (full precision).'
+      pdm_timer_current_9_converted:
+        value: pdm_timer_current[9] * 30
+        doc: 'PDM_TIMER_CURRENT[9]; COSMOS conversion value * 30 (full precision).'
+  optional_value:
+    doc: Zero-size holder that exists only for a measured value, so get_fields omits the field otherwise.
+    params:
+      - id: value
+        type: f8
