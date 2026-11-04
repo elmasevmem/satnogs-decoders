@@ -352,6 +352,7 @@ types:
           any-of:
             - '"3B8MRC"'
             - '"3B8MIR"'
+            - '"QST   "'  # PACSAT destination
   ssid_mask:
     seq:
       - id: ssid_mask
@@ -370,8 +371,79 @@ types:
       - id: pid
         type: u1
       - id: payload
-        type: payload_t
-  payload_t:
+        type:
+          switch-on: pid
+          cases:
+            0xbb: pacsat_file_t
+            0xbd: pacsat_dir_t
+            0xf0: beacon_t
+  pacsat_file_t:
+    seq:
+      - id: pacsat_frame_header
+        type: pacsat_frame_header_t
+      - id: pacsat_frame_data
+        type: pacsat_frame_data_t
+      - id: pacsat_frame_crc
+        type: pacsat_frame_crc_t
+  pacsat_dir_t:
+    seq:
+      - id: directory
+        size-eos: true
+  pacsat_frame_header_t:
+    seq:
+      - id: flags
+        type: u1
+        doc: |
+          flags          A bit field as follows:
+          7  6  5  4  3  2  1
+          /-------------------\
+          |*  *  0  V  V  O  L|
+          \-------------------/
+          L             1   length field is present
+                        0   length field not present
+          E             1   Last byte of frame is the last byte of the file.
+                        0   Not last.
+          VV                Two bit version identifier.  This version is 0.
+          0                 Always 0.
+          *                 Reserved, must be 0.
+      - id: file_id
+        type: u4
+        doc: |
+          A number which identifies an active broadcast file.  All
+          frames which are part of the same file are tagged with this number.
+      - id: file_type
+        type: u1
+        doc: |
+          The file_type byte from the file header.  Provided so that
+          partial files received without the header can be decoded.
+      - id: offset
+        type: u2
+        doc: |
+          If the O bit is not set, this is the block number of the
+          block.  If the O bit is set, this is  the offset from the start of the file
+          for the first byte in this frame.  This field is the lower  16 bits of a 24
+          bit integer.
+      - id: offset_msb
+        type: u1
+        doc: |
+          The high order 8 bits of the offset.
+      - id: length
+        type: u2
+        if: (flags & 0x01) == 1
+        doc: |
+          If the L bit is set, this field is present it in the header.
+    instances:
+      data_length:
+        value: length
+  pacsat_frame_data_t:
+    seq:
+      - id: pacsat_data_payload
+        size: _parent.pacsat_frame_header.data_length
+  pacsat_frame_crc_t:
+    seq:
+      - id: pacsat_data_crc
+        type: u2
+  beacon_t:
     seq:
       - id: header
         size: 6
@@ -397,10 +469,6 @@ types:
         type: u1
       - id: sub_service_type
         type: u1
-  beacon_t:
-    seq:
-      - id: beacon
-        size-eos: true
   beacon_a_t:
     seq:
       - id: beacon_header
