@@ -43,6 +43,7 @@ doc:  |
   :field obc_last_err: id1.id2.id3.id4.data.ax25_info.body.obc_last_err
   :field obc_temp_mcu_f: id1.id2.id3.id4.data.ax25_info.body.obc_temp_mcu_f
   :field obc_temp_ext_f: id1.id2.id3.id4.data.ax25_info.body.obc_temp_ext_f
+  :field obc_reset_cnt: id1.id2.id3.id4.data.ax25_info.body.obc_reset_cnt
   :field obc_beacon_raw: id1.id2.id3.id4.data.ax25_info.body.obc_beacon_raw
 
   :field mrg_uptime: id1.id2.id3.id4.data.ax25_info.body.mrg_uptime
@@ -87,7 +88,29 @@ doc:  |
   :field eps_ch4: id1.id2.id3.id4.data.ax25_info.body.eps_ch4
   :field eps_ch5: id1.id2.id3.id4.data.ax25_info.body.eps_ch5
   :field eps_ch6: id1.id2.id3.id4.data.ax25_info.body.eps_ch6
+  :field eps_gnd_wdt_timeout: id1.id2.id3.id4.data.ax25_info.body.eps_gnd_wdt_timeout
   :field eps_beacon_raw: id1.id2.id3.id4.data.ax25_info.body.eps_beacon_raw
+
+  :field atr_uptime: id1.id2.id3.id4.data.ax25_info.body.atr_uptime
+  :field atr_uptime_tot: id1.id2.id3.id4.data.ax25_info.body.atr_uptime_tot
+  :field atr_reset_cnt: id1.id2.id3.id4.data.ax25_info.body.atr_reset_cnt
+  :field atr_rssi: id1.id2.id3.id4.data.ax25_info.body.atr_rssi
+  :field atr_rx_packet_cnt: id1.id2.id3.id4.data.ax25_info.body.atr_rx_packet_cnt
+  :field atr_temp_mcu_f: id1.id2.id3.id4.data.ax25_info.body.atr_temp_mcu_f
+  :field atr_temp_board_f: id1.id2.id3.id4.data.ax25_info.body.atr_temp_board_f
+  :field atr_beacon_raw: id1.id2.id3.id4.data.ax25_info.body.atr_beacon_raw
+
+  :field imu_accel_x_f: id1.id2.id3.id4.data.ax25_info.body.imu_accel_x_f
+  :field imu_accel_y_f: id1.id2.id3.id4.data.ax25_info.body.imu_accel_y_f
+  :field imu_accel_z_f: id1.id2.id3.id4.data.ax25_info.body.imu_accel_z_f
+  :field imu_gyro_x_f: id1.id2.id3.id4.data.ax25_info.body.imu_gyro_x_f
+  :field imu_gyro_y_f: id1.id2.id3.id4.data.ax25_info.body.imu_gyro_y_f
+  :field imu_gyro_z_f: id1.id2.id3.id4.data.ax25_info.body.imu_gyro_z_f
+  :field imu_mag_x_f: id1.id2.id3.id4.data.ax25_info.body.imu_mag_x_f
+  :field imu_mag_y_f: id1.id2.id3.id4.data.ax25_info.body.imu_mag_y_f
+  :field imu_mag_z_f: id1.id2.id3.id4.data.ax25_info.body.imu_mag_z_f
+  :field imu_temp_f: id1.id2.id3.id4.data.ax25_info.body.imu_temp_f
+  :field imu_beacon_raw: id1.id2.id3.id4.data.ax25_info.body.imu_beacon_raw
 
 #-------------------------------------------------------------
 
@@ -349,15 +372,37 @@ types:
         pos: 0
         type: item_counter_t
 
+      prefix:
+        value: 'item_counter.fields.size > 0 ? item_counter.fields[0].value : ""'
+
+      has_prefix:
+        value: prefix == "OBC" or prefix == "MRG" or prefix == "SOL" or prefix == "EPS" or prefix == "ATR" or prefix == "IMU"
+        doc: "New beacon format starts with a prefix, legacy format is recognized by the number of fields"
+
+      beacon_type:
+        value: >-
+          has_prefix ? prefix :
+          item_counter.fields.size == 9 ? "OBC_LEGACY" :
+          item_counter.fields.size == 14 ? "MRG" :
+          item_counter.fields.size == 10 ? "SOL_LEGACY" :
+          item_counter.fields.size == 15 ? "EPS_LEGACY" :
+          "MSG"
+        doc: "Legacy MRG beacon starts with the U prefix, so both formats are decoded by the same type"
+
       body:
         pos: 0
         type:
-          switch-on: item_counter.fields.size
+          switch-on: beacon_type
           cases:
-            9: obc
-            14: mrg
-            10: sol
-            15: eps
+            '"OBC"': obc_v2
+            '"EPS"': eps_v2
+            '"SOL"': sol_v2
+            '"MRG"': mrg
+            '"ATR"': atr
+            '"IMU"': imu
+            '"OBC_LEGACY"': obc
+            '"EPS_LEGACY"': eps
+            '"SOL_LEGACY"': sol
             _: message
 
 # ---------------------------------------------------------
@@ -469,7 +514,7 @@ types:
         type: str
         terminator: 0x2C
         encoding: UTF-8
-        doc: "mrg_packet_id_str"
+        doc: "mrg_packet_id_str (U in legacy format, MRG in new format)"
       - id: mrg_uptime_str
         type: str
         terminator: 0x2C
@@ -533,6 +578,7 @@ types:
       - id: mrg_dcd_rssi_raw_str
         type: str
         terminator: 0x00
+        eos-error: false
         encoding: UTF-8
         doc: "mrg_dcd_rssi_raw"
 
@@ -564,7 +610,7 @@ types:
       mrg_dcd_rssi_raw:
         value: ((mrg_dcd_rssi_raw_str.to_i /2) - 134)
       mrg_beacon_raw:
-        value: '"U,"+mrg_uptime_str+","+mrg_uptime_tot_str+","+mrg_reset_cnt_str+","+mrg_rf_reset_cnt_str+","+mrg_temp_mcu_str+","+mrg_temp_rf_str+","+mrg_temp_pa_str+","+mrg_digipeater_cnt_str+","+mrg_last_digipeater_str+","+mrg_rx_packet_cnt_str+","+mrg_tx_packet_cnt_str+","+mrg_act_rssi_raw_str+","+mrg_dcd_rssi_raw_str'
+        value: 'mrg_packet_id_str+","+mrg_uptime_str+","+mrg_uptime_tot_str+","+mrg_reset_cnt_str+","+mrg_rf_reset_cnt_str+","+mrg_temp_mcu_str+","+mrg_temp_rf_str+","+mrg_temp_pa_str+","+mrg_digipeater_cnt_str+","+mrg_last_digipeater_str+","+mrg_rx_packet_cnt_str+","+mrg_tx_packet_cnt_str+","+mrg_act_rssi_raw_str+","+mrg_dcd_rssi_raw_str'
 
   sol:
     seq:
@@ -805,3 +851,453 @@ types:
         value: eps_ch6_str.to_i
       eps_beacon_raw:
         value: 'eps_uptime_str+","+eps_uptime_tot_str+","+eps_reset_cnt_str+","+eps_temp_board_str+","+eps_temp_bat_str+","+eps_bat_charge_str+","+eps_bat_in_str+","+eps_bat_out_str+","+eps_unreg_str+","+eps_ch1_str+","+eps_ch2_str+","+eps_ch3_str+","+eps_ch4_str+","+eps_ch5_str+","+eps_ch6_str'
+
+# ---------------------------------------------------------
+# New beacon format: type prefix followed by integer values,
+# temperatures in 0.01 degC and voltages in 0.01 mV
+
+  obc_v2:
+    seq:
+      - id: beacon_prefix
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "beacon_prefix (OBC)"
+      - id: obc_sys_stat_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "obc_sys_stat"
+      - id: obc_sat_opmode_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "obc_sat_opmode"
+      - id: obc_cpu_load_perc_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "obc_cpu_load_perc"
+      - id: obc_uptime_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "obc_uptime"
+      - id: obc_uptime_tot_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "obc_uptime_tot"
+      - id: obc_unix_time_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "obc_unix_time"
+      - id: obc_last_err_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "obc_last_err"
+      - id: obc_temp_mcu_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "obc_temp_mcu [0.01 degC]"
+      - id: obc_temp_ext_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "obc_temp_ext [0.01 degC]"
+      - id: obc_reset_cnt_str
+        type: str
+        size-eos: true
+        encoding: ASCII
+        doc: "obc_reset_cnt"
+
+    instances:
+      obc_sys_stat:
+        value: obc_sys_stat_str.to_i
+      obc_sat_opmode:
+        value: obc_sat_opmode_str.to_i
+      obc_cpu_load_perc:
+        value: obc_cpu_load_perc_str.to_i
+      obc_uptime:
+        value: obc_uptime_str.to_i
+      obc_uptime_tot:
+        value: obc_uptime_tot_str.to_i
+      obc_unix_time:
+        value: obc_unix_time_str.to_i
+      obc_last_err:
+        value: obc_last_err_str.to_i
+      obc_temp_mcu_f:
+        value: obc_temp_mcu_str.to_i / 100.0
+      obc_temp_ext_f:
+        value: obc_temp_ext_str.to_i / 100.0
+      obc_reset_cnt:
+        value: obc_reset_cnt_str.to_i
+      obc_beacon_raw:
+        pos: 0
+        size-eos: true
+        type: str
+        encoding: ASCII
+
+  eps_v2:
+    seq:
+      - id: beacon_prefix
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "beacon_prefix (EPS)"
+      - id: eps_uptime_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "eps_uptime"
+      - id: eps_uptime_tot_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "eps_uptime_tot"
+      - id: eps_reset_cnt_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "eps_reset_cnt"
+      - id: eps_temp_board_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "eps_temp_board"
+      - id: eps_temp_bat_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "eps_temp_bat"
+      - id: eps_bat_charge_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "eps_bat_charge"
+      - id: eps_bat_in_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "eps_bat_in"
+      - id: eps_bat_out_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "eps_bat_out"
+      - id: eps_unreg_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "eps_unreg"
+      - id: eps_ch1_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "eps_ch1"
+      - id: eps_ch2_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "eps_ch2"
+      - id: eps_ch3_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "eps_ch3"
+      - id: eps_ch4_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "eps_ch4"
+      - id: eps_ch5_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "eps_ch5"
+      - id: eps_ch6_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "eps_ch6"
+      - id: eps_gnd_wdt_timeout_str
+        type: str
+        size-eos: true
+        encoding: ASCII
+        doc: "eps_gnd_wdt_timeout"
+
+    instances:
+      eps_uptime:
+        value: eps_uptime_str.to_i
+      eps_uptime_tot:
+        value: eps_uptime_tot_str.to_i
+      eps_reset_cnt:
+        value: eps_reset_cnt_str.to_i
+      eps_temp_board:
+        value: eps_temp_board_str.to_i
+      eps_temp_bat:
+        value: eps_temp_bat_str.to_i
+      eps_bat_charge:
+        value: eps_bat_charge_str.to_i
+      eps_bat_in:
+        value: eps_bat_in_str.to_i
+      eps_bat_out:
+        value: eps_bat_out_str.to_i
+      eps_unreg:
+        value: eps_unreg_str.to_i
+      eps_ch1:
+        value: eps_ch1_str.to_i
+      eps_ch2:
+        value: eps_ch2_str.to_i
+      eps_ch3:
+        value: eps_ch3_str.to_i
+      eps_ch4:
+        value: eps_ch4_str.to_i
+      eps_ch5:
+        value: eps_ch5_str.to_i
+      eps_ch6:
+        value: eps_ch6_str.to_i
+      eps_gnd_wdt_timeout:
+        value: eps_gnd_wdt_timeout_str.to_i
+      eps_beacon_raw:
+        pos: 0
+        size-eos: true
+        type: str
+        encoding: ASCII
+
+  sol_v2:
+    seq:
+      - id: beacon_prefix
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "beacon_prefix (SOL)"
+      - id: sol_temp_xp_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "sol_temp_xp [0.01 degC]"
+      - id: sol_temp_xn_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "sol_temp_xn [0.01 degC]"
+      - id: sol_temp_yp_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "sol_temp_yp [0.01 degC]"
+      - id: sol_temp_yn_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "sol_temp_yn [0.01 degC]"
+      - id: sol_temp_zp_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "sol_temp_zp [0.01 degC]"
+      - id: sol_volt_xp_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "sol_volt_xp [0.01 mV]"
+      - id: sol_volt_xn_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "sol_volt_xn [0.01 mV]"
+      - id: sol_volt_yp_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "sol_volt_yp [0.01 mV]"
+      - id: sol_volt_yn_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "sol_volt_yn [0.01 mV]"
+      - id: sol_volt_zp_str
+        type: str
+        size-eos: true
+        encoding: ASCII
+        doc: "sol_volt_zp [0.01 mV]"
+
+    instances:
+      sol_temp_xp_f:
+        value: sol_temp_xp_str.to_i / 100.0
+      sol_temp_xn_f:
+        value: sol_temp_xn_str.to_i / 100.0
+      sol_temp_yp_f:
+        value: sol_temp_yp_str.to_i / 100.0
+      sol_temp_yn_f:
+        value: sol_temp_yn_str.to_i / 100.0
+      sol_temp_zp_f:
+        value: sol_temp_zp_str.to_i / 100.0
+      sol_volt_xp_f:
+        value: sol_volt_xp_str.to_i / 100000.0
+      sol_volt_xn_f:
+        value: sol_volt_xn_str.to_i / 100000.0
+      sol_volt_yp_f:
+        value: sol_volt_yp_str.to_i / 100000.0
+      sol_volt_yn_f:
+        value: sol_volt_yn_str.to_i / 100000.0
+      sol_volt_zp_f:
+        value: sol_volt_zp_str.to_i / 100000.0
+      sol_beacon_raw:
+        pos: 0
+        size-eos: true
+        type: str
+        encoding: ASCII
+
+  atr:
+    seq:
+      - id: beacon_prefix
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "beacon_prefix (ATR)"
+      - id: atr_uptime_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "atr_uptime"
+      - id: atr_uptime_tot_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "atr_uptime_tot"
+      - id: atr_reset_cnt_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "atr_reset_cnt"
+      - id: atr_rssi_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "atr_rssi"
+      - id: atr_rx_packet_cnt_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "atr_rx_packet_cnt"
+      - id: atr_temp_mcu_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "atr_temp_mcu [0.01 degC], 0 if not valid"
+      - id: atr_temp_board_str
+        type: str
+        size-eos: true
+        encoding: ASCII
+        doc: "atr_temp_board [0.01 degC], 0 if not valid"
+
+    instances:
+      atr_uptime:
+        value: atr_uptime_str.to_i
+      atr_uptime_tot:
+        value: atr_uptime_tot_str.to_i
+      atr_reset_cnt:
+        value: atr_reset_cnt_str.to_i
+      atr_rssi:
+        value: atr_rssi_str.to_i
+      atr_rx_packet_cnt:
+        value: atr_rx_packet_cnt_str.to_i
+      atr_temp_mcu_f:
+        value: atr_temp_mcu_str.to_i / 100.0
+      atr_temp_board_f:
+        value: atr_temp_board_str.to_i / 100.0
+      atr_beacon_raw:
+        pos: 0
+        size-eos: true
+        type: str
+        encoding: ASCII
+
+  imu:
+    seq:
+      - id: beacon_prefix
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "beacon_prefix (IMU)"
+      - id: imu_accel_x_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "imu_accel_x [0.01 of IMU value]"
+      - id: imu_accel_y_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "imu_accel_y [0.01 of IMU value]"
+      - id: imu_accel_z_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "imu_accel_z [0.01 of IMU value]"
+      - id: imu_gyro_x_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "imu_gyro_x [0.01 of IMU value]"
+      - id: imu_gyro_y_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "imu_gyro_y [0.01 of IMU value]"
+      - id: imu_gyro_z_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "imu_gyro_z [0.01 of IMU value]"
+      - id: imu_mag_x_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "imu_mag_x [0.01 of IMU value]"
+      - id: imu_mag_y_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "imu_mag_y [0.01 of IMU value]"
+      - id: imu_mag_z_str
+        type: str
+        terminator: 0x2C
+        encoding: ASCII
+        doc: "imu_mag_z [0.01 of IMU value]"
+      - id: imu_temp_str
+        type: str
+        size-eos: true
+        encoding: ASCII
+        doc: "imu_temp [0.01 degC]"
+
+    instances:
+      imu_accel_x_f:
+        value: imu_accel_x_str.to_i / 100.0
+      imu_accel_y_f:
+        value: imu_accel_y_str.to_i / 100.0
+      imu_accel_z_f:
+        value: imu_accel_z_str.to_i / 100.0
+      imu_gyro_x_f:
+        value: imu_gyro_x_str.to_i / 100.0
+      imu_gyro_y_f:
+        value: imu_gyro_y_str.to_i / 100.0
+      imu_gyro_z_f:
+        value: imu_gyro_z_str.to_i / 100.0
+      imu_mag_x_f:
+        value: imu_mag_x_str.to_i / 100.0
+      imu_mag_y_f:
+        value: imu_mag_y_str.to_i / 100.0
+      imu_mag_z_f:
+        value: imu_mag_z_str.to_i / 100.0
+      imu_temp_f:
+        value: imu_temp_str.to_i / 100.0
+      imu_beacon_raw:
+        pos: 0
+        size-eos: true
+        type: str
+        encoding: ASCII
