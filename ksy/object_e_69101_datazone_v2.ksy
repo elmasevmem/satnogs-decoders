@@ -246,14 +246,14 @@ types:
     seq:
       - id: head_0_7
         contents: [0x07, 0xf1, 0x07, 0xf0, 0x00, 0xc9, 0x00, 0xc8]
-      - id: zeros_8_34
-        size: 27
-        contents: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-      - id: const_35_37
+      - id: zeros_8_33
+        size: 26
+        contents: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      - id: const_34_36
         contents: [0x01, 0x00, 0x22]
-      - id: zeros_38_44
-        size: 7
-        contents: [0, 0, 0, 0, 0, 0, 0]
+      - id: zeros_37_44
+        size: 8
+        contents: [0, 0, 0, 0, 0, 0, 0, 0]
       - id: live_u8_45
         type: u1
         doc: "The type's only variable byte: even values 186-252, each exactly twice."
