@@ -254,6 +254,7 @@ Fetched 45 frames.
 - ENSO by deckbsd
 - Entrysat by DL4PD
 - FO-29 by DL7NDR
+- FRAMSAT-1 by Aaron Patrick
 - GEOSCAN by R1NAV
 - GHS-01 (CW) by DL7NDR
 - GRBAlpha by DL7NDR (bugfixed and extended)
