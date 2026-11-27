@@ -297,6 +297,7 @@ Fetched 45 frames.
 - TeikyoSat-4 (CW) by DL7NDR
 - TBEX-A/-B by DL4PD
 - Unisat-6 by cshields
+- UNNE-1B by K8DP's decoder, extended by DL7NDR
 - Veronika by DL7NDR (extends the original version by features for digipeater and adds cw beacon decoder)
 - Yomogi by DL7NDR & 徳永 大輝 (TOKUNAGA Daiki)
 

@@ -3,7 +3,8 @@ meta:
   title: AMSAT-EA - HADES-R, HADES-ICM, MARIA-G, and UNNE-1 Telemetry Decoder
   endian: le
   bit-endian: be
-
+# 2026-11-28 DL7NDR: updated for UNNE-1B
+# https://www.amsat-ea.org/app/download/14192756/AMSAT+EA+-+Transmissions+overview+for+UNNE-1B.pdf
 doc: |
   :field type: cubesat_frame.first_header.type
   :field address: cubesat_frame.first_header.address
@@ -168,6 +169,17 @@ doc: |
   :field vp9: cubesat_frame.metadata.vp9
   :field ip9: cubesat_frame.metadata.ip9
   :field pp9: cubesat_frame.metadata.pp9
+  :field clock_tx: cubesat_frame.metadata.clock_tx
+  :field week_number: cubesat_frame.metadata.week_number
+  :field stored_status: cubesat_frame.metadata.stored_status
+  :field data0: cubesat_frame.metadata.data0
+  :field data1: cubesat_frame.metadata.data1
+  :field data2: cubesat_frame.metadata.data2
+  :field data3: cubesat_frame.metadata.data3
+  :field data4: cubesat_frame.metadata.data4
+  :field data5: cubesat_frame.metadata.data5
+  :field data6: cubesat_frame.metadata.data6
+  :field data7: cubesat_frame.metadata.data7
   :field experiment_clock: cubesat_frame.metadata.experiment_clock
   :field experiment_id: cubesat_frame.metadata.experiment_id
   :field frame_number: cubesat_frame.metadata.frame_number
@@ -214,8 +226,8 @@ types:
           0xB if the satellite is MARIA-G,
           0xC if it is UNNE-1, or
           0xD if it is HADES-R
-        valid:
-          any-of: [0xD]
+#        valid:
+#          any-of: [0xD]
 
   power_frame:
     seq:
@@ -781,8 +793,28 @@ types:
 
   nebrijagame_frame:
     seq:
-      - id: no_value
-        size: 0
+      - id: clock_tx
+        type: u4
+      - id: week_number
+        type: u1
+      - id: stored_status
+        type: u1
+      - id: data0
+        type: u1
+      - id: data1
+        type: u1
+      - id: data2
+        type: u1
+      - id: data3
+        type: u1
+      - id: data4
+        type: u1
+      - id: data5
+        type: u1
+      - id: data6
+        type: u1
+      - id: data7
+        type: u1
 
   fraunhoferexp_frame:
     seq:
