@@ -294,6 +294,7 @@ Fetched 45 frames.
 - STARS (CW) by DL7NDR
 - STARS-Me2 (CW) by DL7NDR
 - Strand-1 by kerel
+- SUCHAI-4 by SPEL-UCHILE
 - TARGIT by dillan1
 - TeikyoSat-4 (CW) by DL7NDR
 - TBEX-A/-B by DL4PD
