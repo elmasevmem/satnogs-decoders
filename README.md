@@ -24,12 +24,12 @@ meta:
   id: my_satellite
   title: MySatellite Telemetry Protocol
   endian: be
-  doc-ref: |
-    https://example.com/mysatellite/protocol-spec-v1.pdf
-  doc: |
-      :field timestamp: timestamp
-      :field battery_voltage_v: battery_voltage_v
-      :field temperature_c: temperature_c
+doc-ref: |
+  https://example.com/mysatellite/protocol-spec-v1.pdf
+doc: |
+  :field timestamp: timestamp
+  :field battery_voltage_v: battery_voltage_v
+  :field temperature_c: temperature_c
 seq:
   - id: sync
     contents: [0xde, 0xad]
