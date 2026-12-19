@@ -60,6 +60,13 @@ enums:
 
 A real Kaitai struct is [cubebel1.ksy](https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/cubebel1.ksy).
 
+Before submitting, check the `:field` lines of the struct (needs PyYAML):
+```
+$ ./contrib/check_fields.py ksy/my_satellite.ksy
+```
+It reports fields whose path does not exist, which are silently left out of the decoded data,
+and fields that end at a list, a structure or raw bytes, which SatNOGS DB cannot store.
+
 Note for existing users:
 Registering of new decoders in `satnogsdecoders/decoder/__init__.py` is no longer necessary.
 
