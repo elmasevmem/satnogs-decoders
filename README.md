@@ -24,12 +24,12 @@ meta:
   id: my_satellite
   title: MySatellite Telemetry Protocol
   endian: be
-  doc-ref: |
-    https://example.com/mysatellite/protocol-spec-v1.pdf
-  doc: |
-      :field timestamp: timestamp
-      :field battery_voltage_v: battery_voltage_v
-      :field temperature_c: temperature_c
+doc-ref: |
+  https://example.com/mysatellite/protocol-spec-v1.pdf
+doc: |
+  :field timestamp: timestamp
+  :field battery_voltage_v: battery_voltage_v
+  :field temperature_c: temperature_c
 seq:
   - id: sync
     contents: [0xde, 0xad]
@@ -59,6 +59,13 @@ enums:
 ```
 
 A real Kaitai struct is [cubebel1.ksy](https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/cubebel1.ksy).
+
+Before submitting, check the `:field` lines of the struct (needs PyYAML):
+```
+$ ./contrib/check_fields.py ksy/my_satellite.ksy
+```
+It reports fields whose path does not exist, which are silently left out of the decoded data,
+and fields that end at a list, a structure or raw bytes, which SatNOGS DB cannot store.
 
 Note for existing users:
 Registering of new decoders in `satnogsdecoders/decoder/__init__.py` is no longer necessary.
