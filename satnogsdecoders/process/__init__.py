@@ -9,10 +9,11 @@ from .b85decode import B85decode
 from .b85encode import B85encode
 from .elfin_pp import ElfinPp
 from .hexl import Hexl
+from .leftjustzero import LeftJustZero
 from .scrambler import Scrambler
 from .unhexl import Unhexl
 
 __all__ = [
     'ElfinPp', 'B85encode', 'B85decode', 'Scrambler', 'B64encode', 'B64decode',
-    'Hexl', 'Unhexl'
+    'Hexl', 'Unhexl', 'LeftJustZero'
 ]
