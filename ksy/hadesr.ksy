@@ -183,6 +183,146 @@ doc: |
   :field experiment_clock: cubesat_frame.metadata.experiment_clock
   :field experiment_id: cubesat_frame.metadata.experiment_id
   :field frame_number: cubesat_frame.metadata.frame_number
+  :field sun_td0: cubesat_frame.metadata.td.0
+  :field sun_td1: cubesat_frame.metadata.td.1
+  :field sun_td2: cubesat_frame.metadata.td.2
+  :field sun_td3: cubesat_frame.metadata.td.3
+  :field sun_td4: cubesat_frame.metadata.td.4
+  :field sun_td5: cubesat_frame.metadata.td.5
+  :field sun_v0_0: cubesat_frame.metadata.v.0.samples.0
+  :field sun_v0_1: cubesat_frame.metadata.v.0.samples.1
+  :field sun_v0_2: cubesat_frame.metadata.v.0.samples.2
+  :field sun_v0_3: cubesat_frame.metadata.v.0.samples.3
+  :field sun_v0_4: cubesat_frame.metadata.v.0.samples.4
+  :field sun_v0_5: cubesat_frame.metadata.v.0.samples.5
+  :field sun_v1_0: cubesat_frame.metadata.v.1.samples.0
+  :field sun_v1_1: cubesat_frame.metadata.v.1.samples.1
+  :field sun_v1_2: cubesat_frame.metadata.v.1.samples.2
+  :field sun_v1_3: cubesat_frame.metadata.v.1.samples.3
+  :field sun_v1_4: cubesat_frame.metadata.v.1.samples.4
+  :field sun_v1_5: cubesat_frame.metadata.v.1.samples.5
+  :field sun_v2_0: cubesat_frame.metadata.v.2.samples.0
+  :field sun_v2_1: cubesat_frame.metadata.v.2.samples.1
+  :field sun_v2_2: cubesat_frame.metadata.v.2.samples.2
+  :field sun_v2_3: cubesat_frame.metadata.v.2.samples.3
+  :field sun_v2_4: cubesat_frame.metadata.v.2.samples.4
+  :field sun_v2_5: cubesat_frame.metadata.v.2.samples.5
+  :field sun_v3_0: cubesat_frame.metadata.v.3.samples.0
+  :field sun_v3_1: cubesat_frame.metadata.v.3.samples.1
+  :field sun_v3_2: cubesat_frame.metadata.v.3.samples.2
+  :field sun_v3_3: cubesat_frame.metadata.v.3.samples.3
+  :field sun_v3_4: cubesat_frame.metadata.v.3.samples.4
+  :field sun_v3_5: cubesat_frame.metadata.v.3.samples.5
+  :field sun_v4_0: cubesat_frame.metadata.v.4.samples.0
+  :field sun_v4_1: cubesat_frame.metadata.v.4.samples.1
+  :field sun_v4_2: cubesat_frame.metadata.v.4.samples.2
+  :field sun_v4_3: cubesat_frame.metadata.v.4.samples.3
+  :field sun_v4_4: cubesat_frame.metadata.v.4.samples.4
+  :field sun_v4_5: cubesat_frame.metadata.v.4.samples.5
+  :field sun_v5_0: cubesat_frame.metadata.v.5.samples.0
+  :field sun_v5_1: cubesat_frame.metadata.v.5.samples.1
+  :field sun_v5_2: cubesat_frame.metadata.v.5.samples.2
+  :field sun_v5_3: cubesat_frame.metadata.v.5.samples.3
+  :field sun_v5_4: cubesat_frame.metadata.v.5.samples.4
+  :field sun_v5_5: cubesat_frame.metadata.v.5.samples.5
+  :field sun_v6_0: cubesat_frame.metadata.v.6.samples.0
+  :field sun_v6_1: cubesat_frame.metadata.v.6.samples.1
+  :field sun_v6_2: cubesat_frame.metadata.v.6.samples.2
+  :field sun_v6_3: cubesat_frame.metadata.v.6.samples.3
+  :field sun_v6_4: cubesat_frame.metadata.v.6.samples.4
+  :field sun_v6_5: cubesat_frame.metadata.v.6.samples.5
+  :field sun_v7_0: cubesat_frame.metadata.v.7.samples.0
+  :field sun_v7_1: cubesat_frame.metadata.v.7.samples.1
+  :field sun_v7_2: cubesat_frame.metadata.v.7.samples.2
+  :field sun_v7_3: cubesat_frame.metadata.v.7.samples.3
+  :field sun_v7_4: cubesat_frame.metadata.v.7.samples.4
+  :field sun_v7_5: cubesat_frame.metadata.v.7.samples.5
+  :field sun_peak0: cubesat_frame.metadata.p.0
+  :field sun_peak1: cubesat_frame.metadata.p.1
+  :field sun_peak2: cubesat_frame.metadata.p.2
+  :field sun_peak3: cubesat_frame.metadata.p.3
+  :field sun_peak4: cubesat_frame.metadata.p.4
+  :field sun_peak5: cubesat_frame.metadata.p.5
+  :field sun_peak6: cubesat_frame.metadata.p.6
+  :field sun_peak7: cubesat_frame.metadata.p.7
+  :field sun_err0: cubesat_frame.metadata.err.0
+  :field sun_err1: cubesat_frame.metadata.err.1
+  :field sun_err2: cubesat_frame.metadata.err.2
+  :field sun_err3: cubesat_frame.metadata.err.3
+  :field sun_err4: cubesat_frame.metadata.err.4
+  :field sun_err5: cubesat_frame.metadata.err.5
+  :field sun_err6: cubesat_frame.metadata.err.6
+  :field sun_err7: cubesat_frame.metadata.err.7
+  :field ts_variable: cubesat_frame.metadata.variable
+  :field ts_byte0: cubesat_frame.metadata.samples.0
+  :field ts_byte1: cubesat_frame.metadata.samples.1
+  :field ts_byte2: cubesat_frame.metadata.samples.2
+  :field ts_byte3: cubesat_frame.metadata.samples.3
+  :field ts_byte4: cubesat_frame.metadata.samples.4
+  :field ts_byte5: cubesat_frame.metadata.samples.5
+  :field ts_byte6: cubesat_frame.metadata.samples.6
+  :field ts_byte7: cubesat_frame.metadata.samples.7
+  :field ts_byte8: cubesat_frame.metadata.samples.8
+  :field ts_byte9: cubesat_frame.metadata.samples.9
+  :field ts_byte10: cubesat_frame.metadata.samples.10
+  :field ts_byte11: cubesat_frame.metadata.samples.11
+  :field ts_byte12: cubesat_frame.metadata.samples.12
+  :field ts_byte13: cubesat_frame.metadata.samples.13
+  :field ts_byte14: cubesat_frame.metadata.samples.14
+  :field ts_byte15: cubesat_frame.metadata.samples.15
+  :field ts_byte16: cubesat_frame.metadata.samples.16
+  :field ts_byte17: cubesat_frame.metadata.samples.17
+  :field ts_byte18: cubesat_frame.metadata.samples.18
+  :field ts_byte19: cubesat_frame.metadata.samples.19
+  :field ts_byte20: cubesat_frame.metadata.samples.20
+  :field ts_byte21: cubesat_frame.metadata.samples.21
+  :field ts_byte22: cubesat_frame.metadata.samples.22
+  :field ts_byte23: cubesat_frame.metadata.samples.23
+  :field ts_byte24: cubesat_frame.metadata.samples.24
+  :field ts_byte25: cubesat_frame.metadata.samples.25
+  :field ts_byte26: cubesat_frame.metadata.samples.26
+  :field ts_byte27: cubesat_frame.metadata.samples.27
+  :field ts_byte28: cubesat_frame.metadata.samples.28
+  :field ts_byte29: cubesat_frame.metadata.samples.29
+  :field ir_data0: cubesat_frame.metadata.smartir.data.0
+  :field ir_data1: cubesat_frame.metadata.smartir.data.1
+  :field ir_data2: cubesat_frame.metadata.smartir.data.2
+  :field ir_data3: cubesat_frame.metadata.smartir.data.3
+  :field ir_data4: cubesat_frame.metadata.smartir.data.4
+  :field ir_data5: cubesat_frame.metadata.smartir.data.5
+  :field ir_data6: cubesat_frame.metadata.smartir.data.6
+  :field ir_data7: cubesat_frame.metadata.smartir.data.7
+  :field ir_data8: cubesat_frame.metadata.smartir.data.8
+  :field ir_data9: cubesat_frame.metadata.smartir.data.9
+  :field ir_data10: cubesat_frame.metadata.smartir.data.10
+  :field ir_data11: cubesat_frame.metadata.smartir.data.11
+  :field ir_data12: cubesat_frame.metadata.smartir.data.12
+  :field ir_data13: cubesat_frame.metadata.smartir.data.13
+  :field ir_data14: cubesat_frame.metadata.smartir.data.14
+  :field ir_data15: cubesat_frame.metadata.smartir.data.15
+  :field ir_data16: cubesat_frame.metadata.smartir.data.16
+  :field ir_data17: cubesat_frame.metadata.smartir.data.17
+  :field ir_data18: cubesat_frame.metadata.smartir.data.18
+  :field ir_data19: cubesat_frame.metadata.smartir.data.19
+  :field ir_data20: cubesat_frame.metadata.smartir.data.20
+  :field ir_data21: cubesat_frame.metadata.smartir.data.21
+  :field ir_data22: cubesat_frame.metadata.smartir.data.22
+  :field ir_data23: cubesat_frame.metadata.smartir.data.23
+  :field ir_data24: cubesat_frame.metadata.smartir.data.24
+  :field ir_data25: cubesat_frame.metadata.smartir.data.25
+  :field ir_data26: cubesat_frame.metadata.smartir.data.26
+  :field ir_data27: cubesat_frame.metadata.smartir.data.27
+  :field ir_data28: cubesat_frame.metadata.smartir.data.28
+  :field ir_data29: cubesat_frame.metadata.smartir.data.29
+  :field ir_data30: cubesat_frame.metadata.smartir.data.30
+  :field ir_data31: cubesat_frame.metadata.smartir.data.31
+  :field ir_word0: cubesat_frame.metadata.smartir.word0
+  :field ir_word1: cubesat_frame.metadata.smartir.word1
+  :field ir_word2: cubesat_frame.metadata.smartir.word2
+  :field ir_word3: cubesat_frame.metadata.smartir.word3
+  :field ir_word4: cubesat_frame.metadata.smartir.word4
+  :field ir_word5: cubesat_frame.metadata.smartir.word5
+  :field ir_word6: cubesat_frame.metadata.smartir.word6
 
 seq:
   - id: cubesat_frame
@@ -608,9 +748,36 @@ types:
           value: (maxtcpu_tmp/2.0) - 40.0
 
   sunsensors_frame:
+    doc: |
+      Big-endian, unlike the other frames: only this way td holds the
+      documented powers of two and p matches the extremes of v.
     seq:
-      - id: no_value
-        size: 0
+      - id: td
+        type: u2be
+        repeat: expr
+        repeat-expr: 6
+        doc: '[s] Seconds between samples'
+      - id: v
+        type: light_samples
+        repeat: expr
+        repeat-expr: 8
+      - id: p
+        type: s2be
+        repeat: expr
+        repeat-expr: 8
+        doc: Peak value per sensor
+      - id: err
+        type: u1
+        repeat: expr
+        repeat-expr: 8
+        doc: Sensor status, 0 is ok
+
+  light_samples:
+    seq:
+      - id: samples
+        type: s2be
+        repeat: expr
+        repeat-expr: 6
 
   icmgamemsg_frame:
     seq:
@@ -862,8 +1029,21 @@ types:
 
   timeseries_frame:
     seq:
-      - id: no_value
-        size: 0
+      - id: sclock
+        type: u4
+        doc: '[s] System clock for sample 0'
+      - id: variable
+        type: u1
+        doc: |
+          0: peak signal, 1: moda noise, 2: vbat1, 3: tcpu, 4: tpa,
+          5: (tpa+tpb+tpc+tpd)/4
+      - id: samples
+        type: u1
+        repeat: expr
+        repeat-expr: 30
+        doc: |
+          Raw samples, one each 3 minutes, oldest first.
+          Temperatures (variable 3 to 5) convert with x/2 - 40 [degC].
 
   experiment_frame:
     seq:
@@ -873,5 +1053,41 @@ types:
         type: u1
       - id: frame_number
         type: u1
+      - id: smartir
+        type: smartir_data
+        if: _parent.first_header.address == 0x2 or _parent.first_header.address == 0xD
+        doc: SMART-IR experiment, only on HADES-ICM and HADES-R
       - id: experiment_data
         size-eos: true
+
+  smartir_data:
+    seq:
+      - id: data
+        type: u1
+        repeat: expr
+        repeat-expr: 32
+    instances:
+      word0:
+        value: data[18] | (data[19] << 8)
+        if: _parent.frame_number != 0
+        doc: |
+          data18 to data31 as 16 bit values. Inferred from received HADES-R
+          frames, not documented. Scale unknown. Frame 0 differs.
+      word1:
+        value: data[20] | (data[21] << 8)
+        if: _parent.frame_number != 0
+      word2:
+        value: data[22] | (data[23] << 8)
+        if: _parent.frame_number != 0
+      word3:
+        value: data[24] | (data[25] << 8)
+        if: _parent.frame_number != 0
+      word4:
+        value: data[26] | (data[27] << 8)
+        if: _parent.frame_number != 0
+      word5:
+        value: data[28] | (data[29] << 8)
+        if: _parent.frame_number != 0
+      word6:
+        value: data[30] | (data[31] << 8)
+        if: _parent.frame_number != 0
